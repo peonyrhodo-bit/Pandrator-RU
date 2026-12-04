@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import { ExternalLink, Mic2, RefreshCw } from '@lucide/svelte';
   import { appState } from '$lib/app-state.svelte';
@@ -41,13 +42,13 @@
     </div>
     <div class="flex flex-wrap gap-2">
       <a href="/providers?tab=tts" class="tool"
-        ><ExternalLink size={16} /> Providers & services</a
+        ><ExternalLink size={16} /> {translate('Providers & services')}</a
       ><button onclick={() => appState.refreshCapabilities()} class="tool"
         ><RefreshCw size={16} /> Detect services</button
       ><button
         onclick={() => (voicesOpen = true)}
         class="tool bg-[var(--accent)] text-white"
-        ><Mic2 size={16} /> Voice library</button
+        ><Mic2 size={16} /> {translate('Voice library')}</button
       >
     </div>
   </div>
@@ -62,7 +63,7 @@
   <SettingsPanel
     {sessionId}
     section="tts"
-    title="Speech generation"
+    title={translate('Speech generation')}
     onpersisted={(payload) => {
       settings = payload;
     }}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { speechServiceApi } from './admin-api';
   import { getTtsCompactCatalogue } from './tts-catalogue-cache';
@@ -43,7 +44,7 @@
 
 <div class="min-w-0">
   <label class="block text-xs font-semibold">
-    Service
+    {translate('Service')}
     <select
       class="field mt-1 w-full"
       value={selected?.id ?? value}

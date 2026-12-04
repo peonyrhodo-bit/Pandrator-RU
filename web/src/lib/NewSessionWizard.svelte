@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate as interfaceText } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     ArrowLeft,
@@ -502,15 +503,19 @@
                 : 'Review your workspace'}
         </h1>
       </div>
-      <button onclick={onclose} class="rounded-xl p-2" aria-label="Close"
-        ><X size={20} /></button
+      <button
+        onclick={onclose}
+        class="rounded-xl p-2"
+        aria-label={interfaceText('Close')}><X size={20} /></button
       >
     </header>
     <fieldset
       disabled={creating}
       class="mt-5 rounded-xl border border-[var(--line)] p-3"
     >
-      <legend class="px-1 text-sm font-semibold">Project interface</legend>
+      <legend class="px-1 text-sm font-semibold"
+        >{interfaceText('Project interface')}</legend
+      >
       <div class="grid gap-2 sm:grid-cols-2">
         {#each [{ value: 'simple', label: 'Simple', description: 'Source, progress, preview and output.' }, { value: 'advanced', label: 'Advanced', description: 'Edit wording, voices, delivery and detailed settings.' }] as mode}
           <label
@@ -544,19 +549,21 @@
     {#if step === 1}
       <div class="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <button onclick={() => chooseKind('audiobook')} class="choice"
-          ><BookOpenText size={25} /><strong>Generate an audiobook</strong><span
-            >Prepare a document or pasted text for narration.</span
-          ></button
+          ><BookOpenText size={25} /><strong
+            >{interfaceText('Generate an audiobook')}</strong
+          ><span>Prepare a document or pasted text for narration.</span></button
         ><button onclick={() => chooseKind('subtitles')} class="choice"
-          ><Captions size={25} /><strong>Create subtitles</strong><span
-            >Transcribe, refine, translate, and export.</span
-          ></button
+          ><Captions size={25} /><strong
+            >{interfaceText('Create subtitles')}</strong
+          ><span>Transcribe, refine, translate, and export.</span></button
         ><button onclick={() => chooseKind('voiceover')} class="choice"
-          ><AudioLines size={25} /><strong>Create a voiceover</strong><span
-            >Start with media or an existing subtitle file.</span
-          ></button
+          ><AudioLines size={25} /><strong
+            >{interfaceText('Create a voiceover')}</strong
+          ><span>Start with media or an existing subtitle file.</span></button
         ><button onclick={() => chooseKind('media_edit')} class="choice"
-          ><Scissors size={25} /><strong>Edit a recording</strong><span
+          ><Scissors size={25} /><strong
+            >{interfaceText('Edit a recording')}</strong
+          ><span
             >Remove setup, breaks, mistakes, or extract clips from a transcript.</span
           ></button
         >
@@ -578,7 +585,7 @@
       <div class="mt-5 rounded-2xl border border-[var(--line)] p-5">
         {#if sourceMode === 'upload'}
           <label class="text-sm font-semibold"
-            >Source file<input
+            >{interfaceText('Source file')}<input
               type="file"
               accept={kind === 'media_edit'
                 ? 'video/*,.mp4,.mkv,.mov,.avi,.webm,.m4v,.mpeg,.mpg'
@@ -596,7 +603,7 @@
             bind:this={pastedTextArea}
             bind:value={pastedText}
             rows="8"
-            placeholder="Paste text here…"
+            placeholder={interfaceText('Paste text here…')}
             class="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4"
           ></textarea>
           <div class="mt-2">
@@ -611,7 +618,7 @@
           </div>
         {:else if sourceMode === 'url'}
           <label class="text-sm font-semibold"
-            >Public media URL<input
+            >{interfaceText('Public media URL')}<input
               bind:value={sourceUrl}
               type="url"
               placeholder="https://www.youtube.com/watch?v=…"
@@ -624,7 +631,7 @@
           </p>
         {:else if sourceMode === 'reuse'}
           <label class="text-sm font-semibold"
-            >Source library<select
+            >{interfaceText('Source library')}<select
               bind:value={sourceAssetId}
               class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3"
               >{#each reusableCandidates as source}<option value={source.id}
@@ -648,7 +655,7 @@
           >
             <label class="text-sm font-semibold"
               >Zoom or other captions <span class="muted font-normal"
-                >(optional)</span
+                >{interfaceText('(optional)')}</span
               ><input
                 type="file"
                 accept=".srt,.vtt,.txt,text/plain,text/vtt,application/x-subrip"
@@ -730,7 +737,7 @@
               </p>
             </div>{/if}
           <label class="text-sm font-semibold"
-            >Source language<select
+            >{interfaceText('Source language')}<select
               bind:value={sourceLanguage}
               class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3"
               >{#each LANGUAGE_OPTIONS as item}<option value={item.value}
@@ -772,7 +779,11 @@
                   type="checkbox"
                   bind:checked={multilingualVoiceover}
                 /><span
-                  ><strong>Include voiceovers in each language</strong><small
+                  ><strong
+                    >{interfaceText(
+                      'Include voiceovers in each language'
+                    )}</strong
+                  ><small
                     >Choose a voice and review the speech plan inside each
                     language workspace before generation.</small
                   ></span
@@ -783,7 +794,10 @@
                   type="checkbox"
                   bind:checked={keepSourceSubtitles}
                 /><span
-                  ><strong>Keep source subtitles alongside translations</strong
+                  ><strong
+                    >{interfaceText(
+                      'Keep source subtitles alongside translations'
+                    )}</strong
                   ><small
                     >Prepare both subtitle tracks for each language’s exports.</small
                   ></span
@@ -795,7 +809,10 @@
                   bind:checked={carrySourceSubtitleSettings}
                 />
                 <span
-                  ><strong>Use source subtitle settings in new languages</strong
+                  ><strong
+                    >{interfaceText(
+                      'Use source subtitle settings in new languages'
+                    )}</strong
                   ><small
                     >By default, each new language uses automatic line-length
                     and reading-speed limits for its own language. Enable this
@@ -811,7 +828,7 @@
               </p>
             </div>{/if}
           {#if translate}<label class="text-sm font-semibold"
-              >Target language<select
+              >{interfaceText('Target language')}<select
                 bind:value={targetLanguage}
                 class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3"
                 >{#each LANGUAGE_OPTIONS.filter((item) => item.value !== 'auto') as item}<option
@@ -859,7 +876,7 @@
       <div class="mt-7 space-y-5">
         <div>
           <label class="text-sm font-semibold"
-            >Project name<input
+            >{interfaceText('Project name')}<input
               bind:value={name}
               class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3"
             /></label
@@ -887,8 +904,8 @@
                   'Choose target languages'}</strong
               >
               · {multilingualVoiceover
-                ? 'Subtitles and voiceovers'
-                : 'Subtitles only'}
+                ? interfaceText('Subtitles and voiceovers')
+                : interfaceText('Subtitles only')}
             </p>
             <p class="muted mt-2 text-sm">
               The first workspace prepares the source. Languages will guide you
@@ -973,7 +990,9 @@
           disabled={creating}
           class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
           ><ArrowLeft size={16} />
-          {step === 2 && startAtSource ? 'Change task' : 'Back'}</button
+          {step === 2 && startAtSource
+            ? 'Change task'
+            : interfaceText('Back')}</button
         >{#if step === 2}<button onclick={nextFromSource} class="primary"
             >Continue <ArrowRight size={16} /></button
           >{:else if step === 3}<button
@@ -983,7 +1002,7 @@
             }}
             disabled={!languageSelectionValid}
             class="primary disabled:opacity-40"
-            >Review <ArrowRight size={16} /></button
+            >{interfaceText('Review')} <ArrowRight size={16} /></button
           >{:else}<button
             onclick={() => create()}
             disabled={creating ||
@@ -993,7 +1012,7 @@
               Boolean(duplicateSession)}
             class="primary disabled:opacity-40"
             >{creating
-              ? 'Creating…'
+              ? interfaceText('Creating…')
               : duplicateSession
                 ? 'Choose an option above'
                 : 'Create workspace'}

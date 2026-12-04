@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import { Languages, LoaderCircle, Plus, RefreshCw } from '@lucide/svelte';
   import { onMount } from 'svelte';
@@ -329,7 +330,7 @@
   <div class="flex flex-wrap items-start justify-between gap-4">
     <div>
       <h2 class="flex items-center gap-3 text-2xl font-semibold">
-        <Languages size={24} />Languages
+        <Languages size={24} />{translate('Languages')}
       </h2>
       <p class="muted mt-2 max-w-3xl text-sm leading-6">
         Share one source and edited video, with optional correction. Keep each
@@ -341,7 +342,7 @@
       onclick={() => void load()}
       disabled={loading || busy}
       class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2 text-sm font-semibold"
-      ><RefreshCw size={16} />Refresh</button
+      ><RefreshCw size={16} />{translate('Refresh')}</button
     >
   </div>
   {#if error}<p
@@ -414,7 +415,8 @@
       ><button
         type="button"
         class="font-semibold text-[var(--accent)]"
-        onclick={() => (selectedBranches = [])}>Clear selection</button
+        onclick={() => (selectedBranches = [])}
+        >{translate('Clear selection')}</button
       >
     </div>
     <div class="grid gap-4 lg:grid-cols-2">
@@ -506,10 +508,10 @@
               class="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[var(--accent)]"
             >
               <a href={projectHref(branch.session_id, folderContextId)}
-                >Open language</a
+                >{translate('Open language')}</a
               >
               <a href={projectHref(branch.session_id, folderContextId, '/text')}
-                >Subtitles</a
+                >{translate('Subtitles')}</a
               >
               {#if branch.workflow_kind === 'voiceover'}<a
                   href={projectHref(
@@ -523,7 +525,7 @@
                   branch.session_id,
                   folderContextId,
                   '/output'
-                )}>Output</a
+                )}>{translate('Output')}</a
               >
             </div>
           {/if}
@@ -564,7 +566,7 @@
           disabled={busy}
         />
         <span
-          >Use source subtitle settings in new languages<span
+          >{translate('Use source subtitle settings in new languages')}<span
             class="muted mt-1 block text-xs"
             >Otherwise, each new language starts with automatic line-length and
             reading-speed limits for its own language.</span
@@ -612,14 +614,19 @@
                 type="checkbox"
                 bind:checked={plannedVoiceover}
                 disabled={busy}
-              /><span>Include voiceovers in each language</span></label
+              /><span>{translate('Include voiceovers in each language')}</span
+              ></label
             >
             <label class="flex items-start gap-2 text-sm"
               ><input
                 type="checkbox"
                 bind:checked={plannedSourceSubtitles}
                 disabled={busy}
-              /><span>Keep source subtitles alongside translations</span></label
+              /><span
+                >{translate(
+                  'Keep source subtitles alongside translations'
+                )}</span
+              ></label
             >
             <label class="flex items-start gap-2 text-sm">
               <input
@@ -628,8 +635,9 @@
                 disabled={busy}
               />
               <span
-                >Use source subtitle settings in new languages<span
-                  class="muted mt-1 block text-xs"
+                >{translate(
+                  'Use source subtitle settings in new languages'
+                )}<span class="muted mt-1 block text-xs"
                   >Otherwise, automatic limits follow each new language.</span
                 ></span
               >
@@ -638,7 +646,7 @@
               type="submit"
               disabled={busy || !planValid}
               class="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-              >{busy ? 'Saving…' : 'Save language plan'}</button
+              >{busy ? translate('Saving…') : 'Save language plan'}</button
             >
           </form>
         {:else}
@@ -647,8 +655,8 @@
           </p>
           <p class="muted mt-2 text-sm">
             {setup.generate_voiceover
-              ? 'Subtitles and voiceovers'
-              : 'Subtitles only'} · {setup.keep_source_subtitles
+              ? translate('Subtitles and voiceovers')
+              : translate('Subtitles only')} · {setup.keep_source_subtitles
               ? 'Source subtitles included'
               : 'Translated subtitles only'}
           </p>
@@ -694,14 +702,17 @@
             class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3"
           >
             {#each availableCheckpoints as item}<option value={item.artifact_id}
-                >{item.stage === 'correction' ? 'Correction' : 'Transcription'} v{item.version}
+                >{item.stage === 'correction'
+                  ? translate('Correction')
+                  : translate('Transcription')} v{item.version}
                 · {item.language ?? 'Source language'}</option
               >{/each}
           </select>
         {/if}
         <label
           for="translation-project-name"
-          class="mt-5 block text-sm font-semibold">Project name</label
+          class="mt-5 block text-sm font-semibold"
+          >{translate('Project name')}</label
         >
         <input
           id="translation-project-name"

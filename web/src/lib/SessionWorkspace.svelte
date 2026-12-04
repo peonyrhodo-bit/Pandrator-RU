@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     ChevronRight,
     CircleAlert,
@@ -949,7 +950,7 @@
           <button
             onclick={() => (workflowTour = true)}
             class="lift flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--paper-strong)] px-4 py-3 text-sm font-semibold"
-            ><Sparkles size={17} /> Tour</button
+            ><Sparkles size={17} /> {translate('Tour')}</button
           >{#if snapshot?.sources.find((item) => item.filename
               .toLowerCase()
               .endsWith('.pdf'))}{@const availablePdf = snapshot.sources.find(
@@ -1254,7 +1255,7 @@
                     (selectedSpeechPlan?.audio_reuse_checked !== false &&
                       !selectedSpeechPlan?.stale_segment_count)}
                   onclick={() => void generateSelectedPlan(true)}
-                  >Refresh changed audio…</button
+                  >{translate('Refresh changed audio…')}</button
                 >
               </div>
               {#if generationNotice}<p

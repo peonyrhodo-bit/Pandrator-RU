@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from '$lib/errors';
   import { page } from '$app/state';
   import { Check, Play, Square } from '@lucide/svelte';
@@ -107,7 +108,8 @@
             >{/each}</select
         >{#if selectedRun && ['queued', 'running'].includes(selectedRun.status)}<button
             onclick={cancel}
-            class="action text-red-500"><Square size={15} /> Stop</button
+            class="action text-red-500"
+            ><Square size={15} /> {translate('Stop')}</button
           >{:else}<button
             onclick={run}
             disabled={!selectedSource}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     ArrowRight,
     Languages,
@@ -59,7 +60,7 @@
         <div class="section-label">Generation segment {item.ordinal + 1}</div>
         <div class="mt-1 flex flex-wrap items-center gap-2">
           <h2 id="segment-optimization-title" class="text-xl font-semibold">
-            Review speech plan
+            {translate('Review speech plan')}
           </h2>
           {#if plan.version}
             <span class={`plan-state ${plan.status}`}
@@ -76,10 +77,12 @@
         </p>
       </div>
       <button onclick={ontogglediff} class:active={diff} class="action"
-        >{diff ? 'Side by side' : 'Diff'}</button
+        >{diff ? translate('Side by side') : translate('Diff')}</button
       >
-      <button onclick={onclose} class="rounded-xl p-2" aria-label="Close"
-        ><X size={20} /></button
+      <button
+        onclick={onclose}
+        class="rounded-xl p-2"
+        aria-label={translate('Close')}><X size={20} /></button
       >
     </header>
 
@@ -265,7 +268,7 @@
         />
         Regenerate this segment after saving
       </label>
-      <button onclick={onclose} class="action">Cancel</button>
+      <button onclick={onclose} class="action">{translate('Cancel')}</button>
       <button onclick={onsave} disabled={!text.trim()} class="action primary"
         ><Save size={14} /> Save review</button
       >

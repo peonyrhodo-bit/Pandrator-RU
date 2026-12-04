@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { ArrowLeft, ArrowRight, Check, X } from '@lucide/svelte';
   import { modalFocus } from './modal-focus';
   type Step = { title: string; body: string; section?: string };
@@ -60,13 +61,13 @@
           onclick={() => (index = Math.max(0, index - 1))}
           disabled={index === 0}
           class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold disabled:opacity-30"
-          ><ArrowLeft size={15} /> Back</button
+          ><ArrowLeft size={15} /> {translate('Back')}</button
         ><button
           onclick={next}
           class="flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white"
           >{index + 1 === steps.length
             ? 'Finish'
-            : 'Next'}{#if index + 1 === steps.length}<Check
+            : translate('Next')}{#if index + 1 === steps.length}<Check
               size={15}
             />{:else}<ArrowRight size={15} />{/if}</button
         >

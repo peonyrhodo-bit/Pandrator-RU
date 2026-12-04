@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import GenerationRunHistory from '$lib/GenerationRunHistory.svelte';
   import {
     generationHistoryVersion,
@@ -757,7 +758,7 @@
                           >
                           <span class="muted text-xs"
                             >{artifact.metadata_json?.preview === true
-                              ? 'Export preview'
+                              ? translate('Export preview')
                               : artifactRoleLabel(artifact.role)}</span
                           >
                         </div>

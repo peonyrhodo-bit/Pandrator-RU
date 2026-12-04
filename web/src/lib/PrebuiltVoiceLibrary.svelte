@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     hasPrebuiltVoices,
     selectableTtsServices
@@ -511,8 +512,8 @@
   <div class="surface mt-5 rounded-3xl p-4 sm:p-6">
     <div class="catalogue-controls">
       <label class="control-label"
-        >Service<select bind:value={serviceId} class="field"
-          ><option value="">Choose a service</option
+        >{translate('Service')}<select bind:value={serviceId} class="field"
+          ><option value="">{translate('Choose a service')}</option
           >{#each services as item}<option
               value={item.id}
               disabled={item.available === false}
@@ -523,13 +524,13 @@
         ></label
       >
       <label class="control-label"
-        >Model<select bind:value={model} class="field"
+        >{translate('Model')}<select bind:value={model} class="field"
           >{#each models as item}<option value={item}>{modelLabel(item)}</option
             >{/each}</select
         ></label
       >
       <label class="control-label"
-        >Language<select
+        >{translate('Language')}<select
           bind:value={language}
           class="field"
           disabled={!languages.length}
@@ -546,7 +547,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <strong>{modelInfo.display_name ?? modelInfo.name ?? model}</strong>
             {#if modelInfo.recommended}<span class="model-badge"
-                >Recommended</span
+                >{translate('Recommended')}</span
               >{/if}
             {#if modelInfo.legacy}<span class="model-badge model-badge-muted"
                 >Legacy</span
@@ -580,7 +581,7 @@
     >
     <label class="mt-3 flex items-center gap-2 text-sm">
       <input type="checkbox" bind:checked={inheritDirections} />
-      Use saved style directions
+      {translate('Use saved style directions')}
     </label>
     {#if service?.available === false}<p
         class="mt-3 text-xs text-[var(--warning)]"
@@ -618,7 +619,7 @@
             <h3 class="font-semibold">{voice.name}</h3>
             {#if voice.id === languageDefault}<span
                 class="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[.65rem] font-bold uppercase text-[var(--accent)]"
-                ><Check size={10} /> Default</span
+                ><Check size={10} /> {translate('Default')}</span
               >{/if}
           </div>
           <p class="muted mt-1 break-all text-xs">{voice.id}</p>
@@ -638,13 +639,13 @@
             ><Play size={13} />{state?.status === 'generating'
               ? 'Generating…'
               : state?.status === 'ready'
-                ? 'Regenerate'
-                : 'Preview'}</button
+                ? translate('Regenerate')
+                : translate('Preview')}</button
           ><button
             onclick={() => saveDefault(voice)}
             disabled={voice.id === languageDefault}
             class="btn btn-sm btn-secondary"
-            ><Save size={13} /> Use by default</button
+            ><Save size={13} /> {translate('Use by default')}</button
           >
         </div>
         {#if state?.artifactId}<div class="col-span-full">
@@ -694,7 +695,7 @@
           placeholder="Voice ID"
           class="field mt-0 min-w-0 flex-1"
         /><button onclick={addCatalogueVoice} class="btn btn-secondary"
-          ><Plus size={14} /> Add</button
+          ><Plus size={14} /> {translate('Add')}</button
         >
       </div>
       {#if rawVoices.length}<div class="mt-3 flex flex-wrap gap-2">

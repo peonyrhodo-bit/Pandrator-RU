@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Play, RefreshCw, X } from '@lucide/svelte';
   import type {
     StageRerunImpact,
@@ -159,7 +160,7 @@
         <button
           onclick={onclose}
           class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-          >Cancel</button
+          >{translate('Cancel')}</button
         >
         <button
           onclick={() => onrerun(pendingRun.stage)}
@@ -238,7 +239,7 @@
         <button
           onclick={onclose}
           class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-          >Cancel</button
+          >{translate('Cancel')}</button
         >
         <button
           onclick={() => onrefresh(pendingMismatch)}

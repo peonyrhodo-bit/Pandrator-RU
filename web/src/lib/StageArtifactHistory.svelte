@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     Check,
     ChevronDown,
@@ -86,12 +87,12 @@
         onclick={onpreview}
         class="flex items-center gap-1 text-xs font-semibold text-[var(--accent)]"
       >
-        Preview selected<ChevronRight size={13} />
+        {translate('Preview selected')}<ChevronRight size={13} />
       </button>
       {#if !outputsOnly}<button
           onclick={onclear}
           class="muted text-xs font-semibold hover:text-red-500"
-          >Clear selection</button
+          >{translate('Clear selection')}</button
         >{/if}
     {:else}
       <span class="muted text-xs"
@@ -155,7 +156,7 @@
                       >
                       {#if selected}<span
                           class="selected-chip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[.65rem] font-bold uppercase tracking-wide"
-                          ><Check size={10} /> Selected</span
+                          ><Check size={10} /> {translate('Selected')}</span
                         >{/if}
                       {#if artifact.state && artifact.state !== 'current'}<span
                           class="muted rounded-full bg-[var(--paper-strong)] px-2 py-0.5 text-[.65rem] font-semibold"
@@ -199,16 +200,17 @@
                 <div class="flex shrink-0 gap-2 sm:justify-end">
                   {#if outputsOnly && onpreviewversion}<button
                       onclick={() => onpreviewversion?.(artifact)}
-                      class="history-action"><Eye size={13} /> Preview</button
+                      class="history-action"
+                      ><Eye size={13} /> {translate('Preview')}</button
                     >{:else if selected && canPreview}
                     <button onclick={onpreview} class="history-action"
-                      ><Eye size={13} /> Preview</button
+                      ><Eye size={13} /> {translate('Preview')}</button
                     >
                   {:else}
                     <button
                       onclick={() => onselect(artifact.id)}
                       class="history-action"
-                      ><RotateCcw size={13} /> Select</button
+                      ><RotateCcw size={13} /> {translate('Select')}</button
                     >
                   {/if}
                   {#if selected && onfork}
@@ -242,7 +244,7 @@
                 class="animate-spin"
                 size={14}
               />{/if}
-            Load earlier versions
+            {translate('Load earlier versions')}
           </button>
         {/if}
       </div>

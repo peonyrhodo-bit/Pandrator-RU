@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Check, Eye, LoaderCircle, Play, Plus, X } from '@lucide/svelte';
   import { onMount, tick, untrack } from 'svelte';
   import { apiJson } from './api';
@@ -818,13 +819,16 @@
   >
     <div>
       <h3 class="font-semibold">
-        {compactInstruction ? 'Whole-segment instruction' : actionTitle}
+        {compactInstruction
+          ? translate('Whole-segment instruction')
+          : actionTitle}
       </h3>
       <p class="muted mt-1 text-xs" class:sr-only={compactInstruction}>
-        Segment {target.item.ordinal + 1} · {target.start === 0 &&
+        {translate('Segment')}
+        {target.item.ordinal + 1} · {target.start === 0 &&
         target.end ===
           Array.from(target.item.optimized_text ?? target.item.text).length
-          ? 'Whole block'
+          ? translate('Whole block')
           : cursorMode
             ? 'At cursor'
             : 'Selected text'}{target.runId ? ' · Historical run' : ''}
@@ -874,7 +878,7 @@
         {error}
         {#if !context && !frozen}<button
             class="underline"
-            onclick={() => void load()}>Retry</button
+            onclick={() => void load()}>{translate('Retry')}</button
           >{/if}
       </p>{/if}
     {#if message}<p class="text-sm text-[var(--accent)]" role="status">
@@ -942,7 +946,7 @@
         {:else}
           {#if editingVoice}<section
               class="editor-group speaker-section"
-              aria-label="Speaker and voice"
+              aria-label={translate('Speaker and voice')}
             >
               {#if creating}
                 <label class="block text-sm font-medium"
@@ -959,7 +963,7 @@
                   >
                     {#each voiceCategories as entry}<option value={entry}
                         >{entry === 'unspecified'
-                          ? 'Unknown'
+                          ? translate('Unknown')
                           : entry[0].toUpperCase() + entry.slice(1)}</option
                       >{/each}
                   </select></label
@@ -975,14 +979,14 @@
                     onclick={() => {
                       creating = false;
                       characterName = '';
-                    }}>Cancel</button
+                    }}>{translate('Cancel')}</button
                   >
                 </div>
               {:else}
                 <div class="flex items-end gap-2">
                   <div class="min-w-0 flex-1" data-speaker-select>
                     <SpeechAutocomplete
-                      label="Speaker"
+                      label={translate('Speaker')}
                       value={speaker}
                       choices={[
                         {
@@ -1009,8 +1013,8 @@
                   </div>
                   <button
                     class="btn btn-sm mb-0.5"
-                    aria-label="Add speaker"
-                    title="Add speaker"
+                    aria-label={translate('Add speaker')}
+                    title={translate('Add speaker')}
                     onclick={() => (creating = true)}><Plus size={15} /></button
                   >
                 </div>
@@ -1022,7 +1026,7 @@
                     >
                       {#each voiceCategories as entry}<option value={entry}
                           >{entry === 'unspecified'
-                            ? 'Unknown'
+                            ? translate('Unknown')
                             : entry[0].toUpperCase() + entry.slice(1)}</option
                         >{/each}
                     </select></label
@@ -1041,7 +1045,8 @@
                   <summary
                     >Override voice for {wholeBlock
                       ? 'this segment'
-                      : 'these words'} (optional)</summary
+                      : 'these words'}
+                    {translate('(optional)')}</summary
                   >
                   <div class="mt-2 space-y-2">
                     <SpeechAutocomplete
@@ -1181,7 +1186,7 @@
                       min="50"
                       max="5000"
                       step="50"
-                      placeholder="Model default"
+                      placeholder={translate('Model default')}
                       bind:value={cueDuration}
                     />
                   </label>
@@ -1287,7 +1292,9 @@
           <summary class="cursor-pointer py-2">Inherited directions</summary>
           <div class="mt-2 space-y-3">
             {#if deliveryDescription(rootDirections)}<div>
-                <p class="muted text-xs">Whole-segment direction</p>
+                <p class="muted text-xs">
+                  {translate('Whole-segment direction')}
+                </p>
                 <p class="whitespace-pre-wrap text-sm">
                   {deliveryDescription(rootDirections)}
                 </p>
@@ -1433,14 +1440,14 @@
             (cursorMode && !cueKind)}
           onclick={() => void saveEdit()}
           ><Check size={15} />{busy
-            ? 'Saving…'
+            ? translate('Saving…')
             : compactInstruction
               ? 'Save instruction'
               : editingVoice
                 ? 'Save assignment'
                 : editingCue
                   ? 'Insert cue'
-                  : 'Save'}</button
+                  : translate('Save')}</button
         >{/if}
       {#if context?.editable && !target.runId}<button
           class="btn btn-sm"
@@ -1449,11 +1456,12 @@
             !localDirty ||
             (editingVoice && !voiceEnabled) ||
             (cursorMode && !cueKind)}
-          onclick={() => void inspect()}><Eye size={15} />Preview</button
+          onclick={() => void inspect()}
+          ><Eye size={15} />{translate('Preview')}</button
         >
       {/if}
       <button class="btn btn-sm" disabled={!canPlay || busy} onclick={onplay}
-        ><Play size={14} />Play segment</button
+        ><Play size={14} />{translate('Play segment')}</button
       >
     </div>
   </div>
@@ -1479,7 +1487,7 @@
       </p>
       <div class="mt-4 flex justify-end gap-2">
         <button class="btn" onclick={() => (pendingLeave = null)}
-          >Keep editing</button
+          >{translate('Keep editing')}</button
         ><button
           class="btn btn-primary"
           onclick={() => {
@@ -1493,7 +1501,7 @@
             }
             pendingLeave = null;
             next?.();
-          }}>Discard and continue</button
+          }}>{translate('Discard and continue')}</button
         >
       </div>
     </div>

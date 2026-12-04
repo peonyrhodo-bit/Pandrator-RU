@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import {
     Clock3,
@@ -140,7 +141,7 @@
     <button
       onclick={() => (activeTab = 'settings')}
       class:active={activeTab === 'settings'}
-      ><SlidersHorizontal size={15} /> Settings</button
+      ><SlidersHorizontal size={15} /> {translate('Settings')}</button
     >
     <button
       onclick={() => (activeTab = 'history')}
@@ -181,7 +182,7 @@
       <SettingsPanel
         {sessionId}
         section="translation"
-        title="Translation"
+        title={translate('Translation')}
         description="May translate directly from source or from a corrected revision."
         collapsible
       />
@@ -218,11 +219,13 @@
                 <article>
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <strong>Revision {revision.revision_number}</strong
+                      <strong
+                        >{translate('Revision')}
+                        {revision.revision_number}</strong
                       >{#if revision.id === document.active_revision_id}<span
                           class="badge">Current</span
                         >{/if}{#if revision.reviewed}<span
-                          class="badge reviewed">Reviewed</span
+                          class="badge reviewed">{translate('Reviewed')}</span
                         >{/if}
                     </div>
                     <div class="muted mt-1 flex flex-wrap gap-x-2 text-xs">

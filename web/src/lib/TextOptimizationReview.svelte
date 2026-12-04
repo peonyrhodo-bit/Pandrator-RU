@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     Check,
@@ -163,7 +164,8 @@
           checked={changedOnly}
           onchange={toggleChangedOnly}
           class="accent-[var(--accent)]"
-        /> Changed only</label
+        />
+        {translate('Changed only')}</label
       >
       <label
         class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-xs font-semibold"
@@ -171,7 +173,8 @@
           type="checkbox"
           bind:checked={diffView}
           class="accent-[var(--accent)]"
-        /> Diff view</label
+        />
+        {translate('Diff view')}</label
       >
       <WorkspaceMaximizeButton
         {maximized}
@@ -248,10 +251,9 @@
         aria-label="Optimization review pages"
       >
         <span class="muted tabular-nums"
-          >Showing {pageStart + 1}–{Math.min(
-            pageStart + PAGE_SIZE,
-            visibleRows.length
-          )} of {visibleRows.length} items</span
+          >{translate('Showing')}
+          {pageStart + 1}–{Math.min(pageStart + PAGE_SIZE, visibleRows.length)} of
+          {visibleRows.length} items</span
         >
         <div class="flex items-center gap-2">
           <button
@@ -259,17 +261,17 @@
             onclick={() => changePage(pageIndex - 1)}
             disabled={pageIndex === 0}
             class="flex items-center gap-1 rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-semibold disabled:opacity-35"
-            ><ChevronLeft size={14} /> Previous</button
+            ><ChevronLeft size={14} /> {translate('Previous')}</button
           >
           <span class="min-w-20 text-center tabular-nums"
-            >Page {pageIndex + 1} of {pageCount}</span
+            >{translate('Page')} {pageIndex + 1} of {pageCount}</span
           >
           <button
             type="button"
             onclick={() => changePage(pageIndex + 1)}
             disabled={pageIndex >= pageCount - 1}
             class="flex items-center gap-1 rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-semibold disabled:opacity-35"
-            >Next <ChevronRight size={14} /></button
+            >{translate('Next')} <ChevronRight size={14} /></button
           >
         </div>
       </nav>{/if}
@@ -282,7 +284,7 @@
       <button
         onclick={onclose}
         class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-        >Close</button
+        >{translate('Close')}</button
       >
       <button
         onclick={save}

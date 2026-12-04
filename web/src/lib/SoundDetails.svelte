@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { errorMessage } from './errors';
   import SoundPreview from './SoundPreview.svelte';
@@ -70,7 +71,7 @@
     <button
       class="btn btn-secondary"
       onclick={onclose}
-      aria-label="Close sound details">Close</button
+      aria-label="Close sound details">{translate('Close')}</button
     >
   </header>
   {#if error}<p role="alert" class="mb-3 text-[var(--danger)]">{error}</p>{/if}
@@ -83,7 +84,7 @@
       }}
     >
       <label class="block text-sm"
-        >Name<input
+        >{translate('Name')}<input
           class="sound-field mt-1"
           bind:value={name}
           required
@@ -91,13 +92,16 @@
         /></label
       >
       <label class="block text-sm"
-        >Tags <span class="muted">(comma separated)</span><input
+        >{translate('Tags')}
+        <span class="muted">{translate('(comma separated)')}</span><input
           class="sound-field mt-1"
           bind:value={tags}
         /></label
       >
       <div class="flex flex-wrap gap-2">
-        <button class="btn btn-primary" disabled={busy}>Save</button>
+        <button class="btn btn-primary" disabled={busy}
+          >{translate('Save')}</button
+        >
         <button
           type="button"
           class="btn btn-secondary"
@@ -124,7 +128,7 @@
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span class="text-sm"
               >{variant.provenance.kind === 'music'
-                ? 'Music · '
+                ? translate('Music ·')
                 : ''}{variant.duration_seconds?.toFixed(2)}s · {variant
                 .provenance.operation === 'import'
                 ? 'Imported'
@@ -142,7 +146,7 @@
                   class="btn btn-secondary"
                   disabled={busy}
                   onclick={() => change({ preferred_variant_id: variant.id })}
-                  >Use by default</button
+                  >{translate('Use by default')}</button
                 >{/if}
             </div>
           </div>
@@ -180,7 +184,7 @@
       {#if detail.variants.next_cursor}<button
           class="btn btn-secondary"
           onclick={() => load(detail?.variants.next_cursor ?? undefined)}
-          disabled={busy}>Next variants</button
+          disabled={busy}>{translate('Next variants')}</button
         >{/if}
     </div>
   {/if}

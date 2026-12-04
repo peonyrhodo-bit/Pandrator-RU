@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { FolderPlus, Save, Trash2 } from '@lucide/svelte';
   import { managerApi } from './admin-api';
   import { errorMessage } from './errors';
@@ -76,7 +77,7 @@
       </p>
     </div>
     <button class="btn btn-primary" onclick={save} disabled={loading || saving}>
-      <Save size={15} />{saving ? 'Saving…' : 'Save MCP paths'}
+      <Save size={15} />{saving ? translate('Saving…') : 'Save MCP paths'}
     </button>
   </div>
 
@@ -112,7 +113,7 @@
           class="grid gap-2 rounded-xl border border-[var(--line)] p-3 sm:grid-cols-[10rem_1fr_auto]"
         >
           <label class="text-xs font-semibold">
-            Name
+            {translate('Name')}
             <input
               class="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm"
               bind:value={root.name}

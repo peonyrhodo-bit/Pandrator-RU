@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { EllipsisVertical } from '@lucide/svelte';
   import { tick, type Snippet } from 'svelte';
 
@@ -66,7 +67,7 @@
     }
   }}
 >
-  <strong>Segment {segmentNumber}</strong>
+  <strong>{translate('Segment')} {segmentNumber}</strong>
   {#if contentReady}{@render children()}{/if}
 </div>
 

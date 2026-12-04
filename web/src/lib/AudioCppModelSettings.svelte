@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { ChevronDown, RotateCcw } from '@lucide/svelte';
   import type { TtsRequestParameter } from './api-models';
   import {
@@ -147,12 +148,13 @@
             )}
         >
           <option value=""
-            >Model default{parameter.default != null
+            >{translate('Model default')}{parameter.default != null
               ? ` (${parameter.default})`
               : ''}</option
           >
-          {#if parameter.type === 'boolean'}<option value="true">Enabled</option
-            ><option value="false">Disabled</option>
+          {#if parameter.type === 'boolean'}<option value="true"
+              >{translate('Enabled')}</option
+            ><option value="false">{translate('Disabled')}</option>
           {:else}{#each parameter.enum ?? [] as option}<option value={option}
                 >{option.replaceAll('_', ' ')}</option
               >{/each}{/if}
@@ -164,7 +166,7 @@
           maxlength="1200"
           value={setting == null ? '' : String(setting)}
           placeholder={parameter.default == null
-            ? 'Model default'
+            ? translate('Model default')
             : `Default: ${parameter.default}`}
           oninput={(event) => change(key, event.currentTarget.value)}
         />
@@ -177,7 +179,7 @@
           min={parameter.minimum ?? parameter.exclusive_minimum}
           max={parameter.maximum ?? parameter.exclusive_maximum}
           placeholder={parameter.default == null
-            ? 'Model default'
+            ? translate('Model default')
             : `Default: ${parameter.default}`}
           oninput={(event) => {
             const input = event.currentTarget;
@@ -217,7 +219,7 @@
         class="muted mt-1 flex items-center gap-1 text-[.65rem] hover:text-[var(--accent)]"
         onclick={() => change(key, null)}
         aria-label={`Reset ${labels[key] ?? key} to model default`}
-        ><RotateCcw size={10} /> Use model default</button
+        ><RotateCcw size={10} /> {translate('Use model default')}</button
       >{/if}
   </div>
 {/snippet}

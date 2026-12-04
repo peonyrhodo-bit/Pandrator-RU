@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     ArrowLeft,
@@ -316,13 +317,13 @@
       <button
         onclick={onback}
         class="muted mb-3 flex items-center gap-2 text-sm"
-        ><ArrowLeft size={15} /> Workspace</button
+        ><ArrowLeft size={15} /> {translate('Workspace')}</button
       >
       <h1 class="mt-2 text-3xl font-semibold">
         {mode === 'rvc'
-          ? 'RVC conversion'
+          ? translate('RVC conversion')
           : mode === 'training'
-            ? 'XTTS fine-tuning'
+            ? translate('XTTS fine-tuning')
             : 'RVC conversion and XTTS fine-tuning'}
       </h1>
       <p class="muted mt-2 max-w-3xl">
@@ -336,7 +337,7 @@
     <button
       onclick={load}
       class="rounded-xl border border-[var(--line)] p-2.5"
-      aria-label="Refresh"><RefreshCw size={17} /></button
+      aria-label={translate('Refresh')}><RefreshCw size={17} /></button
     >
   </header>
   {#if error}<div
@@ -361,9 +362,10 @@
           <AudioWaveform size={21} />
         </div>
         <div>
-          <h2 class="text-xl font-semibold">RVC conversion</h2>
+          <h2 class="text-xl font-semibold">{translate('RVC conversion')}</h2>
           <p class="muted text-sm">
-            Service {rvc.available ? 'ready' : 'unavailable'}
+            {translate('Service')}
+            {rvc.available ? 'ready' : 'unavailable'}
           </p>
         </div>
       </div>
@@ -399,11 +401,11 @@
       <div class="my-6 border-t border-[var(--line)]"></div>
       <div class="mb-4 grid gap-3 sm:grid-cols-2">
         <label class="text-sm font-semibold"
-          >Project<select
+          >{translate('Project')}<select
             class="field"
             bind:value={candidateProject}
             onchange={() => void loadCandidates()}
-            ><option value="">All projects</option
+            ><option value="">{translate('All projects')}</option
             >{#each appState.sessions as project (project.id)}<option
                 value={project.id}>{project.name}</option
               >{/each}</select
@@ -444,12 +446,12 @@
               >{/each}</select
           ></label
         ><label class="text-sm font-semibold"
-          >RVC model<select bind:value={rvcModel} class="field"
+          >{translate('RVC model')}<select bind:value={rvcModel} class="field"
             >{#each rvc.items as item}<option value={item}>{item}</option
               >{/each}</select
           ></label
         ><label class="text-sm font-semibold"
-          >Pitch<input
+          >{translate('Pitch')}<input
             type="number"
             bind:value={pitch}
             min="-24"
@@ -482,7 +484,9 @@
         >
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           <label class="text-sm font-semibold"
-            >Pitch detector<select bind:value={f0Method} class="field"
+            >{translate('Pitch detector')}<select
+              bind:value={f0Method}
+              class="field"
               ><option value="rmvpe">RMVPE</option><option value="harvest"
                 >Harvest</option
               ><option value="crepe">CREPE</option><option value="pm">PM</option
@@ -497,7 +501,7 @@
               max="7"
             /></label
           ><label class="text-sm font-semibold"
-            >Index rate<input
+            >{translate('Index rate')}<input
               class="field"
               type="number"
               bind:value={indexRate}
@@ -541,7 +545,7 @@
           <BrainCircuit size={21} />
         </div>
         <div>
-          <h2 class="text-xl font-semibold">XTTS fine-tuning</h2>
+          <h2 class="text-xl font-semibold">{translate('XTTS fine-tuning')}</h2>
           <p class="muted text-sm">Long-running, recoverable worker job</p>
         </div>
       </div>
@@ -564,7 +568,10 @@
               >{/each}</select
           ></label
         ><label class="text-sm font-semibold"
-          >Language<input bind:value={language} class="field" /></label
+          >{translate('Language')}<input
+            bind:value={language}
+            class="field"
+          /></label
         ><label class="text-sm font-semibold"
           >Epochs<input
             type="number"
@@ -625,7 +632,7 @@
           ><label class="text-sm font-semibold"
             >Alignment model<input
               bind:value={alignmentModel}
-              placeholder="Automatic"
+              placeholder={translate('Automatic')}
               class="field"
             /></label
           ><label class="text-sm font-semibold"
@@ -734,11 +741,11 @@
             </div>
             {#if ['queued', 'running'].includes(item.status)}<button
                 onclick={() => cancel(item)}
-                class="text-xs font-semibold">Cancel</button
+                class="text-xs font-semibold">{translate('Cancel')}</button
               >{:else if ['failed', 'interrupted', 'canceled'].includes(item.status)}<button
                 onclick={() => retry(item)}
                 disabled={busy}
-                class="text-xs font-semibold">Retry</button
+                class="text-xs font-semibold">{translate('Retry')}</button
               >{:else if item.output_artifact_id}<a
                 href={`/api/v1/artifacts/${item.output_artifact_id}/content`}
                 class="text-xs font-semibold">Manifest</a

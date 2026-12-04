@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import { ArrowRight, X } from '@lucide/svelte';
   import { sessionApi } from './domain-api';
@@ -205,7 +206,7 @@
               onclick={() => setWorkflowKind('subtitles')}
               class:active={payload.value.workflow_kind === 'subtitles'}
               class="workspace-kind"
-              ><strong>Subtitles</strong><span
+              ><strong>{translate('Subtitles')}</strong><span
                 >SRT, VTT, or concatenated text; no voice or video controls.</span
               ></button
             ><button
@@ -223,14 +224,18 @@
       {/if}
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
         <label class="text-sm font-semibold"
-          >Source language<select bind:value={sourceLanguage} class="field"
+          >{translate('Source language')}<select
+            bind:value={sourceLanguage}
+            class="field"
             >{#each LANGUAGE_OPTIONS as item}<option value={item.value}
                 >{item.label}</option
               >{/each}</select
           ></label
         >
         {#if transformations.translate}<label class="text-sm font-semibold"
-            >Target language<select bind:value={targetLanguage} class="field"
+            >{translate('Target language')}<select
+              bind:value={targetLanguage}
+              class="field"
               >{#each LANGUAGE_OPTIONS.filter((item) => item.value !== 'auto') as item}<option
                   value={item.value}>{item.label}</option
                 >{/each}</select
@@ -313,10 +318,12 @@
                 class="field"
                 ><option value="source">Source text/subtitles</option><option
                   value="correction"
-                  disabled={!transformations.correct}>Correction</option
+                  disabled={!transformations.correct}
+                  >{translate('Correction')}</option
                 ><option
                   value="translation"
-                  disabled={!transformations.translate}>Translation</option
+                  disabled={!transformations.translate}
+                  >{translate('Translation')}</option
                 ></select
               ></label
             >{/if}
@@ -337,12 +344,12 @@
         <button
           onclick={onclose}
           class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-          >Cancel</button
+          >{translate('Cancel')}</button
         ><button
           onclick={save}
           disabled={saving}
           class="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
-          >{saving ? 'Saving…' : 'Save workflow'}</button
+          >{saving ? translate('Saving…') : 'Save workflow'}</button
         >
       </footer>
     {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { RefreshCw, WandSparkles } from '@lucide/svelte';
 
   let {
@@ -71,7 +72,7 @@
   class:compact
   {disabled}
   aria-label={`Regenerate segment ${segmentNumber}`}
-  title="Regeneration options"
+  title={translate('Regeneration options')}
   aria-haspopup="menu"
   aria-controls={id}
   aria-expanded={expanded}
@@ -111,7 +112,7 @@
       event.stopPropagation();
       close();
       onregenerate();
-    }}><RefreshCw size={14} />Regenerate</button
+    }}><RefreshCw size={14} />{translate('Regenerate')}</button
   >
   <button
     type="button"

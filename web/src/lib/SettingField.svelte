@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { RuntimeCapabilities } from './api-models';
   import { sttLanguageProblem } from './stt-language-policy';
   import { Plus, Trash2 } from '@lucide/svelte';
@@ -89,7 +90,9 @@
         checked={value}
         onchange={(event) => onchange(event.currentTarget.checked)}
         class="accent-[var(--accent)]"
-      /><span class="font-normal">{value ? 'Enabled' : 'Disabled'}</span></span
+      /><span class="font-normal"
+        >{value ? translate('Enabled') : translate('Disabled')}</span
+      ></span
     >
   {:else if choices}
     <select
@@ -117,7 +120,7 @@
             String(item.value),
             sourceLanguage
           )
-            ? ' · unsupported language'
+            ? translate('· unsupported language')
             : ''}</option
         >{/each}
     </select>
@@ -177,7 +180,8 @@
         /><button
           type="button"
           onclick={addObject}
-          class="btn btn-sm btn-secondary"><Plus size={13} /> Add</button
+          class="btn btn-sm btn-secondary"
+          ><Plus size={13} /> {translate('Add')}</button
         ></span
       >
     </span>

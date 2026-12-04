@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   export type GenerationAlternateDraft = {
     segmentIds: string[];
     sourceTts: Record<string, unknown>;
@@ -364,7 +365,8 @@
           id="alternate-regeneration-title"
           class="mt-1 text-xl font-semibold"
         >
-          Regenerate {alternateSegmentIds.length} selected segment{alternateSegmentIds.length ===
+          {translate('Regenerate')}
+          {alternateSegmentIds.length} selected segment{alternateSegmentIds.length ===
           1
             ? ''
             : 's'} with…
@@ -378,7 +380,7 @@
         class="action"
         aria-label="Close alternate regeneration"
         disabled={submitting}
-        onclick={() => close()}>Close</button
+        onclick={() => close()}>{translate('Close')}</button
       >
     </header>
 
@@ -416,18 +418,18 @@
               };
             }}
           >
-            <option value="">Choose a service</option>
+            <option value="">{translate('Choose a service')}</option>
             {#each selectableTtsServices(speechOptions.catalogue.services, alternateTts.service) as service}
               <option value={service.id} disabled={service.online === false}
                 >{service.name ?? service.id}{service.online === false
-                  ? ' · unavailable'
+                  ? translate('· unavailable')
                   : ''}</option
               >
             {/each}
           </select>
         </label>
         <label class="text-sm font-semibold"
-          >Model
+          >{translate('Model')}
           <select
             class="field mt-1 w-full"
             value={String(alternateTts.model ?? '')}
@@ -456,7 +458,7 @@
             }}
           >
             {#if !alternateModels.length}<option value=""
-                >Service default</option
+                >{translate('Service default')}</option
               >{/if}
             {#each alternateModels as model}<option value={model}
                 >{model}</option
@@ -474,7 +476,7 @@
               alternateTts = { ...alternateTts, voice, speaker: voice };
             }}
           >
-            <option value="">Service default</option>
+            <option value="">{translate('Service default')}</option>
             {#each alternateVoices as voice}<option value={voice.id}
                 >{onvoicelabel(voice)}</option
               >{/each}
@@ -486,7 +488,7 @@
         </label>
         <div>
           <LanguageSelect
-            label="Speech language"
+            label={translate('Speech language')}
             value={String(alternateTts.language ?? '')}
             options={alternateLanguages}
             allowCustom={alternateLanguageSupport?.coverage !== 'exact'}
@@ -598,7 +600,7 @@
         {#if alternateRvc.enabled}
           <div class="mt-3 grid gap-3 sm:grid-cols-3">
             <label class="text-sm font-semibold"
-              >RVC model
+              >{translate('RVC model')}
               <select
                 class="field mt-1 w-full"
                 value={String(alternateRvc.model ?? '')}
@@ -609,13 +611,13 @@
                     rvc_model: event.currentTarget.value
                   })}
               >
-                <option value="">Choose a model</option>
+                <option value="">{translate('Choose a model')}</option>
                 {#each rvcModels as model}<option value={model}>{model}</option
                   >{/each}
               </select>
             </label>
             <label class="text-sm font-semibold"
-              >Pitch
+              >{translate('Pitch')}
               <input
                 class="field mt-1 w-full"
                 type="number"
@@ -630,7 +632,7 @@
               />
             </label>
             <label class="text-sm font-semibold"
-              >Index rate
+              >{translate('Index rate')}
               <input
                 class="field mt-1 w-full"
                 type="number"
@@ -656,7 +658,9 @@
       {#if alternateRvc.enabled && !rvcModels.length}<p
           class="mt-3 text-sm text-red-500"
         >
-          No RVC models are available. Add one in RVC management first.
+          {translate(
+            'No RVC models are available. Add one in RVC management first.'
+          )}
         </p>{/if}
     </fieldset>
     {#if alternateError}
@@ -664,7 +668,7 @@
     {/if}
     <footer class="mt-6 flex justify-end gap-3">
       <button class="action" disabled={submitting} onclick={() => close()}
-        >Cancel</button
+        >{translate('Cancel')}</button
       >
       <button
         class="action primary"

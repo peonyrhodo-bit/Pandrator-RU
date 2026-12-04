@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onDestroy, untrack } from 'svelte';
   import { X, Play, LoaderCircle } from '@lucide/svelte';
   import { speechServiceApi } from './admin-api';
@@ -245,7 +246,7 @@
               bind:value={service}
               onchange={() => (model = '')}
               disabled={busy}
-              ><option value="">Choose a service</option
+              ><option value="">{translate('Choose a service')}</option
               >{#each services as item}<option value={item.id}
                   >{item.name}</option
                 >{/each}</select
@@ -256,7 +257,7 @@
               class="input mt-1 w-full"
               bind:value={model}
               disabled={busy || !service}
-              ><option value="">Choose a model</option
+              ><option value="">{translate('Choose a model')}</option
               >{#each renderer?.models ?? [] as item}<option value={item}
                   >{renderer?.model_catalog?.find((entry) => entry.id === item)
                     ?.label ?? item}</option
@@ -280,7 +281,7 @@
             bind:checked={inheritDirections}
             disabled={busy}
           />
-          Use saved style directions
+          {translate('Use saved style directions')}
         </label>
         {#if directionNotice}<p class="muted text-xs" role="status">
             {directionNotice}
@@ -337,7 +338,8 @@
                       >Open samples &amp; setup</button
                     >{:else}<a
                       class="text-sm text-[var(--accent)] underline"
-                      href={setupHref(binding)}>Check service and model</a
+                      href={setupHref(binding)}
+                      >{translate('Check service and model')}</a
                     >{/if}
                 {/if}
               {/if}

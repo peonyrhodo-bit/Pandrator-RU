@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Download } from '@lucide/svelte';
   import { soundAudioUrl, type SoundCandidate } from './sound-api';
 
@@ -14,6 +15,7 @@
     href={soundAudioUrl(candidate.artifact_id)}
     download
     aria-label={`Download ${label}`}
-    title="Download original audio file"><Download size={14} /> Download</a
+    title="Download original audio file"
+    ><Download size={14} /> {translate('Download')}</a
   >
 {/if}

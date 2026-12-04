@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { tick } from 'svelte';
   import { emotionChoices, emotionChoiceKind } from './speech-emotions';
   import { deliverySupport, type SpeechCapabilities } from './speech-support';
@@ -43,7 +44,9 @@
 </script>
 
 <label class="emotion-label" for={id}
-  >Emotion{#if mixed}<span class="muted"> · Mixed</span>{/if}</label
+  >{translate('Emotion')}{#if mixed}<span class="muted">
+      · Mixed</span
+    >{/if}</label
 >
 <select
   {id}
@@ -54,7 +57,9 @@
   onchange={(event) => void choose(event.currentTarget.value)}
 >
   <option value=""
-    >{mixed ? 'Mixed · leave unchanged' : 'Inherit the default'}</option
+    >{mixed
+      ? translate('Mixed · leave unchanged')
+      : translate('Inherit the default')}</option
   >
   {#each choices as emotion}<option value={emotion}
       >{emotion[0].toUpperCase() + emotion.slice(1)}</option

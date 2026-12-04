@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount, untrack } from 'svelte';
   import { ApiError } from './api';
   import { errorMessage } from './errors';
@@ -340,7 +341,7 @@
       class="btn"
       disabled={startBusy}
       onclick={onclose}
-      data-testid="generation-start-close">Close</button
+      data-testid="generation-start-close">{translate('Close')}</button
     >
   </header>
 
@@ -608,10 +609,12 @@
         data-testid="generation-start-submit">{submitLabel}</button
       >
       <button type="button" class="btn" disabled={startBusy} onclick={onclose}
-        >Cancel</button
+        >{translate('Cancel')}</button
       >
       {#if startBusy}
-        <span role="status" class="muted self-center text-sm">Starting…</span>
+        <span role="status" class="muted self-center text-sm"
+          >{translate('Starting…')}</span
+        >
       {/if}
     </div>
   </div>

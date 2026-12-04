@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     ListChecks,
     Eye,
@@ -69,7 +70,7 @@
     </div>
     {#if selected?.reviewed}<span
         class="rounded-lg bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold"
-        >Reviewed</span
+        >{translate('Reviewed')}</span
       >{/if}
   </header>
   <div class="mt-4 space-y-3 sm:ml-[3.75rem]">
@@ -97,7 +98,7 @@
             >{selected.active_segment_count ?? selected.segment_count} included blocks</strong
           >
           <span class="muted">
-            · {selected.reviewed ? 'Reviewed' : 'Not reviewed'}</span
+            · {selected.reviewed ? translate('Reviewed') : 'Not reviewed'}</span
           >
         </p>
         <p class="muted text-sm" data-testid="speech-plan-next-action">
@@ -153,7 +154,7 @@
             class="animate-spin"
             size={16}
           />{:else}<RefreshCw size={16} />{/if}{plan?.selected_revision_id
-          ? 'Prepare a new plan'
+          ? translate('Prepare a new plan')
           : 'Prepare speech plan'}</button
       >
       {#if selected}
@@ -168,7 +169,7 @@
             class="btn btn-secondary"
             disabled={busy || Boolean(plan?.blocked_reason)}
             onclick={() => void onreview()}
-            ><Check size={16} /> Mark reviewed</button
+            ><Check size={16} /> {translate('Mark reviewed')}</button
           >
         {/if}
       {/if}

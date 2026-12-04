@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { onDestroy, onMount, setContext, tick, untrack } from 'svelte';
@@ -444,7 +445,8 @@
       aria-label="Project location"
       class="mb-3 flex flex-wrap items-center gap-2 text-xs"
     >
-      <a class="muted underline underline-offset-4" href="/sessions">Projects</a
+      <a class="muted underline underline-offset-4" href="/sessions"
+        >{translate('Projects')}</a
       >
       {#if folderContext}<span class="muted" aria-hidden="true">/</span><a
           class="min-w-0 break-words text-[var(--accent)] underline underline-offset-4"
@@ -461,7 +463,7 @@
           class:active={active(tab.href)}
           aria-current={active(tab.href) ? 'page' : undefined}
           class="session-tab flex shrink-0 items-center gap-2 px-3 py-3 text-sm font-semibold"
-          ><Icon size={16} />{tab.label}</a
+          ><Icon size={16} />{translate(tab.label)}</a
         >{/each}
     </nav>
     <header class="mt-5 flex flex-wrap items-end justify-between gap-5">
@@ -477,7 +479,7 @@
             <input
               bind:this={nameInput}
               bind:value={nameDraft}
-              aria-label="Project name"
+              aria-label={translate('Project name')}
               maxlength="255"
               required
               disabled={savingName}
@@ -572,12 +574,12 @@
         <button
           class="btn btn-secondary"
           onclick={() => (assigningFolders = true)}
-          ><Folder size={16} />Folders</button
+          ><Folder size={16} />{translate('Folders')}</button
         >
         <div
           class="inline-flex rounded-xl border border-[var(--line)] bg-[var(--paper-strong)] p-1"
           role="group"
-          aria-label="Project interface"
+          aria-label={translate('Project interface')}
         >
           {#each ['simple', 'advanced'] as mode}<button
               type="button"
@@ -637,7 +639,9 @@
           {#key routeSessionId}{@render children()}{/key}
         {/if}
       {:else}
-        <p class="muted text-sm" role="status">Loading language controls…</p>
+        <p class="muted text-sm" role="status">
+          {translate('Loading language controls…')}
+        </p>
       {/if}
     </div>
   </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import LanguageSelect from '$lib/LanguageSelect.svelte';
   import { sttLanguageOptions } from '$lib/stt-language-policy';
   import { onDestroy, onMount } from 'svelte';
@@ -285,7 +286,7 @@
 <div class="mx-auto max-w-5xl space-y-7">
   <header>
     <h1 class="mt-2 text-4xl font-semibold tracking-[-.04em]">
-      Quick Transcribe
+      {translate('Quick Transcribe')}
     </h1>
     <p class="muted mt-3 max-w-2xl">
       Turn a file or a microphone recording into text or subtitles. No project
@@ -322,7 +323,7 @@
         class:selected={mode === 'record'}
         aria-pressed={mode === 'record'}
         disabled={busy || recording}
-        onclick={() => (mode = 'record')}>Record audio</button
+        onclick={() => (mode = 'record')}>{translate('Record audio')}</button
       >
     </div>
     {#if mode === 'upload'}
@@ -408,7 +409,7 @@
         </select>
       </label>
       {#if !isQwen}<LanguageSelect
-          label="Source language"
+          label={translate('Source language')}
           bind:value={language}
           options={sttLanguageOptions(
             capabilities,
@@ -443,7 +444,7 @@
               value={id}
               disabled={Boolean(sttLanguageProblem(capabilities, id, language))}
               >{label}{sttLanguageProblem(capabilities, id, language)
-                ? ' · unsupported language'
+                ? translate('· unsupported language')
                 : ''}</option
             >
           {/each}
@@ -483,8 +484,9 @@
         disabled={!file || busy || recording || Boolean(languageProblem)}
         onclick={transcribe}
       >
-        {#if uploading}<LoaderCircle size={17} class="animate-spin" /> Uploading…
-          {Math.round(uploadPercent)}%{:else}Transcribe{/if}
+        {#if uploading}<LoaderCircle size={17} class="animate-spin" />
+          {translate('Uploading…')}
+          {Math.round(uploadPercent)}%{:else}{translate('Transcribe')}{/if}
       </button>
       <span class="muted max-w-lg text-xs"
         >Uses your configured local or cloud STT service. Results expire one
@@ -499,7 +501,9 @@
     >
       <div class="flex flex-wrap items-center justify-between gap-4">
         <h2 class="text-xl font-semibold">
-          {job.result_available ? 'Your transcript' : 'Transcription'}
+          {job.result_available
+            ? 'Your transcript'
+            : translate('Transcription')}
         </h2>
         <div class="flex items-center gap-3">
           {#if running && job.status !== 'cancel_requested'}<button

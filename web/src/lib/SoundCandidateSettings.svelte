@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { SoundCandidate, SoundModel } from './sound-api';
 
   let { candidate, model }: { candidate: SoundCandidate; model?: SoundModel } =
@@ -20,7 +21,7 @@
   {:else}
     <dl class="settings-grid">
       <div>
-        <dt>Model</dt>
+        <dt>{translate('Model')}</dt>
         <dd>{model?.label ?? candidate.provenance.model_id ?? 'Unknown'}</dd>
       </div>
       <div>
@@ -28,7 +29,7 @@
         <dd>{candidate.provenance.duration_seconds ?? '—'} s</dd>
       </div>
       <div>
-        <dt>Seed</dt>
+        <dt>{translate('Seed')}</dt>
         <dd>{candidate.provenance.seed ?? 'Not recorded'}</dd>
       </div>
       <div>
@@ -37,20 +38,26 @@
       </div>
       {#if candidate.provenance.threads !== undefined}
         <div>
-          <dt>CPU threads</dt>
+          <dt>{translate('CPU threads')}</dt>
           <dd>{candidate.provenance.threads}</dd>
         </div>
       {/if}
       {#each Object.entries(settings) as [key, value] (key)}
         <div>
           <dt>{model?.parameters[key]?.label ?? key.replaceAll('_', ' ')}</dt>
-          <dd>{typeof value === 'boolean' ? (value ? 'On' : 'Off') : value}</dd>
+          <dd>
+            {typeof value === 'boolean'
+              ? value
+                ? translate('On')
+                : translate('Off')
+              : value}
+          </dd>
         </div>
       {/each}
     </dl>
     {#if candidate.provenance.prompt}
       <div>
-        <h3 class="mb-1 font-medium">Description</h3>
+        <h3 class="mb-1 font-medium">{translate('Description')}</h3>
         <p class="whitespace-pre-wrap break-words">
           {candidate.provenance.prompt}
         </p>
@@ -58,7 +65,9 @@
     {/if}
     {#if candidate.provenance.lyrics}
       <details>
-        <summary class="cursor-pointer text-[var(--accent)]">Lyrics</summary>
+        <summary class="cursor-pointer text-[var(--accent)]"
+          >{translate('Lyrics')}</summary
+        >
         <p class="mt-2 whitespace-pre-wrap break-words">
           {candidate.provenance.lyrics}
         </p>

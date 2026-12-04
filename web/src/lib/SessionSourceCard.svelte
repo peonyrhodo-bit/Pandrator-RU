@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import {
@@ -219,14 +220,14 @@
     : 'surface rounded-3xl border border-[var(--line)] p-5 sm:p-6'}
   aria-label="Project source"
 >
-  {#if simpleMode}<h2 class="mb-3 font-semibold">Source</h2>{/if}
+  {#if simpleMode}<h2 class="mb-3 font-semibold">{translate('Source')}</h2>{/if}
   {#if !compact}<header class="flex items-start gap-4">
       <span
         class="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]"
         ><FileInput size={21} /></span
       >
       <div class="min-w-0 flex-1">
-        <h2 class="text-lg font-semibold">Source</h2>
+        <h2 class="text-lg font-semibold">{translate('Source')}</h2>
         <p class="muted mt-1 text-sm">
           {sourceInfo?.subtitle.supported
             ? 'Authoritative subtitle text and its optional recording.'
@@ -260,7 +261,7 @@
           <button
             class="btn btn-sm"
             onclick={() => (preview = sourceInfo?.primary ?? null)}
-            ><Eye size={14} /> Preview</button
+            ><Eye size={14} /> {translate('Preview')}</button
           >
           <button
             class="btn btn-sm"
@@ -280,7 +281,8 @@
       <button
         class="btn btn-primary"
         disabled={busy || Boolean(sourceInfo?.blocked_reason)}
-        onclick={oninitialsource}><FileInput size={16} /> Add source</button
+        onclick={oninitialsource}
+        ><FileInput size={16} /> {translate('Add source')}</button
       >
     {/if}
     {#if sourceInfo?.subtitle.supported}
@@ -446,7 +448,7 @@
         </p>{/if}
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button class="btn" disabled={busy} onclick={() => (pending = null)}
-          >Cancel</button
+          >{translate('Cancel')}</button
         >
         {#if pending.role === 'primary'}<button
             class="btn"

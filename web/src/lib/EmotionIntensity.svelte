@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { SpeechCapabilities } from './speech-support';
   let {
     value,
@@ -50,9 +51,9 @@
         oninput={(event) => onchange?.(Number(event.currentTarget.value))}
       />
       <p class="muted flex justify-between text-xs">
-        <span>{native.min}</span><span>Default {native.default}</span><span
-          >{native.max}</span
-        >
+        <span>{native.min}</span><span
+          >{translate('Default')} {native.default}</span
+        ><span>{native.max}</span>
       </p>{/if}
     <p class="muted mt-2 text-xs">
       {!native

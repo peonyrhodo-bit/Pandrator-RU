@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import { CheckCircle2, KeyRound, Trash2 } from '@lucide/svelte';
   import { credentialApi } from './admin-api';
@@ -156,7 +157,7 @@
                 class="rounded-full border border-[var(--line)] px-2 py-0.5 text-[.62rem] font-bold uppercase"
                 >{item.credential_configured
                   ? `Key: ${item.credential_source}`
-                  : 'No key'}</span
+                  : translate('No key')}</span
               >
             </div>
             <p class="muted mt-1 text-xs">{item.description}</p>

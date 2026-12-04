@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     AlertTriangle,
     AudioLines,
@@ -411,7 +412,8 @@
       </p>
       {#if loadingAudioModels}
         <p class="muted mt-2 flex items-center gap-2 text-xs">
-          <LoaderCircle size={13} class="animate-spin" /> Loading configured models…
+          <LoaderCircle size={13} class="animate-spin" />
+          {translate('Loading configured models…')}
         </p>
       {:else if audioModelsError}
         <p class="mt-2 text-xs text-red-600">{audioModelsError}</p>

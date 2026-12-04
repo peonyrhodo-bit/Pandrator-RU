@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { deliverySupport, type SpeechCapabilities } from './speech-support';
   import { readable } from './audio-cpp-catalogue';
 
@@ -49,7 +50,7 @@
       </dd>
     </div>
     <div>
-      <dt>Emotion</dt>
+      <dt>{translate('Emotion')}</dt>
       <dd>
         <strong>{emotion.label}</strong>
         {#if capabilities.emotion?.mode === 'enum'}<p>
@@ -85,7 +86,7 @@
       </dd>
     </div>
     <div>
-      <dt>Multiple voices</dt>
+      <dt>{translate('Multiple voices')}</dt>
       <dd>
         Pandrator assembles separate voice requests in sequence.
         <p>Native multi-speaker input is not implemented.</p>

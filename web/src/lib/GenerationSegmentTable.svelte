@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     Pencil,
     Bell,
@@ -739,7 +740,7 @@
           : 'Display / subtitle text'}</th
       >
       {#if showAudioColumns}<th class="w-52">Audio take</th>
-        <th class="w-24">Status</th>{/if}
+        <th class="w-24">{translate('Status')}</th>{/if}
     </tr>
   </thead>
   <tbody bind:this={tbodyEl}>
@@ -1044,9 +1045,8 @@
               )}
               <label class="block-instruction-field">
                 <span
-                  >Whole-segment instruction <span
-                    class="muted"
-                    title={support.description}
+                  >{translate('Whole-segment instruction')}
+                  <span class="muted" title={support.description}
                     >{!performanceEnabled
                       ? 'Delivery off · '
                       : ''}{support.label}</span
@@ -1082,7 +1082,7 @@
                 {#if onsound}<button
                     class="action icon-action"
                     aria-label={`Add sound effect to segment ${item.ordinal + 1}`}
-                    title="Sound effect"
+                    title={translate('Sound effect')}
                     disabled={loading || item.removed}
                     onclick={(event) => {
                       event.stopPropagation();
@@ -1160,8 +1160,8 @@
                   }}
                   class="action icon-action"
                   aria-label={item.removed
-                    ? 'Restore segment'
-                    : 'Remove segment'}
+                    ? translate('Restore segment')
+                    : translate('Remove segment')}
                 >
                   {#if item.removed}<RotateCcw size={14} />{:else}<Trash2
                       size={14}
@@ -1197,7 +1197,7 @@
                       <WandSparkles size={12} />
                       <span class="truncate"
                         >{item.speech_plan?.version
-                          ? 'Review speech plan'
+                          ? translate('Review speech plan')
                           : 'Compare speech optimization'}</span
                       >
                       <span
@@ -1243,7 +1243,7 @@
                     </select></label
                   >
                   {#if multiVoice}<label
-                      >Voice
+                      >{translate('Voice')}
                       <select
                         value={item.voice ?? ''}
                         onchange={(event) =>
@@ -1256,7 +1256,7 @@
                         class="mini max-w-52"
                       >
                         <option value="">
-                          Inherited{inheritedVoice
+                          {translate('Inherited')}{inheritedVoice
                             ? ` · ${onvoices(item).find((voice) => voice.id.toLowerCase() === inheritedVoice.toLowerCase())?.name ?? inheritedVoice}`
                             : ' · service default'}
                         </option>
@@ -1267,7 +1267,7 @@
                       </select></label
                     >{/if}
                   <label
-                    >Language
+                    >{translate('Language')}
                     <select
                       value={item.language ?? ''}
                       onchange={(event) =>
@@ -1331,7 +1331,8 @@
                 class="mt-1 text-xs text-[var(--accent)]"
                 onclick={() => ontakehistory?.(item)}
               >
-                Show all {item.take_count ?? 0} recordings
+                {translate('Show all')}
+                {item.take_count ?? 0} recordings
               </button>
             {/if}
           </td>
@@ -1386,11 +1387,13 @@
             >
           {:else}
             <button type="button" class="mini" onclick={() => setShowAll(true)}
-              >Show all {items.length} loaded rows (enables find-in-page; slower)</button
+              >{translate('Show all')}
+              {items.length} loaded rows (enables find-in-page; slower)</button
             >
           {/if}
           <span class="muted ml-2 text-xs"
-            >Showing {visibleIndexes.length} of {items.length} loaded</span
+            >{translate('Showing')}
+            {visibleIndexes.length} of {items.length} loaded</span
           >
         </td>
       </tr>

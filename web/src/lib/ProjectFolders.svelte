@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     ChevronDown,
     Folder,
@@ -57,12 +58,15 @@
   });
 </script>
 
-<nav aria-label="Project folders" class="surface min-w-0 rounded-2xl p-3">
+<nav
+  aria-label={translate('Project folders')}
+  class="surface min-w-0 rounded-2xl p-3"
+>
   <div class="mb-3 flex items-center justify-between gap-2">
-    <h2 class="text-sm font-semibold">Folders</h2>
+    <h2 class="text-sm font-semibold">{translate('Folders')}</h2>
     <button
       class="btn btn-icon btn-secondary"
-      aria-label="New folder"
+      aria-label={translate('New folder')}
       onclick={oncreate}><FolderPlus size={16} /></button
     >
   </div>
@@ -74,7 +78,7 @@
       onchange={(event) => onselect(event.currentTarget.value)}
       class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 text-sm"
     >
-      <option value="">All projects</option>
+      <option value="">{translate('All projects')}</option>
       <option value="unfiled">Unfiled</option>
       {#each choices as folder}<option value={folder.id}
           >{folderPath(folder, folders)}</option
@@ -86,7 +90,8 @@
       class="folder-choice"
       class:selected={selected === ''}
       aria-current={selected === '' ? 'page' : undefined}
-      onclick={() => onselect('')}><Folders size={16} />All projects</button
+      onclick={() => onselect('')}
+      ><Folders size={16} />{translate('All projects')}</button
     >
     <button
       class="folder-choice"

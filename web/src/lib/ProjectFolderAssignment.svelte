@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { FolderPlus, LoaderCircle, X } from '@lucide/svelte';
   import { modalFocus } from './modal-focus';
@@ -122,7 +123,7 @@
   >
     <div class="flex items-center justify-between gap-3">
       <h2 id="project-folder-assignment-title" class="text-xl font-semibold">
-        Project folders
+        {translate('Project folders')}
       </h2>
       <button
         class="btn btn-icon btn-secondary"
@@ -166,14 +167,16 @@
           /></label
         ><label
           for="project-assignment-folder-parent"
-          class="mt-3 block text-xs font-semibold">Parent folder</label
+          class="mt-3 block text-xs font-semibold"
+          >{translate('Parent folder')}</label
         ><select
           id="project-assignment-folder-parent"
           bind:value={newParent}
           disabled={busy}
           class="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 text-sm"
-          ><option value="">Top level</option>{#each choices as folder}<option
-              value={folder.id}>{folderPath(folder, store.value.items)}</option
+          ><option value="">{translate('Top level')}</option
+          >{#each choices as folder}<option value={folder.id}
+              >{folderPath(folder, store.value.items)}</option
             >{/each}</select
         ><button
           class="btn btn-secondary mt-3"
@@ -195,7 +198,7 @@
       </div>{/if}
     <div class="mt-6 flex justify-end gap-2">
       <button class="btn btn-secondary" disabled={busy} onclick={close}
-        >Cancel</button
+        >{translate('Cancel')}</button
       ><button class="btn btn-primary" disabled={busy || !ready} onclick={save}
         >{#if busy}<LoaderCircle size={16} class="animate-spin" />{/if}Save
         folders</button

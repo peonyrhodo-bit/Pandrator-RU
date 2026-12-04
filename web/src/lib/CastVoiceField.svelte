@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { VoiceRecord } from './api-models';
   import type { VoiceBinding } from './generation-controls';
   import type VoiceLibraryModalType from './VoiceLibraryModal.svelte';
@@ -194,7 +195,7 @@
         class="btn btn-sm"
         {disabled}
         onclick={() => void browse()}
-        aria-label={`Choose ${label}`}>Choose voice</button
+        aria-label={`Choose ${label}`}>{translate('Choose voice')}</button
       >
     </div>
     {#if effective?.voice_description}<p
@@ -212,10 +213,11 @@
       {#if catalogVoice.kind === 'managed'}<button
           class="btn btn-sm mt-2"
           {disabled}
-          onclick={() => void browse(true)}>Samples &amp; setup</button
+          onclick={() => void browse(true)}
+          >{translate('Samples & setup')}</button
         >{:else}<a
           class="mt-2 inline-block text-xs text-[var(--accent)] underline"
-          href={setupHref(binding)}>Check service and model</a
+          href={setupHref(binding)}>{translate('Check service and model')}</a
         >{/if}
     {/if}
     {#if playing && catalogVoice?.preview_artifact_id}<div class="mt-3">
@@ -256,9 +258,8 @@
           ></label
         >
         <label class="block"
-          >Voice description <span class="muted"
-            >· for models that design a voice</span
-          ><textarea
+          >{translate('Voice description')}
+          <span class="muted">· for models that design a voice</span><textarea
             class="input mt-1 w-full"
             rows="2"
             maxlength="4000"

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { LoaderCircle, WandSparkles } from '@lucide/svelte';
   import { onDestroy, onMount } from 'svelte';
   import { voiceApi } from './admin-api';
@@ -182,17 +183,19 @@
     {#if receipt.artifact_id}
       <AudioPlayer
         src={`/api/v1/artifacts/${receipt.artifact_id}/content`}
-        label="Google voice audition"
+        label={translate('Google voice audition')}
       />
     {/if}
     {#if receipt.warning}<p role="alert" class="text-sm">
         {receipt.warning}
       </p>{/if}
-    <button class="btn btn-primary" onclick={ondone}>Open saved voice</button>
+    <button class="btn btn-primary" onclick={ondone}
+      >{translate('Open saved voice')}</button
+    >
   {:else}
     <div class="grid gap-4 sm:grid-cols-2">
       <label class="text-sm font-semibold"
-        >Voice name
+        >{translate('Voice name')}
         <input
           bind:value={name}
           disabled={busy || requested}
@@ -202,7 +205,9 @@
         />
       </label>
       <label class="text-sm font-semibold"
-        >{service.id === 'vertex_ai' ? 'Use with model' : 'Design model'}
+        >{service.id === 'vertex_ai'
+          ? translate('Use with model')
+          : translate('Design model')}
         <select
           bind:value={model}
           disabled={busy || requested}
@@ -219,30 +224,32 @@
       </label>
       <LanguageSelect
         bind:value={language}
-        label="Voice language"
+        label={translate('Voice language')}
         allowCustom={true}
         disabled={busy || requested}
       />
       <label class="text-sm font-semibold"
-        >Voice category
+        >{translate('Voice category')}
         <select
           bind:value={category}
           disabled={busy || requested}
           class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-3 font-normal"
         >
-          <option value="unspecified">Unspecified</option><option value="female"
-            >Female</option
-          ><option value="male">Male</option><option value="androgynous"
-            >Androgynous</option
+          <option value="unspecified">{translate('Unspecified')}</option><option
+            value="female">{translate('Female')}</option
+          ><option value="male">{translate('Male')}</option><option
+            value="androgynous">{translate('Androgynous')}</option
           >
         </select>
         <span class="muted mt-1 block text-xs font-normal"
-          >A library label. Describe the desired vocal traits below.</span
+          >{translate(
+            'A library label. Describe the desired vocal traits below.'
+          )}</span
         >
       </label>
     </div>
     <label class="block text-sm font-semibold"
-      >Voice description
+      >{translate('Voice description')}
       <textarea
         bind:value={prompt}
         disabled={busy || requested}
@@ -286,10 +293,10 @@
           !validLanguage}
       >
         <WandSparkles size={16} />{busy
-          ? 'Creating…'
+          ? translate('Creating…')
           : requested
-            ? 'Check creation request'
-            : 'Create & save voice'}
+            ? translate('Check creation request')
+            : translate('Create & save voice')}
       </button>
     </div>
   {/if}

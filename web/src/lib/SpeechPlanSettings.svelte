@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { LoaderCircle, Save, X } from '@lucide/svelte';
   import { onMount, tick } from 'svelte';
   import { sessionApi } from './domain-api';
@@ -341,7 +342,7 @@
         <button
           class="btn btn-secondary"
           disabled={saving}
-          onclick={() => showStep('edit')}>Keep editing</button
+          onclick={() => showStep('edit')}>{translate('Keep editing')}</button
         >
         <button class="btn btn-secondary" disabled={saving} onclick={onclose}
           >Discard changes</button
@@ -392,7 +393,7 @@
           {#if saving}<LoaderCircle
               size={16}
               class="animate-spin"
-            />{/if}Prepare a new plan
+            />{/if}{translate('Prepare a new plan')}
         </button>
       </footer>
     {:else}<form
@@ -599,13 +600,13 @@
           class="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-[var(--line)] pt-4"
         >
           {#if dirty}<span class="muted mr-auto text-sm" role="status"
-              >Unsaved changes</span
+              >{translate('Unsaved changes')}</span
             >{/if}
           <button
             type="button"
             class="btn btn-secondary"
             disabled={saving}
-            onclick={requestClose}>Cancel</button
+            onclick={requestClose}>{translate('Cancel')}</button
           >
           <button
             type="submit"

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from '$lib/errors';
   import {
     Check,
@@ -150,7 +151,7 @@
     <button
       onclick={() => (sourceDialog = true)}
       class="flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
-      ><Plus size={16} /> Add source</button
+      ><Plus size={16} /> {translate('Add source')}</button
     >
   </div>
   {#if error}<p class="mt-4 rounded-xl bg-red-500/10 p-3 text-sm text-red-500">
@@ -226,7 +227,7 @@
                   role: 'source',
                   relative_path: source.display_name
                 })}
-              class="action">Preview</button
+              class="action">{translate('Preview')}</button
             >{/if}{#if !source.attachment.is_current}<button
               onclick={() => makeCurrent(source)}
               class="action primary">Make current</button

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import {
     ArrowLeft,
@@ -79,7 +80,9 @@
 <div class="mx-auto max-w-6xl space-y-6 pb-8">
   <header class="flex flex-wrap items-start justify-between gap-4">
     <div class="max-w-3xl">
-      <h1 class="mt-2 text-3xl font-semibold tracking-tight">Audio models</h1>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight">
+        {translate('Audio models')}
+      </h1>
       <p class="muted mt-3 leading-relaxed">
         Compare local and cloud models by language, voice controls and licence.
       </p>
@@ -97,7 +100,7 @@
   >
     <div class="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <label class="text-xs font-semibold"
-        >Provider
+        >{translate('Provider')}
         <select class="field mt-1 w-full" bind:value={provider}>
           <option value="">All providers</option>
           {#each catalogue?.providers ?? [] as entry}<option value={entry.id}
@@ -106,7 +109,7 @@
         </select>
       </label>
       <label class="text-xs font-semibold sm:col-span-2 lg:col-span-1"
-        >Search models
+        >{translate('Search models')}
         <input
           class="field mt-1 w-full"
           type="search"
@@ -119,8 +122,8 @@
         >Task family
         <select class="field mt-1 w-full" bind:value={category}>
           <option value="">All tasks</option><option value="tts"
-            >Speech generation</option
-          ><option value="asr">Transcription</option><option
+            >{translate('Speech generation')}</option
+          ><option value="asr">{translate('Transcription')}</option><option
             value="voice_conversion">Voice conversion</option
           ><option value="audio_generation">Music and sound generation</option
           ><option value="audio_tools">Audio tools</option><option
@@ -129,23 +132,23 @@
         </select>
       </label>
       <label class="text-xs font-semibold"
-        >Capability
+        >{translate('Capability')}
         <select class="field mt-1 w-full" bind:value={capability}>
           <option value="">Any capability</option>
           {#each MODEL_CAPABILITY_OPTIONS as entry}<option value={entry.id}
               >{entry.label}</option
             >{/each}
           <option value="streaming">Upstream streaming</option><option
-            value="sound_generation">Sound effects</option
+            value="sound_generation">{translate('Sound effects')}</option
           ><option value="speech_editing">Upstream speech editing</option>
         </select>
       </label>
       <label class="text-xs font-semibold"
-        >Language
+        >{translate('Language')}
         <input
           class="field mt-1 w-full"
           bind:value={language}
-          aria-label="Language"
+          aria-label={translate('Language')}
           list="model-catalogue-languages"
           placeholder="Search language or code…"
           maxlength="40"
@@ -174,7 +177,8 @@
         points</label
       >
       <button type="submit" class="btn btn-primary" disabled={busy}
-        ><Search size={15} /> {busy ? 'Searching…' : 'Apply filters'}</button
+        ><Search size={15} />
+        {busy ? translate('Searching…') : 'Apply filters'}</button
       >
     </div>
   </form>
@@ -188,7 +192,7 @@
       class="surface rounded-xl border border-red-500/30 p-4"
     >
       {error}<button class="btn btn-sm ml-3" onclick={() => load()}
-        >Retry</button
+        >{translate('Retry')}</button
       >
     </div>{/if}
   <div aria-live="polite" class="muted text-sm">
@@ -244,7 +248,7 @@
         class="btn btn-secondary"
         disabled={busy || catalogue.offset === 0}
         onclick={() => load(Math.max(0, (catalogue?.offset ?? 0) - 20))}
-        ><ArrowLeft size={15} /> Previous</button
+        ><ArrowLeft size={15} /> {translate('Previous')}</button
       >
       <span class="muted text-xs"
         >{catalogue.offset + 1}–{catalogue.offset + catalogue.items.length} of {catalogue.total}</span
@@ -253,7 +257,7 @@
         class="btn btn-secondary"
         disabled={busy || catalogue.next_offset === null}
         onclick={() => load(catalogue?.next_offset ?? 0)}
-        >Next <ArrowRight size={15} /></button
+        >{translate('Next')} <ArrowRight size={15} /></button
       >
     </nav>
   {/if}

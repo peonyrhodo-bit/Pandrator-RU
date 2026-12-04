@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { diagnosticsApi } from './admin-api';
   import { sttLanguageProblem } from './stt-language-policy';
   import type { RuntimeCapabilities } from './api-models';
@@ -181,7 +182,9 @@
         onclick={save}
         disabled={saving || Boolean(languageProblem)}
         class="btn btn-sm btn-primary"
-        ><Save size={13} />{saving ? 'Saving…' : 'Save global defaults'}</button
+        ><Save size={13} />{saving
+          ? translate('Saving…')
+          : 'Save global defaults'}</button
       >{#if message}<span class="muted text-xs">{message}</span>{/if}
     </div>
   {/if}

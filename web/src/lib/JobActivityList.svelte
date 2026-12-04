@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { errorMessage } from './errors';
@@ -310,7 +311,7 @@
               ><Play size={14} />
               {recovering === job.id
                 ? 'Loading continuation…'
-                : 'Continue unfinished audio…'}</button
+                : translate('Continue unfinished audio…')}</button
             >
           {/if}
           {#if allowCancel && ['running', 'queued', 'cancel_requested'].includes(job.status)}
@@ -319,7 +320,7 @@
               disabled={canceling[job.id]}
               class="btn btn-sm border-red-400/40 text-red-500"
               ><Ban size={14} />
-              {canceling[job.id] ? 'Canceling...' : 'Cancel'}</button
+              {canceling[job.id] ? 'Canceling...' : translate('Cancel')}</button
             >
           {/if}
         </div>
@@ -337,7 +338,8 @@
               ><RefreshCw
                 class={loading[job.id] ? 'animate-spin' : ''}
                 size={13}
-              /> Refresh</button
+              />
+              {translate('Refresh')}</button
             >
           </div>
           {#if errors[job.id]}<p class="text-xs text-red-500" role="alert">

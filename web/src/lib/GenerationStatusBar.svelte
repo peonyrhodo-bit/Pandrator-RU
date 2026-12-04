@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount, untrack } from 'svelte';
   import { Pause, Play, Square } from '@lucide/svelte';
   import { appState } from './app-state.svelte';
@@ -108,7 +109,7 @@
         class="w-28 accent-[var(--accent)]"
         max="100"
         value={percent}
-        aria-label="Generation progress"
+        aria-label={translate('Generation progress')}
       ></progress>
       <span
         class="muted min-w-0 flex-1 truncate text-xs"
@@ -132,7 +133,7 @@
         class="btn btn-secondary"
         disabled={busy}
         onclick={() => action('cancel')}
-        aria-label="Cancel generation"><Square size={15} /></button
+        aria-label={translate('Cancel generation')}><Square size={15} /></button
       >
     {:else if run?.status === 'paused'}
       <button

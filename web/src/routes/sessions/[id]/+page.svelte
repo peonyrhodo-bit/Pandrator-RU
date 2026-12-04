@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import { getContext } from 'svelte';
   import SessionWorkspace from '$lib/SessionWorkspace.svelte';
@@ -60,7 +61,7 @@
         class="muted rounded-2xl border border-[var(--line)] p-5"
         role="status"
       >
-        Loading language controls…
+        {translate('Loading language controls…')}
       </p>{/if}
     {#if context.error}<p class="text-sm text-red-500" role="alert">
         {context.error}

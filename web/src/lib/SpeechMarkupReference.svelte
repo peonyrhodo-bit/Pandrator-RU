@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { SpeechSelectionContext } from './speech-inspector';
   let {
     reference,
@@ -16,14 +17,14 @@
     actions for the selected model; valid unsupported actions remain saved.
   </p>
   <dl>
-    <dt>Speaker and voice</dt>
+    <dt>{translate('Speaker and voice')}</dt>
     <dd>
       <code>&lt;narrator&gt;</code>, <code>&lt;dialogue&gt;</code>,
       <code>&lt;speaker ref="…"&gt;</code>
       and <code>&lt;span&gt;</code> wrap spoken words. A <code>voice="…"</code> override
       is allowed on narrator, speaker and span.
     </dd>
-    <dt>Delivery</dt>
+    <dt>{translate('Delivery')}</dt>
     <dd>
       Put a nonspoken control inside its containing segment, speaker or span. <code
         >&lt;ins&gt;Quietly&lt;/ins&gt;</code
@@ -53,7 +54,7 @@
       block.
     </dd>
     {#if reference.element_tags.includes('sound')}
-      <dt>Sound effects</dt>
+      <dt>{translate('Sound effects')}</dt>
       <dd>
         <code>&lt;sound cue="…" variant="…" placement="after" /&gt;</code>
         pins an existing sound variant. Use canonical cue and variant UUIDs from the

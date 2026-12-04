@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { apiJson } from './api';
   import { errorMessage } from './errors';
   import { modalDialog } from './modal-dialog';
@@ -254,7 +255,7 @@
     type="button"
     class="btn"
     disabled={!activeRevisionId}
-    onclick={openHistory}>Speech plans</button
+    onclick={openHistory}>{translate('Speech plans')}</button
   >{/if}
 {#if open}
   <dialog
@@ -277,7 +278,7 @@
         </p>
       </div>
       <button type="button" class="btn" disabled={busy} onclick={close}
-        >Close</button
+        >{translate('Close')}</button
       >
     </header>
     {#if error}<p role="alert" class="mx-5 mb-3 text-sm text-red-700">
@@ -311,12 +312,14 @@
                   : `Version ${revision.revision_number}`}</strong
               >
               {#if revision.id === effectiveActiveRevisionId}<span
-                  class="version-badge active-badge">Active</span
+                  class="version-badge active-badge">{translate('Active')}</span
                 >{/if}
             </span>
             <span class="version-summary">{revision.summary}</span>
             <span class="muted text-xs"
-              >{revision.origin === 'automatic' ? 'Automatic' : 'Manual'} · {revision.segment_count}
+              >{revision.origin === 'automatic'
+                ? translate('Automatic')
+                : 'Manual'} · {revision.segment_count}
               blocks</span
             >
             {#if revision.audio_reuse_checked === false}<span
@@ -455,7 +458,7 @@
                   onclick={async () => {
                     close();
                     await ongenerate(true);
-                  }}>Refresh changed audio…</button
+                  }}>{translate('Refresh changed audio…')}</button
                 >
               {/if}
             </div>
@@ -478,7 +481,8 @@
           {#each blocks as block (block.id)}
             <article class="rounded-xl border border-[var(--line)] p-4">
               <div class="muted mb-2 break-words text-xs">
-                Block {block.ordinal + 1} · {block.status} · source cues {block.source_segment_ids.join(
+                {translate('Block')}
+                {block.ordinal + 1} · {block.status} · source cues {block.source_segment_ids.join(
                   ', '
                 ) || '—'}
               </div>

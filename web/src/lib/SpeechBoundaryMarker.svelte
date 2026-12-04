@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { GitMerge, TriangleAlert } from '@lucide/svelte';
   import type { GenerationSegment, SpeechBlockDecision } from './api-models';
   import { onDestroy } from 'svelte';
@@ -116,7 +117,7 @@
     {/if}
     {#if sourceReferences.length}
       <span class="source-evidence">
-        <b>Source</b>
+        <b>{translate('Source')}</b>
         {sourceReferences.map(String).join(', ')}
         {#if sourceCues.some((cue) => cue.start_ms != null)}
           · {formatTime(

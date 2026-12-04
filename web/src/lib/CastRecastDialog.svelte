@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onDestroy, onMount } from 'svelte';
   import { ApiMutationAttempt } from './api';
   import { errorMessage } from './errors';
@@ -209,7 +210,9 @@
         >Refresh preview</button
       >{/if}
     <div class="mt-5 flex flex-wrap justify-end gap-2">
-      <button class="btn" disabled={sending} onclick={onclose}>Cancel</button>
+      <button class="btn" disabled={sending} onclick={onclose}
+        >{translate('Cancel')}</button
+      >
       <button
         class="btn btn-primary"
         disabled={sending ||
@@ -219,7 +222,7 @@
         onclick={() => void confirm()}
       >
         {sending
-          ? 'Starting…'
+          ? translate('Starting…')
           : `Regenerate ${preview?.generate_count ?? 0} ${preview?.generate_count === 1 ? 'segment' : 'segments'}`}
       </button>
     </div>

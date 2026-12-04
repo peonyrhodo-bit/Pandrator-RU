@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { ControlField } from './speech-markup-editor';
   import type { SpeechDelivery } from './speech-inspector';
   import { deliverySupport, type SpeechCapabilities } from './speech-support';
@@ -134,8 +135,8 @@
             >
               <option value=""
                 >{mixed.includes(field)
-                  ? 'Mixed · leave unchanged'
-                  : 'Inherit the default'}</option
+                  ? translate('Mixed · leave unchanged')
+                  : translate('Inherit the default')}</option
               >
               {#each field === 'pace' ? [['natural', 'Natural'], ['slower', 'Slow'], ['brisk', 'Fast']] : field === 'cadence' ? [['continuing', 'Continuing'], ['concluding', 'Concluding'], ['questioning', 'Questioning'], ['contrast', 'Contrast']] : [['light', 'Light'], ['moderate', 'Moderate'], ['strong', 'Strong']] as option}
                 <option value={option[0]}>{option[1]}</option>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Check, LoaderCircle } from '@lucide/svelte';
   import { onDestroy, untrack } from 'svelte';
   import { errorMessage } from './errors';
@@ -220,9 +221,9 @@
           included blocks ·
           {#if selected.reviewed}<span
               class="inline-flex items-center gap-1 font-semibold text-[var(--success)]"
-              ><Check size={13} /> Reviewed</span
+              ><Check size={13} /> {translate('Reviewed')}</span
             >
-          {:else}<span>Needs review</span>{/if}
+          {:else}<span>{translate('Needs review')}</span>{/if}
         {:else if pending}<span class="muted">Loading review status…</span>
         {:else if blocked}<span class="muted"
             >Review is available after pending work finishes.</span
@@ -241,7 +242,7 @@
               size={14}
               class="animate-spin"
             />{:else}<Check size={14} />{/if}
-          {saving ? 'Saving review…' : 'Mark reviewed'}
+          {saving ? 'Saving review…' : translate('Mark reviewed')}
         </button>
       {/if}
     </div>

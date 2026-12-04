@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { GenerationRun } from './api-models';
   import { ApiMutationAttempt } from './api';
   import { errorMessage } from './errors';
@@ -111,7 +112,8 @@
           {undoPreview.blocked_reason}
         </p>
       {:else}<p>
-          Restore {undoPreview.restore_count} previous audio
+          {translate('Restore')}
+          {undoPreview.restore_count} previous audio
           {undoPreview.restore_count === 1 ? 'choice' : 'choices'}? Your saved
           cast and project settings stay as they are.
         </p>{/if}
@@ -119,7 +121,7 @@
         <button
           class="btn text-xs"
           disabled={busy}
-          onclick={() => (undoPreview = null)}>Cancel</button
+          onclick={() => (undoPreview = null)}>{translate('Cancel')}</button
         >
         <button
           class="btn btn-primary text-xs"

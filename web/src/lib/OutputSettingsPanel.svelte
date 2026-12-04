@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     ImagePlus,
@@ -534,19 +535,21 @@
         }}
         disabled={busy ||
           (!Object.keys(draft).length && !Object.keys(audioDraft).length)}
-        class="tool"><RotateCcw size={15} /> Revert to defaults</button
+        class="tool"
+        ><RotateCcw size={15} /> {translate('Revert to defaults')}</button
       ><button
         title="Use these settings as defaults for compatible projects."
         onclick={saveAsDefaults}
         disabled={busy ||
           (!Object.keys(draft).length && !Object.keys(audioDraft).length)}
-        class="tool"><Save size={15} /> Save as defaults</button
+        class="tool"><Save size={15} /> {translate('Save as defaults')}</button
       ><button
         onclick={() => save()}
         disabled={busy}
         class="tool primary"
         title="Save these output settings for this project. Create export then renders the selected audio version."
-        ><Save size={15} /> {busy ? 'Saving…' : 'Save output profile'}</button
+        ><Save size={15} />
+        {busy ? translate('Saving…') : 'Save output profile'}</button
       >
     </div>
   </div>
@@ -561,7 +564,7 @@
     {#if !audiobookWorkspace && (['subtitles', 'text'].includes(exportMode) || (rendersVideo && subtitleMode !== 'none'))}
       <div class="mt-5 max-w-xl">
         <label
-          >Subtitle text<select
+          >{translate('Subtitle text')}<select
             class="field"
             value={String(value('subtitle_text_source', 'current'))}
             onchange={(event) =>
@@ -598,17 +601,16 @@
     {#if subtitleWorkspace}
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label
-          >Export target<select
+          >{translate('Export target')}<select
             value={exportMode}
             onchange={(event) => set('export_mode', event.currentTarget.value)}
             class="field"
-            ><option value="subtitles">Subtitle file</option><option
-              value="text">Concatenated text</option
-            ></select
+            ><option value="subtitles">{translate('Subtitle file')}</option
+            ><option value="text">Concatenated text</option></select
           ></label
         >
         {#if exportMode === 'subtitles'}<label
-            >Subtitle format<select
+            >{translate('Subtitle format')}<select
               value={String(value('subtitle_format', 'srt'))}
               onchange={(event) =>
                 set('subtitle_format', event.currentTarget.value)}
@@ -624,9 +626,10 @@
             onchange={(event) =>
               set('subtitle_selection', event.currentTarget.value)}
             class="field"
-            ><option value="source">Source / corrected</option><option
-              value="translation">Translation</option
-            ><option value="dual">Source and translation</option></select
+            ><option value="source">{translate('Source / corrected')}</option
+            ><option value="translation">{translate('Translation')}</option
+            ><option value="dual">{translate('Source and translation')}</option
+            ></select
           ></label
         >
         <label
@@ -769,7 +772,7 @@
       <div class="mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label
-            >Export target<select
+            >{translate('Export target')}<select
               value={exportMode}
               onchange={(event) =>
                 set('export_mode', event.currentTarget.value)}
@@ -779,9 +782,8 @@
                   ? 'Rendered video'
                   : 'Voiceover audio and companion files'}</option
               ><option value="audio">Audio only — soundtrack file</option
-              ><option value="subtitles">Subtitles only</option><option
-                value="text">Concatenated text only</option
-              ></select
+              ><option value="subtitles">{translate('Subtitles only')}</option
+              ><option value="text">Concatenated text only</option></select
             ></label
           >
           {#if mediaOutput}
@@ -793,7 +795,8 @@
                   class="field"
                   ><option value="mixed"
                     >Mixed source and voiceover (recommended)</option
-                  ><option value="preserve">Preserve source audio</option
+                  ><option value="preserve"
+                    >{translate('Preserve source audio')}</option
                   ><option value="dubbing_only">Voiceover only</option></select
                 ></label
               >{:else}<div
@@ -805,7 +808,7 @@
                 </p>
               </div>{/if}
             {#if rendersVideo}<label
-                >Subtitles<select
+                >{translate('Subtitles')}<select
                   value={subtitleMode}
                   onchange={(event) =>
                     set('subtitle_mode', event.currentTarget.value)}
@@ -846,7 +849,7 @@
                   /></label
                 >{/if}{/if}
           {:else if exportMode === 'subtitles'}<label
-              >Subtitle format<select
+              >{translate('Subtitle format')}<select
                 value={String(value('subtitle_format', 'srt'))}
                 onchange={(event) =>
                   set('subtitle_format', event.currentTarget.value)}
@@ -857,14 +860,17 @@
               ></label
             >{/if}
           {#if ['subtitles', 'text'].includes(exportMode) || (rendersVideo && subtitleMode !== 'none')}<label
-              >Subtitle tracks<select
+              >{translate('Subtitle tracks')}<select
                 value={String(value('subtitle_selection', 'translation'))}
                 onchange={(event) =>
                   set('subtitle_selection', event.currentTarget.value)}
                 class="field"
-                ><option value="source">Source / corrected</option><option
-                  value="translation">Translation</option
-                ><option value="dual">Source and translation</option></select
+                ><option value="source"
+                  >{translate('Source / corrected')}</option
+                ><option value="translation">{translate('Translation')}</option
+                ><option value="dual"
+                  >{translate('Source and translation')}</option
+                ></select
               ></label
             >{/if}
         </div>
@@ -934,9 +940,9 @@
                   ><option value="very_strong"
                     >Very strong (voice priority)</option
                   ><option value="strong">Strong (recommended)</option><option
-                    value="balanced">Balanced</option
+                    value="balanced">{translate('Balanced')}</option
                   ><option value="gentle">Gentle</option><option value="off"
-                    >Off</option
+                    >{translate('Off')}</option
                   ></select
                 ></label
               >
@@ -1000,7 +1006,8 @@
               {#if previewBusy}<button
                   type="button"
                   onclick={cancelMixPreview}
-                  class="tool"><Square size={14} /> Stop preview</button
+                  class="tool"
+                  ><Square size={14} /> {translate('Stop preview')}</button
                 >{:else}<button
                   type="button"
                   onclick={previewMix}
@@ -1151,16 +1158,18 @@
                   onchange={(event) =>
                     set('burn_video_resolution', event.currentTarget.value)}
                   class="field"
-                  ><option value="source">Source resolution</option><option
-                    value="360p">360p</option
-                  ><option value="480p">480p</option><option value="720p"
-                    >720p (HD)</option
-                  ><option value="1080p">1080p (Full HD)</option><option
-                    value="1440p">1440p (QHD)</option
-                  ><option value="2160p">2160p (4K)</option></select
+                  ><option value="source"
+                    >{translate('Source resolution')}</option
+                  ><option value="360p">360p</option><option value="480p"
+                    >480p</option
+                  ><option value="720p">720p (HD)</option><option value="1080p"
+                    >1080p (Full HD)</option
+                  ><option value="1440p">1440p (QHD)</option><option
+                    value="2160p">2160p (4K)</option
+                  ></select
                 ></label
               ><label
-                >Video encoder<select
+                >{translate('Video encoder')}<select
                   value={String(value('burn_video_encoder', 'libx264'))}
                   onchange={(event) =>
                     set('burn_video_encoder', event.currentTarget.value)}
@@ -1174,7 +1183,7 @@
                     >{/each}</select
                 ></label
               ><label
-                >Quality<input
+                >{translate('Quality')}<input
                   value={Number(value('burn_video_quality', 18))}
                   oninput={(event) =>
                     set(
@@ -1188,14 +1197,15 @@
                   class="field"
                 /></label
               ><label
-                >Encoding speed<select
+                >{translate('Encoding speed')}<select
                   value={String(value('burn_video_speed', 'balanced'))}
                   onchange={(event) =>
                     set('burn_video_speed', event.currentTarget.value)}
                   class="field"
-                  ><option value="fast">Fast</option><option value="balanced"
-                    >Balanced</option
-                  ><option value="quality">Quality</option></select
+                  ><option value="fast">{translate('Fast')}</option><option
+                    value="balanced">{translate('Balanced')}</option
+                  ><option value="quality">{translate('Quality')}</option
+                  ></select
                 ></label
               >{#if audioMode === 'preserve'}<label
                   >Source audio<select

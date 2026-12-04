@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Eye, Scissors } from '@lucide/svelte';
   import { passageTime, type PassageBoundary } from './passage-structure';
 
@@ -152,7 +153,9 @@
       disabled={busy || Boolean(reason) || !boundary.split_allowed}
       onclick={() => choose('split')}
     >
-      <Scissors size={15} />{boundary.natural ? 'Split here' : 'Review split…'}
+      <Scissors size={15} />{boundary.natural
+        ? translate('Split here')
+        : 'Review split…'}
     </button>
     <button
       type="button"
@@ -160,7 +163,7 @@
       disabled={busy}
       onclick={() => choose('preview')}
     >
-      <Eye size={15} />Preview
+      <Eye size={15} />{translate('Preview')}
     </button>
   </div>
   <p class="hint">

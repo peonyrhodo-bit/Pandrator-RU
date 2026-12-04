@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { RuntimeCapabilities } from './api-models';
   import {
     qwenTimingExplanation,
@@ -64,7 +65,7 @@
     <LanguageSelect
       bind:value={language}
       options={sttLanguageOptions(capabilities, 'qwen3', requireWordTimestamps)}
-      label="Source language"
+      label={translate('Source language')}
       allowAuto
       allowCustom
     />
@@ -81,12 +82,12 @@
       >Local processing settings</summary
     >
     <label class="mt-3 block text-sm"
-      >Compute backend
+      >{translate('Compute backend')}
       <select
         bind:value={backend}
         class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2"
       >
-        <option value="auto">Automatic</option>
+        <option value="auto">{translate('Automatic')}</option>
         {#each availableBackends.filter((value) => value !== 'auto' && value !== 'best') as value}<option
             {value}>{value.toUpperCase()}</option
           >{/each}

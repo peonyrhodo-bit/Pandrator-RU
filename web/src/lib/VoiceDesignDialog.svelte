@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     CircleAlert,
     LoaderCircle,
@@ -589,7 +590,7 @@
       <header class="flex items-start justify-between gap-4">
         <div>
           <h2 id="voice-design-title" class="mt-1 text-2xl font-semibold">
-            Design a reusable voice
+            {translate('Design a reusable voice')}
           </h2>
           <p class="muted mt-2 max-w-2xl text-sm leading-relaxed">
             {#if designProvider === 'audio_cpp'}
@@ -605,14 +606,14 @@
           type="button"
           onclick={() => void closeDialog()}
           disabled={saving || googleBusy}
-          aria-label="Close voice designer"
+          aria-label={translate('Close voice designer')}
           class="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-xl p-2 disabled:opacity-40"
           ><X size={20} /></button
         >
       </header>
 
       <label class="mt-5 block text-sm font-semibold"
-        >Voice design provider
+        >{translate('Voice design provider')}
         <select
           bind:value={designProvider}
           disabled={catalogueLoading ||
@@ -642,18 +643,23 @@
           />
         {/key}
       {:else}
-        <nav aria-label="Voice design stages" class="mt-5 flex gap-2">
+        <nav
+          aria-label={translate('Voice design stages')}
+          class="mt-5 flex gap-2"
+        >
           <button
             class="btn flex-1"
             class:btn-primary={step === 'brief'}
             aria-current={step === 'brief' ? 'step' : undefined}
-            onclick={() => (step = 'brief')}>1. Voice brief</button
+            onclick={() => (step = 'brief')}
+            >{translate('1. Voice brief')}</button
           >
           <button
             class="btn flex-1"
             class:btn-primary={step === 'auditions'}
             aria-current={step === 'auditions' ? 'step' : undefined}
-            onclick={() => (step = 'auditions')}>2. Audition &amp; save</button
+            onclick={() => (step = 'auditions')}
+            >{translate('2. Audition & save')}</button
           >
         </nav>
 
@@ -670,19 +676,20 @@
             class="mt-5 flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm"
           >
             <LoaderCircle class="animate-spin text-[var(--accent)]" size={16} />
-            Checking voice-design providers…
+            {translate('Checking voice-design providers…')}
           </div>{:else if catalogueError}<div
             role="alert"
             class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--warning)]/40 bg-[var(--warning)]/10 px-4 py-3 text-sm"
           >
             <span
-              >Could not refresh the audio.cpp model list: {catalogueError}</span
+              >{translate('Could not refresh the audio.cpp model list:')}
+              {catalogueError}</span
             >
             <button
               type="button"
               onclick={refreshCatalogue}
               class="btn btn-sm btn-secondary"
-              ><RefreshCw size={14} /> Retry</button
+              ><RefreshCw size={14} /> {translate('Retry')}</button
             >
           </div>{:else if !designModel}<div
             class="mt-5 rounded-xl border border-[var(--warning)]/40 bg-[var(--warning)]/10 px-4 py-3 text-sm"
@@ -692,7 +699,7 @@
             <a
               href="/providers?tab=speech&speech=local#component-audio_cpp"
               class="ml-1 font-semibold text-[var(--accent)] underline"
-              >Open local model settings.</a
+              >{translate('Open local model settings.')}</a
             >
           </div>{:else if audioCpp?.available === false}<div
             class="mt-5 rounded-xl border border-[var(--warning)]/40 bg-[var(--warning)]/10 px-4 py-3 text-sm"
@@ -702,14 +709,14 @@
             <a
               href="/providers?tab=speech&speech=local#component-audio_cpp"
               class="ml-1 font-semibold text-[var(--accent)] underline"
-              >Open local model settings.</a
+              >{translate('Open local model settings.')}</a
             >
           </div>{/if}
 
         <div hidden={step !== 'brief'}>
           <div class="mt-6 grid gap-4 sm:grid-cols-2">
             <label class="text-sm font-semibold sm:col-span-2"
-              >Design model
+              >{translate('Design model')}
               <select
                 bind:value={designModel}
                 onchange={invalidatePreview}
@@ -717,7 +724,7 @@
                 class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 font-normal"
               >
                 {#if !designModels.length}<option value=""
-                    >Install a voice-design model</option
+                    >{translate('Install a voice-design model')}</option
                   >{/if}
                 {#each designModels as model}<option value={model}
                     >{designModelNames[model]}</option
@@ -726,19 +733,19 @@
             </label>
 
             <label class="text-sm font-semibold"
-              >Save to<select
+              >{translate('Save to')}<select
                 bind:value={targetVoiceId}
                 onchange={chooseTarget}
                 disabled={generating || saving}
                 class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 font-normal"
-                ><option value="">A new library voice</option
+                ><option value="">{translate('A new library voice')}</option
                 >{#each availableVoices as voice}<option value={voice.id}
-                    >Existing · {voice.name}</option
+                    >{translate('Existing ·')} {voice.name}</option
                   >{/each}</select
               ></label
             >
             {#if !targetVoiceId}<label class="text-sm font-semibold"
-                >Voice name<input
+                >{translate('Voice name')}<input
                   bind:value={voiceName}
                   maxlength="255"
                   disabled={generating || saving}
@@ -749,7 +756,7 @@
                 class="rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 text-sm"
               >
                 <span class="muted block text-xs font-semibold"
-                  >Existing voice</span
+                  >{translate('Existing voice')}</span
                 >
                 <span class="mt-0.5 block font-semibold"
                   >{availableVoices.find((voice) => voice.id === targetVoiceId)
@@ -757,9 +764,11 @@
                 >
               </div>{/if}
             <label class="text-sm font-semibold"
-              >Language{#if designInfo?.catalogue_info?.unlisted_languages}
+              >{translate(
+                'Language'
+              )}{#if designInfo?.catalogue_info?.unlisted_languages}
                 <input
-                  aria-label="Language code"
+                  aria-label={translate('Language code')}
                   bind:value={language}
                   onchange={chooseLanguage}
                   maxlength="40"
@@ -778,7 +787,8 @@
                 >
                   {#if !(language in languageChoices)}<option
                       value={language}
-                      disabled>{language} · unsupported language</option
+                      disabled
+                      >{language} {translate('· unsupported language')}</option
                     >{/if}
                   {#each Object.entries(languageChoices) as [code, name]}<option
                       value={code}
@@ -791,7 +801,7 @@
             >
             <div class="text-sm font-semibold">
               <label
-                >Candidates per audition<select
+                >{translate('Candidates per audition')}<select
                   bind:value={candidateCount}
                   disabled={generating || saving}
                   class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 font-normal"
@@ -806,10 +816,11 @@
               class="rounded-xl border border-[var(--line)] p-3 sm:col-span-2"
             >
               <summary class="cursor-pointer text-sm font-semibold"
-                >Variation settings <span class="muted font-normal"
+                >{translate('Variation settings')}
+                <span class="muted font-normal"
                   >· {fixedSeed
-                    ? 'fixed seeds'
-                    : 'new seeds every audition'}</span
+                    ? translate('fixed seeds')
+                    : translate('new seeds every audition')}</span
                 ></summary
               >
               <label class="my-3 flex items-center gap-2 text-sm"
@@ -817,10 +828,10 @@
                   type="checkbox"
                   bind:checked={fixedSeed}
                   disabled={generating || saving}
-                />Use a fixed seed to repeat an audition</label
+                />{translate('Use a fixed seed to repeat an audition')}</label
               >
               <label class="text-sm font-semibold"
-                >Variation seed
+                >{translate('Variation seed')}
                 <div class="mt-1 flex gap-2">
                   <input
                     bind:value={seed}
@@ -835,15 +846,17 @@
                     type="button"
                     onclick={chooseAnotherSeed}
                     disabled={generating || saving || !fixedSeed}
-                    title="Choose another random seed"
-                    aria-label="Choose another random seed"
+                    title={translate('Choose another random seed')}
+                    aria-label={translate('Choose another random seed')}
                     class="rounded-xl border border-[var(--line)] px-3 disabled:opacity-40"
                     ><RefreshCw size={16} /></button
                   >
                 </div>
                 {#if !validSeed}<span
                     class="mt-1 block text-xs font-normal text-red-600"
-                    >Use a whole number from 0 to 4,294,967,295.</span
+                    >{translate(
+                      'Use a whole number from 0 to 4,294,967,295.'
+                    )}</span
                   >{/if}</label
               >
               <p class="muted mt-2 text-xs">
@@ -854,7 +867,7 @@
           </div>
 
           <label class="mt-4 block text-sm font-semibold"
-            >Voice description<textarea
+            >{translate('Voice description')}<textarea
               bind:value={prompt}
               oninput={invalidatePreview}
               rows="3"
@@ -869,7 +882,7 @@
           >
 
           <label class="mt-4 block text-sm font-semibold"
-            >Sample text<textarea
+            >{translate('Sample text')}<textarea
               bind:value={sampleText}
               oninput={invalidatePreview}
               rows="4"
@@ -895,7 +908,7 @@
           <div class="mt-5 rounded-2xl border border-[var(--line)] p-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 class="font-semibold">Audition</h3>
+                <h3 class="font-semibold">{translate('Audition')}</h3>
                 <p class="muted mt-1 text-xs">
                   {progressDetail ||
                     (fixedSeed
@@ -907,7 +920,7 @@
             {#if previews.length}<div
                 class="mt-4 space-y-3"
                 role="radiogroup"
-                aria-label="Voice candidates"
+                aria-label={translate('Voice candidates')}
               >
                 {#each previews as candidate, index (candidate.artifactId)}
                   <article
@@ -926,9 +939,9 @@
                         disabled={saving}
                         class="accent-[var(--accent)]"
                       />
-                      Candidate {index + 1}<span
-                        class="muted ml-auto text-xs font-normal"
-                        >Seed {candidate.seed}</span
+                      {translate('Candidate')}
+                      {index + 1}<span class="muted ml-auto text-xs font-normal"
+                        >{translate('Seed')} {candidate.seed}</span
                       >
                     </label>
                     <AudioPlayer
@@ -948,8 +961,9 @@
               disabled={saving}
               class="mt-1 accent-[var(--accent)]"
             /><span class="text-sm"
-              ><strong>Link the saved reference to audio.cpp</strong><span
-                class="muted mt-0.5 block text-xs"
+              ><strong
+                >{translate('Link the saved reference to audio.cpp')}</strong
+              ><span class="muted mt-0.5 block text-xs"
                 >Recommended: this makes the new library voice immediately
                 available for compatible audio.cpp cloning models. Qwen3
                 VoiceDesign itself creates voices from descriptions.</span
@@ -961,8 +975,8 @@
           class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-5"
         >
           <p class="muted max-w-lg text-xs leading-relaxed">
-            Model licence: {designInfo?.license?.name ?? 'Not verified'}.
-            Commercial use: {readable(
+            {translate('Model licence:')}
+            {designInfo?.license?.name ?? 'Not verified'}. Commercial use: {readable(
               designInfo?.catalogue_info?.license?.commercial_use
             )}.
             {#if designInfo?.license?.url}<a
@@ -970,7 +984,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="font-semibold text-[var(--accent)] underline"
-                >Read the model license.</a
+                >{translate('Read the model license.')}</a
               >{/if}
           </p>
         </div>
@@ -982,9 +996,11 @@
       >
         {#if step === 'brief'}
           <div class="flex items-center justify-between gap-3">
-            <p class="muted text-xs">Next: listen before saving.</p>
+            <p class="muted text-xs">
+              {translate('Next: listen before saving.')}
+            </p>
             <button class="btn btn-primary" onclick={() => (step = 'auditions')}
-              >Continue to auditions</button
+              >{translate('Continue to auditions')}</button
             >
           </div>
         {:else}
@@ -1007,7 +1023,7 @@
                   size={16}
                 />{:else}<WandSparkles size={16} />{/if}
               {generating
-                ? 'Designing…'
+                ? translate('Designing…')
                 : `Generate ${candidateCount} candidate${candidateCount === 1 ? '' : 's'}`}</button
             >
             <div class="flex flex-wrap gap-2">
@@ -1019,9 +1035,9 @@
                 class="btn btn-secondary disabled:opacity-40"
                 >{generating
                   ? stopRequested
-                    ? 'Stopping…'
-                    : 'Cancel generation'
-                  : 'Cancel'}</button
+                    ? translate('Stopping…')
+                    : translate('Cancel generation')
+                  : translate('Cancel')}</button
               ><button
                 type="button"
                 onclick={saveDesign}
@@ -1034,7 +1050,9 @@
                     class="animate-spin"
                     size={16}
                   />{:else}<Save size={16} />{/if}
-                {saving ? 'Saving…' : 'Save selected voice'}</button
+                {saving
+                  ? translate('Saving…')
+                  : translate('Save selected voice')}</button
               >
             </div>
           </div>
@@ -1042,12 +1060,18 @@
             {saving || generating
               ? progressDetail
               : !prompt.trim() || !sampleText.trim()
-                ? 'Complete the description and sample text in Voice brief to generate candidates.'
+                ? translate(
+                    'Complete the description and sample text in Voice brief to generate candidates.'
+                  )
                 : !preview
-                  ? 'Generate candidates, then select one to save.'
+                  ? translate('Generate candidates, then select one to save.')
                   : !targetVoiceId && !voiceName.trim()
-                    ? 'Add a voice name in Voice brief before saving.'
-                    : 'The selected reading will become a reference sample.'}
+                    ? translate(
+                        'Add a voice name in Voice brief before saving.'
+                      )
+                    : translate(
+                        'The selected reading will become a reference sample.'
+                      )}
           </p>
         {/if}
       </footer>
@@ -1065,16 +1089,18 @@
       class="compact-confirmation surface w-full max-w-md rounded-2xl p-5"
     >
       <h2 id="design-unsaved-title" class="text-lg font-semibold">
-        Keep your voice design?
+        {translate('Keep your voice design?')}
       </h2>
       <p class="muted mt-2 text-sm">
-        Your brief and unsaved candidates will be lost if you leave.{generating
-          ? ' The current audition will also be canceled.'
+        {translate(
+          'Your brief and unsaved candidates will be lost if you leave.'
+        )}{generating
+          ? translate('The current audition will also be canceled.')
           : ''}
       </p>
       <div class="mt-5 grid grid-cols-2 gap-2">
         <button class="btn btn-primary" onclick={() => (pendingDiscard = null)}
-          >Keep editing</button
+          >{translate('Keep editing')}</button
         >
         <button
           class="btn btn-secondary"
@@ -1082,7 +1108,7 @@
             const discard = pendingDiscard;
             pendingDiscard = null;
             discard?.();
-          }}>Discard design</button
+          }}>{translate('Discard design')}</button
         >
       </div>
     </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount, tick } from 'svelte';
   import { Sparkles, Trash2, Upload } from '@lucide/svelte';
   import { ApiMutationAttempt } from './api';
@@ -554,10 +555,11 @@
 <div class="grid min-w-0 grid-cols-1 items-start gap-5">
   <section class="surface rounded-2xl p-5">
     <h2 class="text-lg font-semibold">
-      Create {kind === 'music' ? 'music' : 'a sound'}
+      {translate('Create')}
+      {kind === 'music' ? translate('music') : translate('a sound')}
     </h2>
     {#if saveItem}<p class="mt-2 text-sm">
-        New variant for <strong>{saveItem.name}</strong>.
+        {translate('New variant for')} <strong>{saveItem.name}</strong>.
       </p>{/if}
     <p class="muted mb-5 mt-1 text-sm">
       {kind === 'music'
@@ -573,19 +575,19 @@
     >
       <div class="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label class="block text-sm font-medium"
-          >Create
+          >{translate('Create')}
           <select
             class="sound-field mt-2"
             value={kind}
             onchange={(event) =>
               selectKind(event.currentTarget.value as SoundKind)}
           >
-            <option value="sound">Sound effect</option>
-            <option value="music">Music</option>
+            <option value="sound">{translate('Sound effect')}</option>
+            <option value="music">{translate('Music')}</option>
           </select>
         </label>
         <label class="block text-sm font-medium sm:col-span-1 lg:col-span-2"
-          >Model
+          >{translate('Model')}
           <select
             class="sound-field mt-2"
             value={modelId}
@@ -595,13 +597,15 @@
             {#if !selectedModel}
               <option value="" disabled
                 >{availableModels.length
-                  ? 'Choose a model'
-                  : 'No models available'}</option
+                  ? translate('Choose a model')
+                  : translate('No models available')}</option
               >
             {/if}
             {#each availableModels as model (model.id)}
               <option value={model.id}
-                >{model.label}{model.cached ? ' · Installed' : ''}</option
+                >{model.label}{model.cached
+                  ? translate('· Installed')
+                  : ''}</option
               >
             {/each}
           </select>
@@ -609,20 +613,27 @@
       </div>
       {#if catalogue && !availableModels.length}
         <p role="status" class="text-sm">
-          No models are available for {kind === 'music'
-            ? 'music'
-            : 'sound effects'}.
+          {translate('No models are available for')}
+          {kind === 'music' ? translate('music') : translate('sound effects')}.
         </p>
       {/if}
       {#if selectedModel}
         <p class="muted text-sm">
           {instrumental
-            ? 'Describe the instruments, style and mood for an instrumental.'
+            ? translate(
+                'Describe the instruments, style and mood for an instrumental.'
+              )
             : selectedModel.requires_lyrics
-              ? 'This model needs both a music description and lyrics.'
+              ? translate(
+                  'This model needs both a music description and lyrics.'
+                )
               : selectedModel.supports_lyrics
-                ? 'Use a music description, with optional lyrics for vocals.'
-                : 'This model generates audio from your description.'}
+                ? translate(
+                    'Use a music description, with optional lyrics for vocals.'
+                  )
+                : translate(
+                    'This model generates audio from your description.'
+                  )}
         </p>
         {#if selectedModel.notes}
           <p class="muted text-xs">{selectedModel.notes}</p>
@@ -632,7 +643,8 @@
             class="inline-block text-xs text-[var(--accent)] underline"
             href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE"
             target="_blank"
-            rel="noreferrer">H3 licence and territorial restrictions</a
+            rel="noreferrer"
+            >{translate('H3 licence and territorial restrictions')}</a
           >
         {/if}
         {#if !selectedModel.cached}
@@ -643,7 +655,7 @@
         {/if}
       {/if}
       <label class="block text-sm font-medium"
-        >Description
+        >{translate('Description')}
         <textarea
           class="sound-field mt-2"
           bind:this={promptInput}
@@ -653,8 +665,9 @@
           required
           placeholder={kind === 'music'
             ? 'A gentle instrumental piano piece with warm strings, quiet and reflective. No vocals.'
-            : 'A kettle boiling, bubbling water and a rising hiss of steam. No speech or music.'}
-        ></textarea>
+            : translate(
+                'A kettle boiling, bubbling water and a rising hiss of steam. No speech or music.'
+              )}></textarea>
       </label>
       {#if selectedModel?.instrumental_adapter}
         <div class="rounded-lg border border-[var(--line)] p-3">
@@ -665,7 +678,7 @@
               onchange={(event) => setInstrumental(event.currentTarget.checked)}
               aria-describedby="yue2-instrumental-help"
             />
-            Instrumental
+            {translate('Instrumental')}
           </label>
           <p id="yue2-instrumental-help" class="muted mt-2 text-xs">
             Uses the instrumental adapter with full score planning. First use
@@ -683,8 +696,9 @@
       {/if}
       {#if selectedModel?.supports_lyrics && !instrumental}
         <label class="block text-sm font-medium"
-          >Lyrics {#if !selectedModel.requires_lyrics}<span
-              class="muted font-normal">(optional)</span
+          >{translate('Lyrics')}
+          {#if !selectedModel.requires_lyrics}<span class="muted font-normal"
+              >{translate('(optional)')}</span
             >{/if}
           <textarea
             class="sound-field mt-2"
@@ -692,16 +706,16 @@
             rows="5"
             maxlength="16000"
             required={selectedModel.requires_lyrics}
-            placeholder="[Verse]&#10;Your lyrics here…"></textarea>
+            placeholder={translate('[Verse] Your lyrics here…')}></textarea>
         </label>
       {/if}
       <div class="flex flex-wrap items-end gap-4">
         <label class="block text-sm"
           >{selectedModel?.family === 'yue2'
-            ? 'Maximum length (seconds)'
+            ? translate('Maximum length (seconds)')
             : selectedModel?.family === 'minimax_h3'
-              ? 'Approximate duration (seconds)'
-              : 'Duration (seconds)'}<input
+              ? translate('Approximate duration (seconds)')
+              : translate('Duration (seconds)')}<input
             class="sound-field mt-1 max-w-32"
             type="number"
             bind:value={duration}
@@ -713,7 +727,7 @@
           /></label
         >
         <label class="block text-sm"
-          >Candidates<input
+          >{translate('Candidates')}<input
             class="sound-field mt-1 max-w-24"
             type="number"
             bind:value={candidateCount}
@@ -724,7 +738,7 @@
           /></label
         >
         <label class="block text-sm"
-          >Run on
+          >{translate('Run on')}
           <select
             class="sound-field mt-1"
             bind:value={backend}
@@ -732,7 +746,7 @@
           >
             {#if selectedModel && !selectedModel.backends.includes(backend)}
               <option value={backend} disabled
-                >{backend.toUpperCase()} · unavailable</option
+                >{backend.toUpperCase()} {translate('· unavailable')}</option
               >
             {/if}
             {#each selectedModel?.backends ?? ['cpu'] as choice}
@@ -755,39 +769,42 @@
       {/if}
       {#if selectedModel}
         <p class="muted text-xs">
-          Length: {selectedModel.duration.minimum}–{selectedModel.duration
-            .maximum} seconds.
+          {translate('Length:')}
+          {selectedModel.duration.minimum}–{selectedModel.duration.maximum}
+          {translate('seconds.')}
           {#if selectedModel.duration.description}
             {selectedModel.duration.description}
           {:else if kind === 'music'}
-            The finished track may be shorter than requested.
+            {translate('The finished track may be shorter than requested.')}
           {/if}
         </p>
       {/if}
       <details class="rounded-lg border border-[var(--line)] p-3">
-        <summary class="cursor-pointer text-sm">Advanced settings</summary>
+        <summary class="cursor-pointer text-sm"
+          >{translate('Advanced settings')}</summary
+        >
         <div class="mt-3 grid gap-3 sm:grid-cols-2">
           <label class="text-sm"
             ><ParameterLabel
               section="sound_generation"
               name="seed"
-              label="Seed"
+              label={translate('Seed')}
               description="Leave blank for a random seed. Several candidates use one random base and distinct following seeds. Set a seed to compare or repeat the same settings; changing the model, backend or software can change the result."
-            /> <span class="muted">(optional)</span><input
+            /> <span class="muted">{translate('(optional)')}</span><input
               class="sound-field mt-1"
               type="number"
               bind:value={seed}
               min="0"
               max={selectedModel?.seed_maximum ?? 4294967295}
               step="1"
-              placeholder="Random for each generation"
+              placeholder={translate('Random for each generation')}
             /></label
           >
           <label class="text-sm"
             ><ParameterLabel
               section="sound_generation"
               name="threads"
-              label="CPU threads"
+              label={translate('CPU threads')}
               description="CPU workers used by local audio generation, including CPU work on a GPU backend. Start with Pandrator’s default and increase gradually if needed; too many threads can compete with other applications. This controls computation, not the intended sound or style."
             /><input
               class="sound-field mt-1"
@@ -816,12 +833,14 @@
             class="mt-2 inline-block text-xs text-[var(--accent)] underline"
             href={selectedModel.source_url}
             target="_blank"
-            rel="noreferrer">Model documentation</a
+            rel="noreferrer">{translate('Model documentation')}</a
           >{/if}
       </details>
       {#if catalogue?.unavailable_models?.length}
         <details class="rounded-lg border border-[var(--line)] p-3">
-          <summary class="cursor-pointer text-sm">Unavailable models</summary>
+          <summary class="cursor-pointer text-sm"
+            >{translate('Unavailable models')}</summary
+          >
           <ul class="muted mt-3 space-y-2 text-xs">
             {#each catalogue.unavailable_models as model (model.id)}
               <li><strong>{model.label}</strong> · {model.reason}</li>
@@ -842,14 +861,15 @@
         <button
           class="btn btn-primary"
           disabled={busy || generationActive || generationUnavailable}
-          ><Sparkles size={16} /> {busy ? 'Working…' : 'Generate'}</button
+          ><Sparkles size={16} />
+          {busy ? translate('Working…') : translate('Generate')}</button
         >
         <button
           class="btn btn-secondary"
           type="button"
           disabled={busy}
           onclick={() => fileInput.click()}
-          ><Upload size={16} /> Import audio</button
+          ><Upload size={16} /> {translate('Import audio')}</button
         >
         <input
           class="hidden"
@@ -857,12 +877,13 @@
           type="file"
           accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a"
           onchange={() => upload(fileInput.files?.[0])}
-          aria-label="Import sound audio"
+          aria-label={translate('Import sound audio')}
         />
       </div>
       <p class="muted text-xs">
-        Imported clips: up to 50 MB and 5 minutes. The original audio is
-        preserved.
+        {translate(
+          'Imported clips: up to 50 MB and 5 minutes. The original audio is preserved.'
+        )}
       </p>
     </form>
     {#if error}<p
@@ -873,12 +894,17 @@
       </p>{/if}
     {#if notice}<p role="status" class="muted mt-3 text-sm">{notice}</p>{/if}
   </section>
-  <section class="surface min-w-0 rounded-2xl p-5" aria-label="Candidates">
+  <section
+    class="surface min-w-0 rounded-2xl p-5"
+    aria-label={translate('Candidates')}
+  >
     <header class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 class="text-lg font-semibold">Candidates</h2>
+        <h2 class="text-lg font-semibold">{translate('Candidates')}</h2>
         <p class="muted mt-1 text-sm">
-          Play takes, inspect their settings and save the versions you like.
+          {translate(
+            'Play takes, inspect their settings and save the versions you like.'
+          )}
         </p>
       </div>
       <button
@@ -886,7 +912,7 @@
         disabled={busy}
         onclick={() =>
           loadRecent().catch((caught) => (error = errorMessage(caught)))}
-        >Refresh</button
+        >{translate('Refresh')}</button
       >
     </header>
     {#if batch.length > 1}
@@ -895,8 +921,12 @@
       >
         <p role="status" class="text-sm">
           {readyBatch} of {batch.length} ready{#if pendingBatch.length}
-            · {pendingBatch.length} generating or queued{:else if readyBatch < batch.length}
-            · {batch.length - readyBatch} cancelled, discarded or failed{/if}
+            · {pendingBatch.length}
+            {translate(
+              'generating or queued'
+            )}{:else if readyBatch < batch.length}
+            · {batch.length - readyBatch}
+            {translate('cancelled, discarded or failed')}{/if}
         </p>
         {#if pendingBatch.some((item) => item.job_id)}
           <button
@@ -907,7 +937,7 @@
                 pendingBatch.flatMap((item) =>
                   item.job_id ? [item.job_id] : []
                 )
-              )}>Cancel remaining</button
+              )}>{translate('Cancel remaining')}</button
           >
         {/if}
       </div>
@@ -925,16 +955,18 @@
               (selectedIds = event.currentTarget.checked
                 ? new Set(discardableRows.map((item) => item.id))
                 : new Set())}
-          />Select unsaved</label
+          />{translate('Select unsaved')}</label
         >
         <button
           class="btn btn-secondary"
           disabled={busy || !selectedIds.size}
           onclick={() => discard([...selectedIds])}
-          ><Trash2 size={14} /> Discard selected{#if selectedIds.size}
+          ><Trash2 size={14} />
+          {translate('Discard selected')}{#if selectedIds.size}
             ({selectedIds.size}){/if}</button
         >
-        <span class="muted text-xs">Saved and active takes stay protected.</span
+        <span class="muted text-xs"
+          >{translate('Saved and active takes stay protected.')}</span
         >
       </div>
       <ul class="space-y-3">
@@ -968,7 +1000,7 @@
                       class="btn btn-secondary"
                       disabled={busy}
                       onclick={() => reuseSettings(item.id, true)}
-                      >Use settings and seed</button
+                      >{translate('Use settings and seed')}</button
                     >
                   {/if}
                   {#if soundPending(candidate)}
@@ -979,7 +1011,7 @@
                     <button
                       class="btn btn-secondary"
                       disabled={busy}
-                      onclick={cancel}>Cancel generation</button
+                      onclick={cancel}>{translate('Cancel generation')}</button
                     >
                   {:else if candidate.status === 'ready' && !candidate.item_id}
                     <form
@@ -998,23 +1030,25 @@
                       {:else}
                         <div class="grid gap-3 sm:grid-cols-2">
                           <label class="block text-sm"
-                            >Name<input
+                            >{translate('Name')}<input
                               class="sound-field mt-1"
                               bind:this={nameInput}
                               bind:value={name}
                               required
                               maxlength="255"
                               placeholder={candidate.provenance.kind === 'music'
-                                ? 'Quiet piano intro'
-                                : 'Kitchen kettle'}
+                                ? translate('Quiet piano intro')
+                                : translate('Kitchen kettle')}
                             /></label
                           >
                           <label class="block text-sm"
-                            >Tags <span class="muted">(comma separated)</span
+                            >{translate('Tags')}
+                            <span class="muted"
+                              >{translate('(comma separated)')}</span
                             ><input
                               class="sound-field mt-1"
                               bind:value={tags}
-                              placeholder="kitchen, steam"
+                              placeholder={translate('kitchen, steam')}
                             /></label
                           >
                         </div>
@@ -1022,13 +1056,13 @@
                       <button
                         class="btn btn-primary"
                         disabled={busy || Boolean(saveItemId && !saveItem)}
-                        >Save</button
+                        >{translate('Save')}</button
                       >
                     </form>
                   {:else if candidate.status !== 'ready'}
                     <p role="status" class="muted text-sm">
-                      Generation {candidate.status}. Job details are available
-                      in Activity.
+                      {translate('Generation')}
+                      {candidate.status}. Job details are available in Activity.
                     </p>
                   {/if}
                 </div>
@@ -1039,7 +1073,9 @@
       </ul>
     {:else}
       <p class="muted text-sm">
-        No candidates on this page. Generate or import audio to start.
+        {translate(
+          'No candidates on this page. Generate or import audio to start.'
+        )}
       </p>
     {/if}
     {#if cursor}
@@ -1050,7 +1086,7 @@
           onclick={() =>
             loadRecent(cursor ?? undefined).catch(
               (caught) => (error = errorMessage(caught))
-            )}>Older candidates</button
+            )}>{translate('Older candidates')}</button
         >
       </div>
     {/if}

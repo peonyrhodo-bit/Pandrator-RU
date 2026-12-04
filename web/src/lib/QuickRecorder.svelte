@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onDestroy } from 'svelte';
   import { Mic, Square } from '@lucide/svelte';
   import { createAudioRecorder, openMicrophone } from './audio-recorder';
@@ -121,7 +122,7 @@
   </p>
   {#if devices.length > 1}
     <label class="block text-sm"
-      >Microphone
+      >{translate('Microphone')}
       <select
         class="mt-2 w-full"
         bind:value={deviceId}
@@ -155,7 +156,9 @@
         disabled={disabled || starting}
         onclick={start}
         ><Mic size={16} />
-        {starting ? 'Connecting microphone…' : 'Record audio'}</button
+        {starting
+          ? 'Connecting microphone…'
+          : translate('Record audio')}</button
       >
     {/if}
   </div>

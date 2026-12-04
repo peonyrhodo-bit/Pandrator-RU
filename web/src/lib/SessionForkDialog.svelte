@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { goto } from '$app/navigation';
   import { GitFork, LoaderCircle, X } from '@lucide/svelte';
   import type { SessionRecord } from './api-models';
@@ -125,7 +126,7 @@
       </p>
 
       <label class="mt-5 block text-sm font-semibold"
-        >Project interface
+        >{translate('Project interface')}
         <select
           bind:value={interfaceMode}
           disabled={submitting}
@@ -160,7 +161,7 @@
           type="button"
           onclick={onclose}
           class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-          >Cancel</button
+          >{translate('Cancel')}</button
         >
         <button
           type="submit"

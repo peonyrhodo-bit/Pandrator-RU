@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { beforeNavigate, goto } from '$app/navigation';
   import { apiJson } from './api';
@@ -202,7 +203,7 @@
     <p>The narration length has unsaved changes.</p>
     <div class="confirm-actions">
       <button type="button" class="btn" onclick={() => (destination = null)}
-        >Keep editing</button
+        >{translate('Keep editing')}</button
       ><button
         type="button"
         class="btn btn-primary"
@@ -218,7 +219,7 @@
               allowNavigation = false;
             }
           }
-        }}>Discard and continue</button
+        }}>{translate('Discard and continue')}</button
       >
     </div>
   </dialog>{/if}

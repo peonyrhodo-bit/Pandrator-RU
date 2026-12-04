@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     ArrowLeft,
@@ -646,7 +647,7 @@
 
 <div class="mx-auto max-w-6xl">
   <button onclick={onback} class="btn btn-quiet mb-6"
-    ><ArrowLeft size={16} /> Workspace</button
+    ><ArrowLeft size={16} /> {translate('Workspace')}</button
   >
   <header class="mb-7 flex flex-wrap items-end justify-between gap-5">
     <div>
@@ -658,7 +659,7 @@
     </div>
     <div class="flex flex-wrap gap-2">
       <button onclick={() => (tourOpen = true)} class="btn btn-secondary"
-        >Tour</button
+        >{translate('Tour')}</button
       ><button
         onclick={refreshAll}
         disabled={!providers.length || loading}
@@ -710,12 +711,14 @@
                 <h2 class="font-semibold">{provider.label}</h2>
                 <span
                   class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[.65rem] font-bold uppercase text-[var(--accent)]"
-                  >{provider.enabled ? 'Enabled' : 'Disabled'}</span
+                  >{provider.enabled
+                    ? translate('Enabled')
+                    : translate('Disabled')}</span
                 ><span
                   class="rounded-full border border-[var(--line)] px-2 py-0.5 text-[.65rem] font-bold uppercase"
                   >{provider.credential_configured
                     ? `Key: ${provider.credential_source}`
-                    : 'No key'}</span
+                    : translate('No key')}</span
                 ><span class="muted text-[.68rem]"
                   >{models[provider.id]?.filter((item) => item.is_active)
                     .length ?? 0}/{models[provider.id]?.length ?? 0} models active</span
@@ -750,7 +753,8 @@
               class="btn btn-sm btn-secondary"
               title={`Edit ${provider.label}`}
               aria-label={`Edit ${provider.label}`}
-              ><Pencil size={14} /><span class="action-label">Edit</span
+              ><Pencil size={14} /><span class="action-label"
+                >{translate('Edit')}</span
               ></button
             ><button
               onclick={() => {
@@ -783,10 +787,12 @@
                       class="rounded-full border border-[var(--line)] px-2 py-0.5 text-[.65rem] font-bold uppercase"
                       class:bg-[var(--accent-soft)]={model.is_active}
                       class:text-[var(--accent)]={model.is_active}
-                      >{model.is_active ? 'Active' : 'Inactive'}</span
+                      >{model.is_active
+                        ? translate('Active')
+                        : 'Inactive'}</span
                     >{#if model.is_default}<span
                         class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[.65rem] font-bold uppercase text-[var(--accent)]"
-                        >Application default</span
+                        >{translate('Application default')}</span
                       >{/if}
                     {#if model.supports_audio_input}<span
                         class="rounded-full bg-violet-500/10 px-2 py-0.5 text-[.65rem] font-bold uppercase text-violet-700"
@@ -813,7 +819,8 @@
                     >{model.is_active ? 'Deactivate' : 'Activate'}</button
                   >{#if !model.is_default}<button
                       onclick={() => makeDefault(model)}
-                      class="btn btn-sm btn-secondary">Make default</button
+                      class="btn btn-sm btn-secondary"
+                      >{translate('Make default')}</button
                     >{/if}<button
                     onclick={() => openSettings(model)}
                     aria-label={`Settings for ${model.model_id}`}
@@ -991,8 +998,8 @@
                   bind:value={row.type}
                   aria-label="Request option type"
                   class="subfield"
-                  ><option value="text">Text</option><option value="number"
-                    >Number</option
+                  ><option value="text">{translate('Text')}</option><option
+                    value="number">Number</option
                   ><option value="boolean">Boolean</option></select
                 >{#if row.type === 'boolean'}<select
                     bind:value={row.value}
@@ -1029,11 +1036,11 @@
       <footer class="mt-6 flex justify-end gap-2">
         <button
           onclick={() => (providerModal = false)}
-          class="btn btn-secondary">Cancel</button
+          class="btn btn-secondary">{translate('Cancel')}</button
         ><button onclick={saveProvider} class="btn btn-primary"
           >{editingProvider &&
           providerCredentialBackend !== providerExistingCredentialBackend
-            ? 'Verify move and save'
+            ? translate('Verify move and save')
             : editingProvider
               ? 'Save provider'
               : 'Create provider'}</button
@@ -1064,7 +1071,7 @@
       <div class="mt-5 flex justify-end gap-2">
         <button
           onclick={() => (addModelProvider = null)}
-          class="btn btn-secondary">Cancel</button
+          class="btn btn-secondary">{translate('Cancel')}</button
         ><button
           onclick={() => createModel(addModelProvider!)}
           class="btn btn-primary">Add model</button
@@ -1161,7 +1168,7 @@
             type="number"
             min="1"
             step="1"
-            placeholder="Optional"
+            placeholder={translate('Optional')}
             class="field font-normal"
           /><small class="muted mt-1 block font-normal"
             >Reserves context space for safe input partitioning; it is not a
@@ -1236,7 +1243,8 @@
       aria-labelledby="remove-model-title"
     >
       <h2 id="remove-model-title" class="text-xl font-semibold">
-        Remove {deletingModel.model_id}?
+        {translate('Remove')}
+        {deletingModel.model_id}?
       </h2>
       {#if deletingModel.is_default}<label
           class="mt-5 block text-sm font-semibold"
@@ -1255,7 +1263,7 @@
         </p>{/if}
       <div class="mt-6 flex justify-end gap-2">
         <button onclick={() => (deletingModel = null)} class="btn btn-secondary"
-          >Cancel</button
+          >{translate('Cancel')}</button
         ><button
           onclick={removeModel}
           disabled={deletingModel.is_default && !replacementModelRecordId}
@@ -1276,7 +1284,8 @@
       aria-labelledby="remove-provider-title"
     >
       <h2 id="remove-provider-title" class="text-xl font-semibold">
-        Remove {deletingProvider.label}?
+        {translate('Remove')}
+        {deletingProvider.label}?
       </h2>
       <p class="muted mt-3 text-sm">
         The provider and its model records will be removed. Completed run
@@ -1298,7 +1307,7 @@
       <div class="mt-6 flex justify-end gap-2">
         <button
           onclick={() => (deletingProvider = null)}
-          class="btn btn-secondary">Cancel</button
+          class="btn btn-secondary">{translate('Cancel')}</button
         ><button
           onclick={removeProvider}
           disabled={(models[deletingProvider.id] ?? []).some(

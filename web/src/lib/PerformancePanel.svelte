@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onDestroy, onMount, untrack } from 'svelte';
   import { beforeNavigate, goto } from '$app/navigation';
   import { apiJson } from './api';
@@ -769,9 +770,11 @@
           >Context sent to speech model<select
             class="input mt-1 w-full"
             bind:value={contextMode}
-            ><option value="off">Off</option><option value="before"
-              >Preceding text</option
-            ><option value="both">Preceding and following text</option></select
+            ><option value="off">{translate('Off')}</option><option
+              value="before">{translate('Preceding text')}</option
+            ><option value="both"
+              >{translate('Preceding and following text')}</option
+            ></select
           ></label
         >
         <p class="muted text-xs self-center">
@@ -811,7 +814,9 @@
         directions</label
       >
       <p class="muted text-sm">
-        Voice mode: {casting ? 'Multiple voices' : 'One voice'}.
+        Voice mode: {casting
+          ? translate('Multiple voices')
+          : translate('One voice')}.
         <a class="underline" href={`/sessions/${sessionId}/voice#voice-setup`}
           >Change voice mode</a
         >
@@ -841,7 +846,7 @@
     <details class="rounded-xl border border-[var(--line)] p-3">
       <summary class="cursor-pointer font-semibold"
         >Speaker and delivery analysis <span class="muted ml-2 text-xs"
-          >Optional</span
+          >{translate('Optional')}</span
         ></summary
       >
       <fieldset disabled={blocked || !validWindows} class="mt-3 space-y-3">
@@ -850,7 +855,7 @@
             class="input mt-1 w-full"
             bind:value={analysisPurpose}
           >
-            <option value="speakers">Identify speakers</option>
+            <option value="speakers">{translate('Identify speakers')}</option>
             <option value="delivery">Add delivery directions</option>
             <option value="combined"
               >Identify speakers and add directions together</option
@@ -963,7 +968,7 @@
           onclick={() => navigate(() => create('manual', true))}
           >Copy for editing</button
         >{/if}<button class="btn" disabled={blocked} onclick={() => void load()}
-        >Refresh</button
+        >{translate('Refresh')}</button
       >
     </div>
     {#if capability}<p class="muted text-xs">
@@ -1048,7 +1053,7 @@
               .annotation?.decision === 'steer'
               ? 'Directed'
               : unit.annotation
-                ? 'Reviewed'
+                ? translate('Reviewed')
                 : 'Unanalysed'}{unit.annotation?.locked
               ? ' · Protected'
               : ''}<span class="block truncate">{unit.spoken_text}</span
@@ -1104,13 +1109,14 @@
                   >{/each}</select
               ></label
             >{#if !speaker}<label class="text-sm"
-                >Voice category<select
+                >{translate('Voice category')}<select
                   class="input mt-1 w-full"
                   bind:value={category}
-                  ><option value="unspecified">Unknown</option><option
-                    value="male">Male</option
-                  ><option value="female">Female</option><option
-                    value="androgynous">Androgynous</option
+                  ><option value="unspecified">{translate('Unknown')}</option
+                  ><option value="male">{translate('Male')}</option><option
+                    value="female">{translate('Female')}</option
+                  ><option value="androgynous"
+                    >{translate('Androgynous')}</option
                   ></select
                 ></label
               >{/if}<button
@@ -1353,7 +1359,7 @@
               return;
             navigation = null;
             await next?.();
-          }}>Save and continue</button
+          }}>{translate('Save and continue')}</button
         ><button
           class="btn"
           disabled={blocked}
@@ -1366,7 +1372,7 @@
             }
             navigation = null;
             void next?.();
-          }}>Discard and continue</button
+          }}>{translate('Discard and continue')}</button
         ><button
           class="btn"
           disabled={blocked}

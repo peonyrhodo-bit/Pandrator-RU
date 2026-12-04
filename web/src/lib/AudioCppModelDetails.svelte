@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     featureLabels,
     languageName,
@@ -74,7 +75,7 @@
         </p>{/if}
     </div>
     <div>
-      <strong>Model licence:</strong>
+      <strong>{translate('Model licence:')}</strong>
       {#if model.license?.url?.startsWith('https://')}
         <a
           class="underline underline-offset-2"

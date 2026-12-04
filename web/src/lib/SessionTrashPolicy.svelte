@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { apiJson } from './api';
   import { errorMessage } from './errors';
@@ -85,7 +86,7 @@
         onclick={save}
         disabled={!dirty ||
           (enabled && (!Number.isInteger(days) || days < 1 || days > 3650))}
-        >{busy ? 'Saving…' : 'Save Trash policy'}</button
+        >{busy ? translate('Saving…') : 'Save Trash policy'}</button
       >
     </fieldset>
   {:else if !error}<p class="muted mt-3 text-sm">Loading Trash policy…</p>{/if}

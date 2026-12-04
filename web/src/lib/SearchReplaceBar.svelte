@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     CaseSensitive,
@@ -179,7 +180,7 @@
     />
     <span class="count" aria-live="polite"
       >{searching
-        ? 'Searching…'
+        ? translate('Searching…')
         : query
           ? matches.length
             ? `${currentIndex + 1} / ${matches.length}`

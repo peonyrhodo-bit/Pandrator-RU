@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { errorMessage } from './errors';
   import SoundDetails from './SoundDetails.svelte';
@@ -47,9 +48,11 @@
   class:has-details={selectedId !== null}
 >
   <section class="surface rounded-2xl p-5">
-    <h2 class="text-lg font-semibold">Saved sounds & music</h2>
+    <h2 class="text-lg font-semibold">{translate('Saved sounds & music')}</h2>
     <p class="muted mb-5 mt-1 text-sm">
-      Play a clip, edit its name and tags, or create another variant.
+      {translate(
+        'Play a clip, edit its name and tags, or create another variant.'
+      )}
     </p>
     <form
       class="mb-5 flex flex-wrap items-end gap-3"
@@ -59,28 +62,31 @@
       }}
     >
       <label class="min-w-40 flex-1 text-sm"
-        >Find a sound<input
+        >{translate('Find a sound')}<input
           class="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-2"
           bind:value={query}
           maxlength="200"
           type="search"
-          placeholder="Bells, kettle, piano…"
+          placeholder={translate('Bells, kettle, piano…')}
         /></label
       >
-      <button class="btn btn-secondary" disabled={busy}>Search</button>
+      <button class="btn btn-secondary" disabled={busy}
+        >{translate('Search')}</button
+      >
       <label class="flex items-center gap-2 py-2 text-sm"
         ><input
           type="checkbox"
           bind:checked={archived}
           onchange={() => load()}
-        /> Archived</label
+        />
+        {translate('Archived')}</label
       >
     </form>
     {#if error}<p role="alert" class="mb-3 text-[var(--danger)]">
         {error}
       </p>{/if}
     {#if busy}<p role="status" class="muted mb-3 text-sm">
-        Loading sounds…
+        {translate('Loading sounds…')}
       </p>{/if}
     <ul class="space-y-2">
       {#each items as item (item.id)}
@@ -93,7 +99,7 @@
               ><span class="block font-medium">{item.name}</span><span
                 class="muted text-sm"
                 >{item.preferred_variant?.provenance.kind === 'music'
-                  ? 'Music · '
+                  ? translate('Music ·')
                   : ''}{item.tags.join(' · ')}</span
               ></span
             ><span class="muted shrink-0 text-sm"
@@ -105,16 +111,18 @@
       {/each}
     </ul>
     {#if !busy && !items.length}<p class="muted my-5 text-sm">
-        No sounds here yet. Generate or import one in the playground, then save
-        it.
+        {translate(
+          'No sounds here yet. Generate or import one in the playground, then save it.'
+        )}
       </p>{/if}
     <div class="mt-4 flex gap-2">
       <button class="btn btn-secondary" disabled={busy} onclick={() => load()}
-        >First page</button
+        >{translate('First page')}</button
       >{#if cursor}<button
           class="btn btn-secondary"
           disabled={busy}
-          onclick={() => load(cursor ?? undefined)}>Next sounds</button
+          onclick={() => load(cursor ?? undefined)}
+          >{translate('Next sounds')}</button
         >{/if}
     </div>
   </section>

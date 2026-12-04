@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onDestroy, onMount, untrack } from 'svelte';
   import { beforeNavigate, goto } from '$app/navigation';
   import { modalFocus } from './modal-focus';
@@ -388,7 +389,8 @@
       connected to the same identity. Assign speakers to words in
       <a
         class="underline"
-        href={`/sessions/${sessionId}/generation?mode=editing`}>Editing</a
+        href={`/sessions/${sessionId}/generation?mode=editing`}
+        >{translate('Editing')}</a
       >.
     </p>
     {#if loaded}
@@ -429,7 +431,7 @@
           >
         </h4>
         <button class="btn" disabled={blocked} onclick={addCharacter}
-          >Add speaker</button
+          >{translate('Add speaker')}</button
         >
       </div>
       {#if !characters.length}<p class="muted text-sm">
@@ -467,22 +469,21 @@
             class="grid gap-3 sm:grid-cols-2"
           >
             <label class="text-sm font-medium"
-              >Speaker name<input
+              >{translate('Speaker name')}<input
                 class="input mt-1 w-full"
                 maxlength="255"
                 bind:value={character.display_name}
               /></label
             >
             <label class="text-sm font-medium"
-              >Voice presentation <span class="muted font-normal text-xs"
-                >optional</span
-              >
+              >{translate('Voice presentation')}
+              <span class="muted font-normal text-xs">optional</span>
               <select
                 class="input mt-1 w-full"
                 bind:value={character.voice_category}
                 >{#each voiceCategories as category}<option value={category}
                     >{category === 'unspecified'
-                      ? 'Unspecified'
+                      ? translate('Unspecified')
                       : category}</option
                   >{/each}</select
               ></label
@@ -524,7 +525,7 @@
               </p>
               <DeliveryFields
                 value={character.delivery ?? {}}
-                label="Character delivery default"
+                label={translate('Character delivery default')}
                 disabled={blocked || protectedEntry}
                 onchange={(field, value) => {
                   character.delivery = {
@@ -576,9 +577,8 @@
                 class="grid gap-3 sm:grid-cols-2"
               >
                 <label class="text-sm sm:col-span-2"
-                  >Aliases <span class="muted text-xs"
-                    >Separate with commas</span
-                  ><input
+                  >{translate('Aliases')}
+                  <span class="muted text-xs">Separate with commas</span><input
                     class="input mt-1 w-full"
                     value={character.aliases.join(', ')}
                     onchange={(event) =>
@@ -589,7 +589,7 @@
                   /></label
                 >
                 <label class="text-sm sm:col-span-2"
-                  >Identity notes<textarea
+                  >{translate('Identity notes')}<textarea
                     class="input mt-1 w-full"
                     rows="2"
                     maxlength="2000"
@@ -767,7 +767,7 @@
       </p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button class="btn btn-secondary" onclick={() => (pendingLeave = null)}
-          >Keep editing</button
+          >{translate('Keep editing')}</button
         ><button
           class="btn btn-secondary"
           disabled={blocked}
@@ -776,7 +776,7 @@
             pendingLeave = null;
             discardChanges();
             leave?.();
-          }}>Discard</button
+          }}>{translate('Discard')}</button
         ><button
           class="btn btn-primary"
           disabled={blocked || !draftState().valid}
@@ -786,7 +786,7 @@
               pendingLeave = null;
               leave?.();
             }
-          }}>Save and continue</button
+          }}>{translate('Save and continue')}</button
         >
       </div>
     </div>

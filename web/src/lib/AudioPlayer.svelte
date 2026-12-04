@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Pause, Play, RotateCcw, Volume2, VolumeX } from '@lucide/svelte';
 
   let {
@@ -127,7 +128,7 @@
     type="button"
     onclick={toggle}
     class="transport"
-    aria-label={playing ? 'Pause' : 'Play'}
+    aria-label={playing ? translate('Pause') : translate('Play')}
   >
     {#if playing}<Pause size={compact ? 13 : 15} />{:else}<Play
         size={compact ? 13 : 15}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { X } from '@lucide/svelte';
   import { onDestroy, untrack } from 'svelte';
   import { ApiMutationAttempt } from './api';
@@ -159,7 +160,7 @@
     </p>
     <fieldset disabled={busy} class="space-y-3">
       <label class="block text-sm"
-        >Source
+        >{translate('Source')}
         <select
           class="input mt-1 w-full"
           bind:value={source}
@@ -249,7 +250,7 @@
         >{busy ? 'Preparing…' : 'Create sample'}</button
       >
       {#if busy && jobId}<button class="action" onclick={() => void cancel()}
-          >Cancel preparation</button
+          >{translate('Cancel preparation')}</button
         >{/if}
       {#if jobId && !busy}<button
           class="action"

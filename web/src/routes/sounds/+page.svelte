@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import SoundPlayground from '$lib/SoundPlayground.svelte';
   import SoundLibrary from '$lib/SoundLibrary.svelte';
   import { page } from '$app/state';
@@ -27,30 +28,33 @@
   let saveItemId = $state<string | undefined>();
 </script>
 
-<svelte:head><title>Sounds & Music — Pandrator</title></svelte:head>
+<svelte:head
+  ><title>{translate('Sounds & Music — Pandrator')}</title></svelte:head
+>
 <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
   <div>
-    <h1 class="text-3xl font-semibold">Sounds & Music</h1>
+    <h1 class="text-3xl font-semibold">{translate('Sounds & Music')}</h1>
     <p class="muted mt-1">
-      Create, play and save effects and music for your projects.
+      {translate('Create, play and save effects and music for your projects.')}
     </p>
   </div>
   <div
     class="sounds-navigation flex gap-1 rounded-xl border border-[var(--line)] bg-[var(--paper-strong)] p-1"
     role="group"
-    aria-label="Sounds and music view"
+    aria-label={translate('Sounds and music view')}
   >
     <button
       class="btn"
       class:btn-primary={tab === 'playground'}
       aria-pressed={tab === 'playground'}
       onclick={() => (tab = 'playground')}
-      ><Sparkles size={16} /> Playground</button
+      ><Sparkles size={16} /> {translate('Playground')}</button
     ><button
       class="btn"
       class:btn-primary={tab === 'library'}
       aria-pressed={tab === 'library'}
-      onclick={() => (tab = 'library')}><LibraryBig size={16} /> Library</button
+      onclick={() => (tab = 'library')}
+      ><LibraryBig size={16} /> {translate('Library')}</button
     >
   </div>
 </header>
@@ -58,10 +62,12 @@
     class="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-[var(--line)] p-3"
   >
     <a class="btn btn-primary" href={returnUrl}
-      >{selectedId ? 'Use saved sound in project' : 'Return to project'}</a
+      >{selectedId
+        ? translate('Use saved sound in project')
+        : translate('Return to project')}</a
     >
     <p class="muted text-sm">
-      Choose the exact variant and placement when you return.
+      {translate('Choose the exact variant and placement when you return.')}
     </p>
   </div>{/if}
 {#if tab === 'playground'}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { CircleAlert, LoaderCircle, X } from '@lucide/svelte';
   import { onMount } from 'svelte';
   import {
@@ -72,7 +73,7 @@
           disabled={cancelling}
           onclick={cancel}
         >
-          Cancel safely
+          {translate('Cancel safely')}
         </button>
       {:else}
         <button

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { untrack } from 'svelte';
@@ -216,7 +217,7 @@
 <div class="mx-auto max-w-7xl">
   <header class="flex flex-wrap items-end justify-between gap-5">
     <div>
-      <h1 class="mt-2 text-4xl font-semibold">Projects</h1>
+      <h1 class="mt-2 text-4xl font-semibold">{translate('Projects')}</h1>
       <p class="muted mt-3">
         Shared sources, language versions and course folders.
       </p>
@@ -273,7 +274,7 @@
             onclick={() => {
               editFolder = currentFolder!;
               folderDialog = true;
-            }}>Edit folder</button
+            }}>{translate('Edit folder')}</button
           >
         </div>{:else if selectedFolder === 'unfiled'}<h2
           class="mb-4 text-lg font-semibold"
@@ -311,25 +312,27 @@
           ></label
         >
         <label class="text-xs font-semibold"
-          >Status<select
-            aria-label="Status"
+          >{translate('Status')}<select
+            aria-label={translate('Status')}
             bind:value={projectStatus}
             class="mt-1 block rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
-            ><option value="">All statuses</option
+            ><option value="">{translate('All statuses')}</option
             >{#each [...new Set(items.map( (item) => projectActivityStatus(item, appState.jobs) ))].sort() as status}<option
                 value={status}>{status.replaceAll('_', ' ')}</option
               >{/each}</select
           ></label
         >
         <label class="text-xs font-semibold"
-          >Sort<select
-            aria-label="Sort"
+          >{translate('Sort')}<select
+            aria-label={translate('Sort')}
             bind:value={sort}
             class="mt-1 block rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
             >{#if currentFolder}<option value="manual">Course order</option
-              >{/if}<option value="updated">Recently updated</option><option
-              value="created">Recently created</option
-            ><option value="name">Name</option></select
+              >{/if}<option value="updated"
+              >{translate('Recently updated')}</option
+            ><option value="created">Recently created</option><option
+              value="name">{translate('Name')}</option
+            ></select
           ></label
         >
         <p role="status" class="muted ml-auto py-2 text-xs">
@@ -396,7 +399,7 @@
                 <button
                   class="tool"
                   aria-label={`Folders for ${group.name}`}
-                  title="Project folders"
+                  title={translate('Project folders')}
                   onclick={() => (assignTarget = group)}
                   ><Folder size={16} /></button
                 >
@@ -463,7 +466,7 @@
                       group.sourceId,
                       selectedFolder === 'unfiled' ? '' : selectedFolder,
                       '/sources'
-                    )}>Review source</a
+                    )}>{translate('Review source')}</a
                   >
                 </div>
                 {#each group.versions as item (item.id)}<div
@@ -505,7 +508,7 @@
                         href={projectHref(
                           item.id,
                           selectedFolder === 'unfiled' ? '' : selectedFolder
-                        )}>Open language</a
+                        )}>{translate('Open language')}</a
                       >{@render itemActions(item, item.id === group.sourceId)}
                     </div>
                     {#if expanded === item.id}{@render artifactList(item)}{/if}
@@ -536,15 +539,16 @@
   {#if !sharedOwner}
     {#if item.status === 'trashed' || item.status === 'purging'}{#if item.status !== 'purging'}<button
           onclick={() => restore(item)}
-          class="tool"><ArchiveRestore size={16} />Restore</button
+          class="tool"
+          ><ArchiveRestore size={16} />{translate('Restore')}</button
         >{/if}<button
         class="tool text-red-600"
         onclick={() => (deleteTarget = item)}
         ><Trash2 size={16} />{item.status === 'purging'
-          ? 'Retry deletion'
-          : 'Delete permanently'}</button
+          ? translate('Retry deletion')
+          : translate('Delete permanently')}</button
       >{:else}<button onclick={() => trash(item)} class="tool text-red-500"
-        ><Trash2 size={16} />Trash</button
+        ><Trash2 size={16} />{translate('Trash')}</button
       >{/if}
   {/if}
   <button

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     BookOpenCheck,
@@ -261,7 +262,7 @@
       <div class="min-w-0 flex-1">
         <div class="section-label">
           {artifact.metadata_json?.preview === true
-            ? 'Export preview'
+            ? translate('Export preview')
             : artifactRoleLabel(artifact.role)}
         </div>
         <h2
@@ -282,7 +283,10 @@
       {#if usageSummary?.commercial || usageSummary?.total_tokens}<div
           class="cost-badge"
         >
-          <span>{usageSummary.estimated ? 'Estimated cost' : 'Cost'}</span
+          <span
+            >{usageSummary.estimated
+              ? 'Estimated cost'
+              : translate('Cost')}</span
           ><strong>{formattedCost}</strong>{#if usageSummary.total_tokens}<small
               >{usageSummary.input_tokens?.toLocaleString() ?? 0} in ·
               {usageSummary.output_tokens?.toLocaleString() ?? 0} out</small
@@ -294,16 +298,16 @@
             onclick={() =>
               (comparisonMode = comparisonMode === 'side' ? 'single' : 'side')}
             class:active={comparisonMode === 'side'}
-            class="tool">Side by side</button
+            class="tool">{translate('Side by side')}</button
           ><button
             onclick={() =>
               (comparisonMode = comparisonMode === 'diff' ? 'single' : 'diff')}
             class:active={comparisonMode === 'diff'}
-            class="tool">Diff</button
+            class="tool">{translate('Diff')}</button
           >
         </div>{/if}
       <a href={url} download={filename} class="tool flex items-center gap-2"
-        ><Download size={16} /> Download</a
+        ><Download size={16} /> {translate('Download')}</a
       >
       <WorkspaceMaximizeButton
         {maximized}
@@ -345,7 +349,7 @@
               class="animate-spin"
               size={15}
             />{:else}<Columns2 size={15} />{/if}
-          {comparisonLoading ? 'Loading…' : 'Load comparison'}
+          {comparisonLoading ? translate('Loading…') : 'Load comparison'}
         </button>
         <span class="muted pb-2 text-xs"
           >Related files stay unloaded until selected.</span
@@ -407,7 +411,7 @@
               <div
                 class="text-xs font-bold uppercase tracking-wider text-[var(--muted)]"
               >
-                Sources
+                {translate('Sources')}
               </div>
               {#if research.sources?.length}<div class="mt-2 space-y-2">
                   {#each research.sources as source}<a

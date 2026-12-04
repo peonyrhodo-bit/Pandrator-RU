@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Bell, X, Pencil, Trash2 } from '@lucide/svelte';
   import { onDestroy, untrack } from 'svelte';
   import { apiJson, ApiMutationAttempt } from './api';
@@ -228,12 +229,12 @@
   class="sound-trigger btn btn-secondary"
   class:compact
   aria-label="Project sounds and music"
-  title="Sounds & Music"
+  title={translate('Sounds & Music')}
   onclick={() => {
     opened = true;
     void load();
   }}
-  ><Bell size={14} />{#if !compact}Sounds & Music{/if}</button
+  ><Bell size={14} />{#if !compact}{translate('Sounds & Music')}{/if}</button
 >
 {#if opened}<div
     class="fixed inset-0 z-[95] grid place-items-center bg-black/45 p-3"
@@ -265,7 +266,9 @@
           ? 'Sounds are previewed separately. Subtitle wording and timing stay intact.'
           : 'Saved sounds are independent of the narrator and speech model. Mix changes reuse existing speech.'}
       </p>
-      {#if loading}<p class="muted" role="status">Loading…</p>{/if}
+      {#if loading}<p class="muted" role="status">
+          {translate('Loading…')}
+        </p>{/if}
       {#if plan}<p class="muted mb-3 text-xs">
           Sound plan v{plan.revision} · {plan.plan_id ?? 'No sounds added'}
         </p>
@@ -278,7 +281,7 @@
                 {soundPlacementLabel(cue.anchor)} · {cue.playback
                   .mode}{!cue.included ? ' · Excluded' : ''} · {cue.placement_status ===
                 'ready'
-                  ? 'Ready'
+                  ? translate('Ready')
                   : 'Needs placement'}
               </p>
               {#if cue.anchor.resolution?.reason}<p class="muted text-xs">
@@ -321,7 +324,8 @@
         <a class="btn btn-secondary" href="/sounds">Sounds & Music library</a>
         {#if jobId}<button
             class="btn btn-secondary"
-            onclick={() => void cancelSound(jobId)}>Cancel {jobStatus}</button
+            onclick={() => void cancelSound(jobId)}
+            >{translate('Cancel')} {jobStatus}</button
           >{/if}
       </div>
       {#if !baseArtifactId && workflowKind !== 'subtitles'}<p
@@ -334,7 +338,7 @@
         >
           {#if previewMix}<AudioPlayer
               src={soundAudioUrl(mix.artifact_id)}
-              label="Speech with sound effects"
+              label={translate('Speech with sound effects')}
               preload="none"
             />{:else}<button
               class="btn btn-secondary"

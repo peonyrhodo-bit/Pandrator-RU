@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import {
     Activity,
@@ -54,11 +55,12 @@
   <header class="flex flex-wrap items-end justify-between gap-6">
     <div>
       <h1 class="mt-2 text-4xl font-semibold tracking-[-.04em]">
-        Create a project
+        {translate('Create a project')}
       </h1>
       <p class="muted mt-3 max-w-2xl">
-        Start with a clear outcome or return to a project. Advanced controls
-        remain close, without crowding the first decision.
+        {translate(
+          'Start with a clear outcome or return to a project. Advanced controls remain close, without crowding the first decision.'
+        )}
       </p>
     </div>
     <button
@@ -68,30 +70,39 @@
         wizard = true;
       }}
       class="flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white"
-      ><CirclePlus size={18} /> New project</button
+      ><CirclePlus size={18} /> {translate('New project')}</button
     >
   </header>
   <section class="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
     <button onclick={() => start('audiobook')} class="task"
       ><BookOpenText size={26} />
-      <h2>Generate an audiobook</h2>
-      <p>Clean, prepare, narrate, review, and export long-form text.</p></button
+      <h2>{translate('Generate an audiobook')}</h2>
+      <p>
+        {translate(
+          'Clean, prepare, narrate, review, and export long-form text.'
+        )}
+      </p></button
     ><button onclick={() => start('subtitles')} class="task"
       ><Captions size={26} />
-      <h2>Create subtitles</h2>
-      <p>Transcribe media or refine and translate an existing SRT.</p></button
+      <h2>{translate('Create subtitles')}</h2>
+      <p>
+        {translate('Transcribe media or refine and translate an existing SRT.')}
+      </p></button
     ><button onclick={() => start('voiceover')} class="task"
       ><AudioLines size={26} />
-      <h2>Create a voiceover</h2>
+      <h2>{translate('Create a voiceover')}</h2>
       <p>
-        Build dubbed audio directly from subtitles or start with media.
+        {translate(
+          'Build dubbed audio directly from subtitles or start with media.'
+        )}
       </p></button
     ><button onclick={() => start('media_edit')} class="task"
       ><Scissors size={26} />
-      <h2>Edit a recording</h2>
+      <h2>{translate('Edit a recording')}</h2>
       <p>
-        Plan precise cuts from Zoom captions or a fresh ASR transcript, then
-        render synchronized video and subtitles.
+        {translate(
+          'Plan precise cuts from Zoom captions or a fresh ASR transcript, then render synchronized video and subtitles.'
+        )}
       </p></button
     >
   </section>
@@ -101,10 +112,11 @@
   >
     <AudioLines size={24} />
     <span
-      ><strong class="block">Quick Transcribe</strong><span
+      ><strong class="block">{translate('Quick Transcribe')}</strong><span
         class="muted text-sm"
-        >Upload or record audio. Get text or subtitles without creating a
-        project.</span
+        >{translate(
+          'Upload or record audio. Get text or subtitles without creating a project.'
+        )}</span
       ></span
     >
     <ChevronRight size={18} class="ml-auto shrink-0" />
@@ -112,11 +124,11 @@
   <div class="mt-10 grid grid-cols-1 gap-7 xl:grid-cols-[1.4fr_.8fr]">
     <section class="min-w-0">
       <div class="mb-3 flex items-center justify-between">
-        <div class="section-label">Recent projects</div>
+        <div class="section-label">{translate('Recent projects')}</div>
         <a
           href="/sessions"
           class="muted flex items-center gap-1 text-xs font-semibold"
-          >View all <ChevronRight size={14} /></a
+          >{translate('View all')} <ChevronRight size={14} /></a
         >
       </div>
       <div class="surface overflow-hidden rounded-2xl">
@@ -124,7 +136,7 @@
             class="grid min-h-28 place-items-center"
           >
             <span class="section-label animate-pulse"
-              >Loading recent projects…</span
+              >{translate('Loading recent projects…')}</span
             >
           </div>{:else}{#each appState.sessions.slice(0, 6) as session}<a
               href={`/sessions/${session.id}`}
@@ -148,34 +160,38 @@
               </div>
               <ChevronRight size={17} /></a
             >{:else}<div class="muted p-9 text-center text-sm">
-              No projects yet. Start with one of the outcome tiles above.
+              {translate(
+                'No projects yet. Start with one of the outcome tiles above.'
+              )}
             </div>{/each}{/if}
       </div>
     </section>
     <aside class="min-w-0">
-      <div class="section-label mb-3">Readiness</div>
+      <div class="section-label mb-3">{translate('Readiness')}</div>
       <div class="surface rounded-2xl p-5">
         <div class="space-y-4">
           <div class="readiness">
             <ServerCog size={18} />
             <div>
-              <strong>Speech services</strong><span
-                >{speechComponents} local components detected</span
+              <strong>{translate('Speech services')}</strong><span
+                >{speechComponents}
+                {translate('local components detected')}</span
               >
             </div>
           </div>
           <div class="readiness">
             <Activity size={18} />
             <div>
-              <strong>Background work</strong>
+              <strong>{translate('Background work')}</strong>
               <BackgroundWorkStatus jobs={appState.jobs} />
             </div>
           </div>
           <div class="readiness">
             <FolderClock size={18} />
             <div>
-              <strong>Projects</strong><span
-                >{appState.sessions.length} available workspaces</span
+              <strong>{translate('Projects')}</strong><span
+                >{appState.sessions.length}
+                {translate('available workspaces')}</span
               >
             </div>
           </div>
@@ -187,7 +203,7 @@
               'Configure providers and services, then return to finish setup.'
             )}
           class="mt-5 block rounded-xl border border-[var(--line)] px-4 py-2.5 text-center text-sm font-semibold"
-          >Review setup</a
+          >{translate('Review setup')}</a
         >
       </div>
     </aside>

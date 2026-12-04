@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from '$lib/errors';
   import {
     Check,
@@ -209,10 +210,18 @@
         readable here; the speech renderer removes them deterministically.
       </p>
       <p class="muted mt-3 max-w-2xl text-sm leading-relaxed">
-        Use <span class="font-semibold text-[var(--ink)]">Reviewed</span> for
-        entries that are ready to send to TTS;
-        <span class="font-semibold text-[var(--ink)]">Needs review</span>
-        and <span class="font-semibold text-[var(--ink)]">Disabled</span>
+        {translate('Use')}
+        <span class="font-semibold text-[var(--ink)]"
+          >{translate('Reviewed')}</span
+        >
+        for entries that are ready to send to TTS;
+        <span class="font-semibold text-[var(--ink)]"
+          >{translate('Needs review')}</span
+        >
+        and
+        <span class="font-semibold text-[var(--ink)]"
+          >{translate('Disabled')}</span
+        >
         entries are not applied. After changing an entry or the setting, regenerate
         the affected audio.
       </p>
@@ -224,9 +233,8 @@
 
   <section class="mt-7 grid gap-3 sm:grid-cols-3">
     <div class="metric-card">
-      <span>Needs review</span><strong>{proposedCount}</strong><small
-        >Model suggestions remain inactive</small
-      >
+      <span>{translate('Needs review')}</span><strong>{proposedCount}</strong
+      ><small>Model suggestions remain inactive</small>
     </div>
     <div class="metric-card">
       <span>Ready to reuse</span><strong>{reviewedCount}</strong><small
@@ -256,23 +264,25 @@
         /></label
       >
       <select bind:value={status} aria-label="Status filter"
-        ><option value="">All statuses</option><option value="proposed"
-          >Needs review</option
-        ><option value="reviewed">Reviewed</option><option value="disabled"
-          >Disabled</option
+        ><option value="">{translate('All statuses')}</option><option
+          value="proposed">{translate('Needs review')}</option
+        ><option value="reviewed">{translate('Reviewed')}</option><option
+          value="disabled">{translate('Disabled')}</option
         ></select
       >
       <select bind:value={scope} aria-label="Scope filter"
         ><option value="">All scopes</option><option value="global"
           >Global</option
-        ><option value="project">Project</option></select
+        ><option value="project">{translate('Project')}</option></select
       >
       <input
         bind:value={language}
         placeholder="Language, e.g. en"
         aria-label="Language filter"
       />
-      <button class="btn btn-secondary"><Search size={15} /> Filter</button>
+      <button class="btn btn-secondary"
+        ><Search size={15} /> {translate('Filter')}</button
+      >
     </form>
 
     {#if error}
@@ -416,7 +426,7 @@
             type="button"
             onclick={() => (editorOpen = false)}
             class="btn btn-icon btn-quiet"
-            aria-label="Close"><X size={20} /></button
+            aria-label={translate('Close')}><X size={20} /></button
           >
         </header>
         <div class="modal-scroll grid gap-5 p-6 sm:grid-cols-2">
@@ -444,7 +454,7 @@
             >
           </div>
           <label class="field"
-            ><span>Language</span><input
+            ><span>{translate('Language')}</span><input
               bind:value={form.language}
               placeholder="und"
             /></label
@@ -463,7 +473,9 @@
             ></label
           >
           {#if form.scope === 'session'}<label class="field"
-              ><span>Project</span><select bind:value={form.session_id} required
+              ><span>{translate('Project')}</span><select
+                bind:value={form.session_id}
+                required
                 ><option value="">Choose a project</option
                 >{#each sessions as session}<option value={session.id}
                     >{session.name}</option
@@ -471,10 +483,10 @@
               ></label
             >{/if}
           <label class="field"
-            ><span>Status</span><select bind:value={form.status}
-              ><option value="reviewed">Reviewed</option><option
-                value="proposed">Needs review</option
-              ><option value="disabled">Disabled</option></select
+            ><span>{translate('Status')}</span><select bind:value={form.status}
+              ><option value="reviewed">{translate('Reviewed')}</option><option
+                value="proposed">{translate('Needs review')}</option
+              ><option value="disabled">{translate('Disabled')}</option></select
             ></label
           >
           <label class="field sm:col-span-2"
@@ -491,14 +503,14 @@
           <button
             type="button"
             onclick={() => (editorOpen = false)}
-            class="btn btn-secondary">Cancel</button
+            class="btn btn-secondary">{translate('Cancel')}</button
           ><button
             disabled={saving ||
               !form.source_form.trim() ||
               !form.phonetic.trim()}
             class="btn btn-primary"
             ><Check size={16} />{saving
-              ? 'Saving…'
+              ? translate('Saving…')
               : 'Save pronunciation'}</button
           >
         </footer>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { Snippet } from 'svelte';
   import {
     ChevronDown,
@@ -102,7 +103,9 @@
       </span>
       {#if expanded}<ChevronUp size={16} />{:else}<ChevronDown size={16} />{/if}
     </button>
-    <span class="status">{candidate.item_id ? 'Saved' : candidate.status}</span>
+    <span class="status"
+      >{candidate.item_id ? translate('Saved') : candidate.status}</span
+    >
   </div>
   <div class="take-actions">
     {#if candidate.status === 'ready' && candidate.artifact_id}
@@ -117,7 +120,7 @@
         onclick={onexpand}
         aria-expanded={expanded}
         ><SlidersHorizontal size={14} />
-        {expanded ? 'Hide details' : 'Settings'}</button
+        {expanded ? translate('Hide details') : translate('Settings')}</button
       >
       {#if model}
         <button
@@ -137,7 +140,7 @@
           title={canRegenerate
             ? 'Generate another take with a fresh seed'
             : 'Use settings to choose an available backend first'}
-          ><RotateCcw size={14} /> Regenerate</button
+          ><RotateCcw size={14} /> {translate('Regenerate')}</button
         >
       {/if}
       {#if candidate.item_id}
@@ -152,7 +155,7 @@
           type="button"
           class="btn btn-secondary"
           disabled={busy}
-          onclick={onsave}><Save size={14} /> Save</button
+          onclick={onsave}><Save size={14} /> {translate('Save')}</button
         >
       {/if}
       {#if canDiscard}
@@ -160,7 +163,8 @@
           type="button"
           class="btn btn-secondary"
           disabled={busy}
-          onclick={ondiscard}><Trash2 size={14} /> Discard</button
+          onclick={ondiscard}
+          ><Trash2 size={14} /> {translate('Discard')}</button
         >
       {/if}
     </div>

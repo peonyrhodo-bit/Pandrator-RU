@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     ChevronLeft,
@@ -1178,7 +1179,8 @@
           <Columns3 size={20} /> Compare and refine
         </h2>
         {#if editColumn}<p class="muted mt-2 text-sm">
-            Editing {columnLabel(editColumn)}
+            {translate('Editing')}
+            {columnLabel(editColumn)}
             {#if selectedArtifactId}
               · {editArtifactId === selectedArtifactId
                 ? 'Selected project captions'
@@ -1188,7 +1190,7 @@
       </div>
       <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
         <span class="muted text-xs" role="status"
-          >{dirty ? 'Unsaved changes' : 'Saved revision'}</span
+          >{dirty ? translate('Unsaved changes') : 'Saved revision'}</span
         >
         <button
           onclick={undo}
@@ -1206,7 +1208,7 @@
           disabled={saving || !editColumn}
           class="flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
           ><Save size={16} />
-          {saving ? 'Saving…' : 'Save revision'}</button
+          {saving ? translate('Saving…') : 'Save revision'}</button
         >
         <WorkspaceMaximizeButton
           {maximized}
@@ -1237,7 +1239,7 @@
         </span>
         {#if changedOnly || needsReviewOnly || diffView}<span
             class="rounded-full bg-[var(--accent-soft)] px-2 py-1 text-[.68rem] font-semibold text-[var(--accent)]"
-            >Active</span
+            >{translate('Active')}</span
           >{/if}
         <span class="muted shrink-0 text-xs tabular-nums"
           >{selectedArtifactIds.length}/4</span
@@ -1273,14 +1275,15 @@
             aria-pressed={changedOnly}
             class:active={changedOnly}
             class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold"
-            ><Filter size={16} /> Changed only</button
+            ><Filter size={16} /> {translate('Changed only')}</button
           >
           <button
             onclick={toggleNeedsReviewOnly}
             aria-pressed={needsReviewOnly}
             class:active={needsReviewOnly}
             class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold"
-            ><CircleHelp size={16} /> Needs review
+            ><CircleHelp size={16} />
+            {translate('Needs review')}
             {#if needsReviewCount}<span
                 class="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[.65rem] tabular-nums text-amber-700"
                 >{needsReviewCount}</span
@@ -1291,7 +1294,7 @@
             aria-pressed={diffView}
             class:active={diffView}
             class="rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold"
-            >Diff view</button
+            >{translate('Diff view')}</button
           >
           <label class="min-w-56 flex-1 text-xs font-semibold sm:max-w-lg">
             Add a comparison
@@ -1325,7 +1328,7 @@
             class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold disabled:opacity-40"
           >
             <Plus size={15} />
-            {comparisonLoading ? 'Loading…' : 'Add'}
+            {comparisonLoading ? translate('Loading…') : translate('Add')}
           </button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1372,19 +1375,19 @@
             onclick={saveAndLeave}
             disabled={saving}
             class="rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white"
-            >{saving ? 'Saving…' : 'Save'}</button
+            >{saving ? translate('Saving…') : translate('Save')}</button
           >
           <button
             onclick={discardAndLeave}
             disabled={saving}
             class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm"
-            >Discard</button
+            >{translate('Discard')}</button
           >
           <button
             onclick={() => (pendingLeave = null)}
             disabled={saving}
             class="rounded-lg border border-[var(--line)] px-3 py-2 text-sm"
-            >Cancel</button
+            >{translate('Cancel')}</button
           >
         </div>
       </div>{/if}
@@ -1419,7 +1422,7 @@
             class="mb-2 flex items-center gap-2 text-xs"
             aria-label="Review media"
           >
-            <span class="muted">Preview</span>
+            <span class="muted">{translate('Preview')}</span>
             <div
               class="inline-flex rounded-lg border border-[var(--line)] p-0.5"
             >
@@ -1429,7 +1432,8 @@
                 class:active={previewMode === 'audio'}
                 aria-pressed={previewMode === 'audio'}
                 disabled={sourceAudioPreparing}
-                onclick={() => selectMedia('audio')}>Audio</button
+                onclick={() => selectMedia('audio')}
+                >{translate('Audio')}</button
               >
               <button
                 type="button"
@@ -1494,7 +1498,8 @@
             {#if sourcePreviewJobId}<button
                 type="button"
                 class="font-semibold text-[var(--accent)]"
-                onclick={cancelSourcePreview}>Cancel preparation</button
+                onclick={cancelSourcePreview}
+                >{translate('Cancel preparation')}</button
               >{/if}
           </div>{:else}<div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="text-red-500" role="alert"
@@ -1505,7 +1510,7 @@
               onclick={() =>
                 prepareSourceAudio(sourceMediaArtifactId, previewMode)}
               class="flex items-center gap-1 rounded-lg border border-[var(--line)] px-2 py-1 font-semibold"
-              ><RefreshCw size={13} /> Retry</button
+              ><RefreshCw size={13} /> {translate('Retry')}</button
             >
           </div>{/if}
         {#if sourceIsVideo}
@@ -1634,8 +1639,9 @@
     {#if diffView}<div
         class="border-b border-[var(--line)] bg-[var(--accent-soft)] px-5 py-2 text-xs sm:px-7"
       >
-        Side-by-side diff is read-only. Turn off <strong>Diff view</strong> to edit
-        cue text or timing.
+        Side-by-side diff is read-only. Turn off <strong
+          >{translate('Diff view')}</strong
+        > to edit cue text or timing.
       </div>{/if}
     <div
       bind:this={rowsViewport}
@@ -1690,7 +1696,7 @@
                     /></label
                   >
                   <label class="text-xs"
-                    >Speaker<input
+                    >{translate('Speaker')}<input
                       bind:value={passage.speaker}
                       onfocus={checkpoint}
                       onbeforeinput={checkpoint}
@@ -1699,7 +1705,7 @@
                   >
                 </div>
                 <label class="text-xs"
-                  >Spoken text<textarea
+                  >{translate('Spoken text')}<textarea
                     rows="3"
                     bind:value={passage.text}
                     onfocus={checkpoint}
@@ -1796,7 +1802,7 @@
                               >
                                 <CircleHelp size={13} class="mt-0.5 shrink-0" />
                                 <span class="min-w-0 flex-1">
-                                  <strong>Needs review</strong>
+                                  <strong>{translate('Needs review')}</strong>
                                   {#if item.review_note}<span class="ml-1"
                                       >{item.review_note}</span
                                     >{/if}
@@ -1841,7 +1847,7 @@
                             {/if}
                             {#if column.artifact_id === editArtifactId && canEdit(item, 'speaker')}
                               <label class="muted mb-2 block text-xs"
-                                >Speaker
+                                >{translate('Speaker')}
                                 <input
                                   type="text"
                                   onfocus={checkpoint}
@@ -1886,7 +1892,7 @@
                                 onfocus={checkpoint}
                                 onbeforeinput={checkpoint}
                                 readonly={!canEdit(item, 'text')}
-                                aria-label="Subtitle text"
+                                aria-label={translate('Subtitle text')}
                                 bind:value={item.text}
                                 data-subtitle-search-index={searchIndex(item)}
                                 rows="3"
@@ -1902,7 +1908,8 @@
                                     ? 'Play this cue from the source recording'
                                     : 'Source audio is still being prepared'}
                                   class="flex items-center gap-1 rounded-lg border border-[var(--line)] px-2 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-40"
-                                  ><Play size={13} /> Play</button
+                                  ><Play size={13} />
+                                  {translate('Play')}</button
                                 ><button
                                   onclick={() => inspectSplit(item)}
                                   disabled={!item.id ||
@@ -1978,7 +1985,8 @@
         aria-label="Subtitle review pages"
       >
         <span class="muted tabular-nums"
-          >Showing {pageStart + 1}–{Math.min(
+          >{translate('Showing')}
+          {pageStart + 1}–{Math.min(
             pageStart + PAGE_SIZE,
             editMode === 'passages' ? passages.length : visibleRows.length
           )} of {editMode === 'passages' ? passages.length : visibleRows.length}
@@ -1990,17 +1998,17 @@
             onclick={() => changePage(pageIndex - 1)}
             disabled={pageIndex === 0}
             class="flex items-center gap-1 rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-semibold disabled:opacity-35"
-            ><ChevronLeft size={14} /> Previous</button
+            ><ChevronLeft size={14} /> {translate('Previous')}</button
           >
           <span class="min-w-20 text-center tabular-nums"
-            >Page {pageIndex + 1} of {pageCount}</span
+            >{translate('Page')} {pageIndex + 1} of {pageCount}</span
           >
           <button
             type="button"
             onclick={() => changePage(pageIndex + 1)}
             disabled={pageIndex >= pageCount - 1}
             class="flex items-center gap-1 rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-semibold disabled:opacity-35"
-            >Next <ChevronRight size={14} /></button
+            >{translate('Next')} <ChevronRight size={14} /></button
           >
         </div>
       </nav>{/if}

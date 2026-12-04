@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     AudioLines,
     Captions,
@@ -203,7 +204,7 @@
 
 <div class="book-output">
   <fieldset class="output-targets">
-    <legend>Export target</legend>
+    <legend>{translate('Export target')}</legend>
     <div class="output-choices">
       {#each outputChoices as choice}
         <label class="output-choice selection-tile">
@@ -537,7 +538,8 @@
             <button
               type="button"
               class="btn btn-secondary"
-              onclick={stopPreview}><Square size={14} /> Stop preview</button
+              onclick={stopPreview}
+              ><Square size={14} /> {translate('Stop preview')}</button
             >
           {/if}
         </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import GenerationRunHistory from './GenerationRunHistory.svelte';
   import GenerationAudioVersionHistory from './GenerationAudioVersionHistory.svelte';
   import GenerationAlternateDialog, {
@@ -2797,7 +2798,7 @@
       planMenuOpen = false;
     }}
     tabindex="-1"
-    aria-label="Close menu"
+    aria-label={translate('Close menu')}
   ></button>
 {/if}
 
@@ -2812,7 +2813,9 @@
     class="generation-header flex shrink-0 flex-wrap items-center gap-3 border-b border-[var(--line)] px-4 py-3"
   >
     <div class="generation-heading flex min-w-0 items-center gap-2">
-      <h2 class="flex min-h-11 items-center gap-2 font-semibold">Generation</h2>
+      <h2 class="flex min-h-11 items-center gap-2 font-semibold">
+        {translate('Generation')}
+      </h2>
       <span
         class="drawer-summary muted min-w-0 whitespace-nowrap text-xs"
         title={`${headerTotal} segments · ${selectedHistoryRun?.label ?? 'Active mix'}${headerAssembly ? ` · output ${headerAssembly.status}` : ''}`}
@@ -2834,7 +2837,7 @@
         <div
           class="run-progress"
           role="progressbar"
-          aria-label="Generation progress"
+          aria-label={translate('Generation progress')}
           aria-valuemin="0"
           aria-valuemax="100"
           aria-valuenow={progressPercent(headerRun.progress)}
@@ -2921,11 +2924,11 @@
             />{/if}
           {playlistActive
             ? playlistPaused
-              ? 'Resume'
-              : 'Pause'
+              ? translate('Resume')
+              : translate('Pause')
             : mixedAssemblyArtifactId
               ? 'Play speech'
-              : 'Play'}
+              : translate('Play')}
         </button>
         {#if playlistActive}
           <button
@@ -2960,7 +2963,7 @@
           class="action icon-action"
           class:active={searchOpen}
           title={simpleMode ? 'Search (Ctrl+K)' : 'Search and replace (Ctrl+K)'}
-          aria-label={simpleMode ? 'Search' : 'Search and replace'}
+          aria-label={simpleMode ? translate('Search') : 'Search and replace'}
           aria-keyshortcuts="Control+k Meta+k"
           aria-expanded={searchOpen}
           aria-controls="generation-search-panel"
@@ -2988,7 +2991,7 @@
               <div class="dropdown-menu left">
                 <span class="dropdown-section-title">Show segments</span>
                 <label class="dropdown-item"
-                  >Filter<select
+                  >{translate('Filter')}<select
                     aria-label="Segments to display"
                     bind:value={filter}
                     onchange={() => (displayMenuOpen = false)}
@@ -3126,7 +3129,7 @@
             <button
               type="button"
               class="action"
-              aria-label="Speech plans"
+              aria-label={translate('Speech plans')}
               aria-expanded={planMenuOpen}
               disabled={!payload.plan_revision_id}
               onclick={() => {
@@ -3230,7 +3233,7 @@
       {/if}
       <div class="drawer-actions ml-auto flex flex-wrap gap-2">
         {#if simpleMode}<a class="action" href={`/sessions/${sessionId}/output`}
-            >Output</a
+            >{translate('Output')}</a
           >{/if}
         {#if mode === 'collapsed' && headerRun}
           <button class="action" onclick={() => (mode = 'full')}
@@ -3247,7 +3250,7 @@
             title={settingsSourceRunId
               ? 'Generate using the selected run’s saved voice and settings'
               : 'Generate using the current voice and settings'}
-            ><Play size={14} /> Generate</button
+            ><Play size={14} /> {translate('Generate')}</button
           >
         {/if}
         {#if mode !== 'collapsed' && run?.status === 'paused'}
@@ -3297,9 +3300,9 @@
               : ''} ·
             <a class="underline" href={`/sessions/${sessionId}#voice-setup`}
               >{projectMultiVoice
-                ? 'Multiple voices'
+                ? translate('Multiple voices')
                 : isVoiceover
-                  ? 'One voice'
+                  ? translate('One voice')
                   : 'One narrator'}</a
             >
             {#if filter !== 'all'}
@@ -3356,7 +3359,7 @@
               class="action icon-action"
               class:active={regenerateMenuOpen}
               title="Regenerate stale, selected, or marked takes"
-              aria-label="Regeneration options"
+              aria-label={translate('Regeneration options')}
               aria-expanded={regenerateMenuOpen}
             >
               <RefreshCw size={14} />
@@ -3565,14 +3568,14 @@
         >
           <strong class="text-xs"
             >{mixedAssemblyArtifactId
-              ? 'Speech with sound effects'
+              ? translate('Speech with sound effects')
               : 'Assembled speech'}</strong
           >
           <div class="min-w-64 flex-1">
             <AudioPlayer
               src={`/api/v1/artifacts/${mixedAssemblyArtifactId ?? selectedAssembly.artifact_id}/content`}
               label={mixedAssemblyArtifactId
-                ? 'Speech with sound effects'
+                ? translate('Speech with sound effects')
                 : 'Assembled speech'}
               preload="none"
             />
@@ -3581,7 +3584,7 @@
             class="action"
             download
             href={`/api/v1/artifacts/${mixedAssemblyArtifactId ?? selectedAssembly.artifact_id}/content`}
-            ><Download size={14} /> Download</a
+            ><Download size={14} /> {translate('Download')}</a
           >
         </div>
       {:else if selectedAssembly?.status === 'stale'}
@@ -3617,7 +3620,7 @@
             disabled={loading || topologyBusy || pendingSegmentUpdates > 0}
             onclick={() => openGenerationStart('continue')}
             data-testid="generation-recovery-continue"
-            >Continue unfinished audio…</button
+            >{translate('Continue unfinished audio…')}</button
           >
         </div>
       {/if}
@@ -3912,25 +3915,27 @@
       <header class="flex items-start justify-between gap-4">
         <div>
           <h2 id="rvc-conversion-title" class="mt-1 text-xl font-semibold">
-            RVC conversion
+            {translate('RVC conversion')}
           </h2>
           <p class="muted mt-1 text-sm">
             Convert existing takes without changing their spoken text.
           </p>
         </div>
-        <button class="action" onclick={() => (showRvc = false)}>Close</button>
+        <button class="action" onclick={() => (showRvc = false)}
+          >{translate('Close')}</button
+        >
       </header>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <label class="text-sm font-semibold"
-          >Model
+          >{translate('Model')}
           <select bind:value={rvcModel} class="field mt-1 w-full"
-            ><option value="">Choose a model</option
+            ><option value="">{translate('Choose a model')}</option
             >{#each rvcModels as item}<option value={item}>{item}</option
               >{/each}</select
           >
         </label>
         <label class="text-sm font-semibold"
-          >Pitch
+          >{translate('Pitch')}
           <input
             type="number"
             min="-24"
@@ -3940,7 +3945,7 @@
           /></label
         >
         <label class="text-sm font-semibold"
-          >Pitch detector
+          >{translate('Pitch detector')}
           <select bind:value={rvcF0} class="field mt-1 w-full"
             ><option value="rmvpe">RMVPE</option><option value="harvest"
               >Harvest</option
@@ -3949,7 +3954,7 @@
           >
         </label>
         <label class="text-sm font-semibold"
-          >Index rate
+          >{translate('Index rate')}
           <input
             type="number"
             min="0"
@@ -3962,7 +3967,9 @@
       </div>
       {#if !rvcModels.length}
         <p class="mt-4 text-sm text-red-500">
-          No RVC models are available. Add one in RVC management first.
+          {translate(
+            'No RVC models are available. Add one in RVC management first.'
+          )}
         </p>
       {/if}
       <footer class="mt-6 flex flex-wrap items-center justify-between gap-3">

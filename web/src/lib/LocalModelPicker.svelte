@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { ChevronDown } from '@lucide/svelte';
   import {
     badgeLabelFor,
@@ -251,7 +252,7 @@
         type="search"
         class="picker-search"
         placeholder={searchPlaceholder}
-        aria-label="Search models"
+        aria-label={translate('Search models')}
       />
       <div class="picker-count muted" role="status">
         {matchCount} of {resolved.length} models{#if searching}
@@ -340,7 +341,8 @@
                               >
                               {#if model.recommendedFor}<span
                                   class="recommend-chip"
-                                  title={model.recommendedFor}>Recommended</span
+                                  title={model.recommendedFor}
+                                  >{translate('Recommended')}</span
                                 >{/if}
                               {#if model.custom}<span class="muted text-xs"
                                   >Custom</span

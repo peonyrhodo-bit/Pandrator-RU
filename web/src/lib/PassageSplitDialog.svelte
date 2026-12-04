@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Scissors, X } from '@lucide/svelte';
   import type { GenerationSegment } from './api-models';
   import {
@@ -66,7 +67,8 @@
     <header class="flex items-start justify-between gap-4">
       <div>
         <p class="section-label">
-          Block {item.ordinal + 1} · Passages {boundary.left_reference} / {boundary.right_reference}
+          {translate('Block')}
+          {item.ordinal + 1} · Passages {boundary.left_reference} / {boundary.right_reference}
         </p>
         <h3 id="passage-split-title" class="mt-1 text-xl font-semibold">
           Inspect passage boundary
@@ -102,13 +104,16 @@
           index === 0 ? boundary.left_window : boundary.right_window}
         <section class="rounded-xl border border-[var(--line)] p-3">
           <h4 class="text-xs font-semibold">
-            {index === 0 ? 'Left' : 'Right'} block · {Array.from(half).length} characters
-            · {passageTime(window[0])} to {passageTime(window[1])}
+            {index === 0 ? translate('Left') : translate('Right')} block · {Array.from(
+              half
+            ).length} characters · {passageTime(window[0])} to {passageTime(
+              window[1]
+            )}
           </h4>
           <p class="mt-2 whitespace-pre-wrap text-sm">{half}</p>
           {#if companion !== text && companionOffset !== null}
             <p class="muted mt-2 text-xs">
-              {layer === 'display' ? 'Spoken text' : 'Script text'}: {Array.from(
+              {layer === 'display' ? translate('Spoken text') : 'Script text'}: {Array.from(
                 companion
               )
                 .slice(
@@ -135,7 +140,7 @@
     </p>
     <footer class="mt-5 flex justify-end gap-2">
       <button type="button" class="action" disabled={busy} onclick={onclose}
-        >Cancel</button
+        >{translate('Cancel')}</button
       >
       <button
         type="button"
@@ -145,7 +150,9 @@
           !boundary.split_allowed ||
           (!boundary.natural && !acknowledged)}
         onclick={onsplit}
-        ><Scissors size={15} />{busy ? 'Splitting…' : 'Split here'}</button
+        ><Scissors size={15} />{busy
+          ? 'Splitting…'
+          : translate('Split here')}</button
       >
     </footer>
   </div>

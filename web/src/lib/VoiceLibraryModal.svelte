@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { X } from '@lucide/svelte';
   import VoiceCatalogLibrary from './VoiceCatalogLibrary.svelte';
   import type { CatalogVoice } from './voice-library-api';
@@ -39,14 +40,16 @@
     class="surface mx-auto flex h-[calc(100vh-1.5rem)] max-w-[92rem] flex-col overflow-hidden rounded-[1.7rem] sm:h-[calc(100vh-2.5rem)]"
     role="dialog"
     aria-modal="true"
-    aria-label={castingLabel ? `Choose ${castingLabel}` : 'Voice Library'}
+    aria-label={castingLabel
+      ? `Choose ${castingLabel}`
+      : translate('Voice Library')}
   >
     <header
       class="flex shrink-0 items-center justify-between border-b border-[var(--line)] px-5 py-3"
     >
       <div>
         <h2 class="font-semibold">
-          {castingLabel ? `Choose ${castingLabel}` : 'Voice library'}
+          {castingLabel ? `Choose ${castingLabel}` : translate('Voice library')}
         </h2>
         <p class="muted mt-1 text-xs">
           Browse saved voices, compare candidates, or design a voice for this

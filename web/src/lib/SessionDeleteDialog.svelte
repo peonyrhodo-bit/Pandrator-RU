@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { apiJson } from './api';
   import { errorMessage } from './errors';
@@ -143,17 +144,17 @@
     </p>{/if}
   <div class="mt-6 flex flex-wrap justify-end gap-3">
     <button class="btn" disabled={busy} onclick={onclose}
-      >{started ? 'Close' : 'Keep in Trash'}</button
+      >{started ? translate('Close') : 'Keep in Trash'}</button
     >
     <button
       class="btn border-red-600 text-red-700"
       disabled={busy || !preview?.can_purge}
       onclick={remove}
       >{busy
-        ? 'Deleting…'
+        ? translate('Deleting…')
         : started
-          ? 'Retry deletion'
-          : 'Delete permanently'}</button
+          ? translate('Retry deletion')
+          : translate('Delete permanently')}</button
     >
   </div>
 </dialog>

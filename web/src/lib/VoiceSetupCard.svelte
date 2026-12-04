@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { BookOpen, Check, LoaderCircle, Users } from '@lucide/svelte';
   import { onMount } from 'svelte';
   import { apiJson } from './api';
@@ -102,7 +103,7 @@
 
 <section
   class="surface rounded-2xl border border-[var(--line)] p-4 sm:rounded-3xl sm:p-6"
-  aria-label="Voices"
+  aria-label={translate('Voices')}
   id="voice-setup"
 >
   <header class="flex items-start gap-3 sm:gap-4">
@@ -111,7 +112,7 @@
       ><Users size={21} /></span
     >
     <div class="min-w-0 flex-1">
-      <h2 class="text-lg font-semibold">Voices</h2>
+      <h2 class="text-lg font-semibold">{translate('Voices')}</h2>
       <p class="muted mt-1 text-sm">
         Choose one voice for everything, or assign voices to different speakers.
       </p>
@@ -176,7 +177,7 @@
           <li>
             <span>2</span>
             <div>
-              <strong>Identify speakers</strong>
+              <strong>{translate('Identify speakers')}</strong>
               <p>
                 Use existing labels, manual assignments, or speaker analysis.
               </p>
@@ -212,7 +213,7 @@
         <a
           class="underline"
           href={`/sessions/${encodeURIComponent(sessionId)}/generation?mode=editing`}
-          >Editing</a
+          >{translate('Editing')}</a
         >. Their cast voices are shared across this project. Speaker analysis
         can also propose the roster below.
       </p>
@@ -249,7 +250,7 @@
         <a
           class="underline underline-offset-2"
           href={`/sessions/${encodeURIComponent(sessionId)}/voice`}
-          >Choose voice</a
+          >{translate('Choose voice')}</a
         >
       </p>{/if}
     {#if setup.legacy_voice_overrides && setup.mode === 'single_voice'}

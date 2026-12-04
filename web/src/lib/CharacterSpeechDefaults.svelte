@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount, untrack } from 'svelte';
   import { apiJson } from './api';
   import { sessionApi } from './domain-api';
@@ -157,31 +158,33 @@
     class="grid gap-3 sm:grid-cols-2"
   >
     <label class="text-sm"
-      >Speaker name<input
+      >{translate('Speaker name')}<input
         class="input mt-1 w-full"
         maxlength="255"
         bind:value={identity.display_name}
       /></label
     >
     <label class="text-sm"
-      >Voice presentation<select
+      >{translate('Voice presentation')}<select
         class="input mt-1 w-full"
         bind:value={identity.voice_category}
       >
         {#each voiceCategories as category}<option value={category}
-            >{category === 'unspecified' ? 'Unspecified' : category}</option
+            >{category === 'unspecified'
+              ? translate('Unspecified')
+              : category}</option
           >{/each}</select
       ></label
     >
     <label class="text-sm sm:col-span-2"
-      >Aliases<input
+      >{translate('Aliases')}<input
         class="input mt-1 w-full"
         bind:value={identity.aliases}
         placeholder="Other names, separated by commas"
       /></label
     >
     <label class="text-sm sm:col-span-2"
-      >Identity notes<textarea
+      >{translate('Identity notes')}<textarea
         class="input mt-1 w-full"
         maxlength="2000"
         rows="2"
@@ -213,7 +216,7 @@
   />
   <DeliveryFields
     value={direction}
-    label="Character delivery default"
+    label={translate('Character delivery default')}
     {capabilities}
     disabled={disabled || pending || protectedEntry}
     onchange={(field, value) =>
@@ -237,7 +240,7 @@
         !dirty ||
         !identity.display_name.trim()}
       onclick={() => void save()}
-      >{pending ? 'Saving…' : 'Save speaker and cast'}</button
+      >{pending ? translate('Saving…') : 'Save speaker and cast'}</button
     >
     {#if dirty}<button
         class="btn btn-sm"

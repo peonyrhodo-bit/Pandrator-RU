@@ -18,6 +18,16 @@ export default defineConfig({
     '{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}',
   use: {
     baseURL: 'http://127.0.0.1:8098',
+    // Existing interaction and snapshot tests assert the English copy.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://127.0.0.1:8098',
+          localStorage: [{ name: 'pandrator-interface-language', value: 'en' }]
+        }
+      ]
+    },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure'

@@ -381,3 +381,10 @@ body::-webkit-scrollbar-thumb:hover,
   font-weight: 600;
   color: var(--ink);
 }
+
+/* Allow longer Russian labels to wrap within existing controls. */
+:lang(ru) :is(.btn, .nav-item, [role='tab']) {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

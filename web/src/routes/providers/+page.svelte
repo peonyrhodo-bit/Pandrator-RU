@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import CredentialManager from '$lib/CredentialManager.svelte';
   import LocalComponentsPanel from '$lib/LocalComponentsPanel.svelte';
@@ -27,7 +28,9 @@
 
 <div class="mx-auto max-w-7xl">
   <header>
-    <h1 class="mt-2 text-4xl font-semibold">Providers &amp; services</h1>
+    <h1 class="mt-2 text-4xl font-semibold">
+      {translate('Providers & services')}
+    </h1>
     <p class="muted mt-3">
       Application-wide model, cost, endpoint, catalogue, credential, readiness,
       and local component settings.
@@ -37,11 +40,11 @@
     <button
       class="top-tab"
       class:active={tab === 'llm'}
-      onclick={() => (tab = 'llm')}>LLM providers</button
+      onclick={() => (tab = 'llm')}>{translate('LLM providers')}</button
     ><button
       class="top-tab"
       class:active={tab === 'speech'}
-      onclick={() => (tab = 'speech')}>Speech services</button
+      onclick={() => (tab = 'speech')}>{translate('Speech services')}</button
     ><button
       class="top-tab"
       class:active={tab === 'credentials'}
@@ -63,7 +66,8 @@
           ><button
             class="speech-tab"
             class:active={speechTab === 'external'}
-            onclick={() => (speechTab = 'external')}>External</button
+            onclick={() => (speechTab = 'external')}
+            >{translate('External')}</button
           >
         </div>
         <div class="mt-6">
@@ -80,7 +84,7 @@
                 class="service-tab"
                 class:active={externalSpeechTab === 'stt'}
                 onclick={() => (externalSpeechTab = 'stt')}
-                >Transcription</button
+                >{translate('Transcription')}</button
               >
             </div>
             {#if externalSpeechTab === 'tts'}<ServiceManager

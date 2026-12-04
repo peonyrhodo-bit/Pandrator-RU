@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { LANGUAGE_OPTIONS } from './settings-fields';
   import { voiceLanguageName } from './voice-presentation';
   import { voiceCategories, type VoiceCategory } from './generation-controls';
@@ -1147,13 +1148,15 @@
   {#if !embedded}<button
       onclick={onback}
       class="muted mb-6 flex shrink-0 items-center gap-2 self-start text-sm font-semibold"
-      ><ArrowLeft size={17} /> Workspace</button
+      ><ArrowLeft size={17} /> {translate('Workspace')}</button
     >
     <header
       class="mb-5 flex shrink-0 flex-wrap items-end justify-between gap-4"
     >
       <div>
-        <h1 class="mt-2 text-4xl font-semibold">Voice Library</h1>
+        <h1 class="mt-2 text-4xl font-semibold">
+          {translate('Voice Library')}
+        </h1>
         <p class="muted mt-2 text-sm">
           Design, record, and manage cloning references, or compare provider
           voices in one workspace.
@@ -1161,12 +1164,12 @@
       </div>
       {#if activeView === 'references'}<div class="flex gap-2">
           <button onclick={() => openVoiceDesigner()} class="btn btn-primary"
-            ><WandSparkles size={16} /> Design voice</button
+            ><WandSparkles size={16} /> {translate('Design voice')}</button
           >
           <button
             onclick={() => (tourOpen = true)}
             class="rounded-xl border border-[var(--line)] px-4 py-2 text-sm font-semibold"
-            >Tour</button
+            >{translate('Tour')}</button
           >
         </div>{/if}
     </header>
@@ -1177,16 +1180,18 @@
       <button
         onclick={() => (activeView = 'references')}
         class:active={activeView === 'references'}
-        class="library-tab"><Library size={16} /> Reference samples</button
+        class="library-tab"
+        ><Library size={16} /> {translate('Reference samples')}</button
       ><button
         onclick={() => (activeView = 'prebuilt')}
         class:active={activeView === 'prebuilt'}
-        class="library-tab"><AudioLines size={16} /> Pre-built voices</button
+        class="library-tab"
+        ><AudioLines size={16} /> {translate('Pre-built voices')}</button
       >
       {#if embedded && activeView === 'references'}<button
           onclick={() => openVoiceDesigner()}
           class="btn btn-sm btn-primary mb-2 ml-auto self-center"
-          ><WandSparkles size={15} /> Design voice</button
+          ><WandSparkles size={15} /> {translate('Design voice')}</button
         >{/if}
     </div>{/if}
   {#if activeView === 'references'}
@@ -1207,14 +1212,14 @@
       <div class="mb-5 flex justify-end">
         <label
           class="flex w-full min-w-0 flex-col gap-2 text-xs font-semibold sm:w-auto sm:flex-row sm:items-center"
-          >Voice cloning provider<select
+          >{translate('Voice cloning provider')}<select
             bind:value={selectedProviderService}
             disabled={publishing}
             class="min-w-0 max-w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal disabled:opacity-40"
-            ><option value="">Choose a provider</option
+            ><option value="">{translate('Choose a provider')}</option
             >{#each cloningProviders as service}<option value={service.id}
                 >{service.name}{service.available === false
-                  ? ' · unavailable'
+                  ? translate('· unavailable')
                   : ''}</option
               >{/each}</select
           ></label
@@ -1235,15 +1240,15 @@
               publishing}
             onclick={() => (pickerOpen = !pickerOpen)}
             >{pickerOpen
-              ? 'Hide voice selector'
-              : 'Choose another voice'}</button
+              ? translate('Hide voice selector')
+              : translate('Choose another voice')}</button
           >
         </div>{/if}
       {#if !detailOnly && (!focused || pickerOpen)}<aside
           class="surface flex min-w-0 flex-col rounded-3xl p-4"
         >
           {#if focused}<h3 class="mb-3 text-sm font-semibold">
-              Create a reference voice
+              {translate('Create a reference voice')}
             </h3>{/if}
           <form
             class="relative flex gap-2"
@@ -1256,39 +1261,40 @@
               bind:this={newNameInput}
               bind:value={newName}
               oninput={() => (nameRequired = false)}
-              aria-label="New voice name"
+              aria-label={translate('New voice name')}
               aria-invalid={nameRequired}
               aria-describedby={nameRequired
                 ? 'voice-name-required'
                 : undefined}
-              placeholder="New voice"
+              placeholder={translate('New voice')}
               class:border-red-500={nameRequired}
               class="min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm"
             /><button
               type="submit"
               disabled={creatingVoice}
-              aria-label="Add voice"
-              title="Add voice"
+              aria-label={translate('Add voice')}
+              title={translate('Add voice')}
               class="btn btn-icon btn-primary"><Plus size={17} /></button
             >{#if nameRequired}<div
                 id="voice-name-required"
                 role="tooltip"
                 class="absolute left-1 top-[calc(100%+.45rem)] z-10 rounded-lg bg-[var(--ink)] px-3 py-2 text-xs font-semibold text-[var(--paper-strong)] shadow-lg"
               >
-                Enter a voice name first.<span
+                {translate('Enter a voice name first.')}<span
                   class="absolute -top-1 left-4 size-2 rotate-45 bg-[var(--ink)]"
                 ></span>
               </div>{/if}
           </form>
           <details class="mt-4" open={!focused}>
             <summary class="cursor-pointer text-sm font-semibold"
-              >Add a sample to an existing voice</summary
+              >{translate('Add a sample to an existing voice')}</summary
             >
             <label class="mt-3 block"
-              ><span class="sr-only">Find a reference voice</span><input
+              ><span class="sr-only">{translate('Find a reference voice')}</span
+              ><input
                 class="input w-full"
                 type="search"
-                placeholder="Search saved voices…"
+                placeholder={translate('Search saved voices…')}
                 bind:value={referenceSearch}
               /></label
             >
@@ -1308,7 +1314,7 @@
                       : ''}</span
                   ></button
                 >{:else}<p class="muted p-5 text-center text-sm">
-                  Create a voice to add samples.
+                  {translate('Create a voice to add samples.')}
                 </p>{/each}
             </div>
           </details>
@@ -1324,24 +1330,28 @@
                   <h2 class="text-2xl font-semibold">{selected.name}</h2>
                   {#if selected.bundled}<span
                       class="rounded-full bg-[var(--accent-soft)] px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-[var(--accent)]"
-                      >Bundled</span
+                      >{translate('Bundled')}</span
                     >{/if}
                 </div>
                 <p class="muted text-sm">
-                  Review playback, transcripts, and recordings in one place.
+                  {translate(
+                    'Review playback, transcripts, and recordings in one place.'
+                  )}
                 </p>
               </div>{/if}
             <div class="flex flex-wrap items-center justify-end gap-2">
               {#if !selected.bundled}{#if !profileManaged}<button
                     onclick={() => (editingVoice = !editingVoice)}
                     class="stt-control font-semibold"
-                    ><Pencil size={15} /> Edit voice</button
+                    ><Pencil size={15} /> {translate('Edit voice')}</button
                   >{/if}<button
                   onclick={requestDeleteVoice}
                   disabled={deletingVoice}
                   class="stt-control font-semibold text-red-600 disabled:opacity-40"
                   ><Trash2 size={15} />
-                  {deletingVoice ? 'Deleting…' : 'Delete voice'}</button
+                  {deletingVoice
+                    ? translate('Deleting…')
+                    : translate('Delete voice')}</button
                 >{/if}
             </div>
           </div>
@@ -1350,18 +1360,18 @@
               class="mb-5 grid gap-3 rounded-2xl border border-[var(--line)] p-4 sm:grid-cols-2"
             >
               <label class="text-xs font-semibold"
-                >Name<input
+                >{translate('Name')}<input
                   bind:value={editName}
                   class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
                 /></label
               ><label class="text-xs font-semibold"
-                >Language<input
+                >{translate('Language')}<input
                   bind:value={editLanguage}
                   placeholder="en"
                   class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
                 /></label
               ><label class="text-xs font-semibold sm:col-span-2"
-                >Voice category
+                >{translate('Voice category')}
                 <select
                   class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
                   bind:value={editCategory}
@@ -1371,7 +1381,7 @@
                     >{/each}
                 </select>
               </label><label class="text-xs font-semibold sm:col-span-2"
-                >Description<textarea
+                >{translate('Description')}<textarea
                   bind:value={editDescription}
                   rows="2"
                   class="mt-1 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
@@ -1379,13 +1389,15 @@
               >
               <div class="flex justify-end gap-2 sm:col-span-2">
                 <button onclick={() => (editingVoice = false)} class="btn"
-                  >Cancel</button
+                  >{translate('Cancel')}</button
                 ><button
                   onclick={saveVoice}
                   disabled={savingVoice || !editName.trim()}
                   class="btn btn-primary disabled:opacity-40"
                   ><Save size={15} />
-                  {savingVoice ? 'Saving…' : 'Save voice'}</button
+                  {savingVoice
+                    ? translate('Saving…')
+                    : translate('Save voice')}</button
                 >
               </div>
             </section>{/if}
@@ -1395,7 +1407,7 @@
             aria-busy={uploadingSample}
           >
             <div>
-              <h3 class="font-semibold">Samples</h3>
+              <h3 class="font-semibold">{translate('Samples')}</h3>
               <p class="muted mt-1 text-xs">
                 {selected.available_sample_count ??
                   samples.filter((sample) => sample.available !== false).length}
@@ -1410,20 +1422,24 @@
                   type="button"
                   onclick={() => openVoiceDesigner(selected?.id)}
                   class="btn btn-secondary"
-                  ><WandSparkles size={16} /> Design sample</button
+                  ><WandSparkles size={16} />
+                  {translate('Design sample')}</button
                 ><button
                   type="button"
                   onclick={() => sampleUploadInput?.click()}
                   disabled={uploadingSample}
                   class="btn btn-primary disabled:opacity-40"
                   ><CloudUpload size={16} />
-                  {uploadingSample ? 'Uploading…' : 'Upload sample'}</button
+                  {uploadingSample
+                    ? translate('Uploading…')
+                    : translate('Upload sample')}</button
                 >
                 <button
                   type="button"
                   onclick={() => (referenceImportOpen = true)}
                   disabled={uploadingSample}
-                  class="btn btn-secondary">Trim & import…</button
+                  class="btn btn-secondary"
+                  >{translate('Trim & import…')}</button
                 >
               </div>
               <input
@@ -1439,7 +1455,7 @@
           <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
             <label
               class="w-full min-w-0 max-w-full text-sm font-semibold sm:w-auto"
-              >Voice language
+              >{translate('Voice language')}
               {#key selected.id}
                 <select
                   value={sampleLanguage}
@@ -1470,13 +1486,14 @@
                 !samples.some((item) => !item.transcript_reviewed)}
               class="btn btn-secondary"
               ><WandSparkles size={16} />{transcribingMissing
-                ? 'Transcribing…'
-                : 'Transcribe missing'}</button
+                ? translate('Transcribing…')
+                : translate('Transcribe missing')}</button
             >
           </div>
           <details class="mb-5 rounded-2xl border border-[var(--line)] p-4">
             <summary class="cursor-pointer text-sm font-semibold"
-              >Transcription settings <span class="muted font-normal"
+              >{translate('Transcription settings')}
+              <span class="muted font-normal"
                 >· {sttEngineName()}{enginePreference === 'auto'
                   ? ' · automatic'
                   : ''}</span
@@ -1497,7 +1514,7 @@
                 <select
                   bind:value={enginePreference}
                   disabled={!canTranscribe || transcribingCount > 0}
-                  aria-label="Transcription model"
+                  aria-label={translate('Transcription model')}
                   ><option value="auto"
                     >Automatic · {automaticEngine === 'parakeet'
                       ? 'Parakeet'
@@ -1529,7 +1546,7 @@
                 ><select
                   bind:value={modelQuantization}
                   disabled={!canTranscribe || transcribingCount > 0}
-                  aria-label="Transcription model precision"
+                  aria-label={translate('Transcription model precision')}
                   ><option value="f16">FP16</option
                   >{#if engine === 'whisper'}<option value="q5_0">Q5_0</option
                     >{:else if engine === 'parakeet'}<option value="q8_0"
@@ -1541,12 +1558,13 @@
                 ><select
                   bind:value={computeBackend}
                   disabled={!canTranscribe || transcribingCount > 0}
-                  aria-label="Transcription compute backend"
-                  ><option value="auto">Automatic compute</option><option
-                    value="cpu">CPU</option
-                  ><option value="cuda">CUDA</option><option value="vulkan"
-                    >Vulkan</option
-                  ><option value="metal">Metal</option></select
+                  aria-label={translate('Transcription compute backend')}
+                  ><option value="auto">{translate('Automatic compute')}</option
+                  ><option value="cpu">CPU</option><option value="cuda"
+                    >CUDA</option
+                  ><option value="vulkan">Vulkan</option><option value="metal"
+                    >Metal</option
+                  ></select
                 ><label class="stt-control"
                   ><input
                     bind:checked={vadEnabled}
@@ -1557,9 +1575,9 @@
                 ><label
                   class:opacity-45={!vadEnabled}
                   class="stt-control vad-threshold"
-                  ><span>VAD threshold</span><input
+                  ><span>{translate('VAD threshold')}</span><input
                     bind:value={vadThreshold}
-                    aria-label="VAD threshold"
+                    aria-label={translate('VAD threshold')}
                     type="range"
                     min="0"
                     max="1"
@@ -1574,7 +1592,8 @@
               <button
                 onclick={() => (sttSettingsOpen = true)}
                 class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-xs font-semibold"
-                ><Settings2 size={15} /> All speech recognition and VAD defaults</button
+                ><Settings2 size={15} />
+                {translate('All speech recognition and VAD defaults')}</button
               >
             </div>
           </details>
@@ -1588,7 +1607,9 @@
                       size={17}
                     />{:else if providerUsesLinkedReferences}<Link2
                       size={17}
-                    />{:else}<CloudUpload size={17} />{/if} Use with {providerTarget.name}
+                    />{:else}<CloudUpload size={17} />{/if}
+                  {translate('Use with')}
+                  {providerTarget.name}
                 </div>
                 <p class="muted mt-1 text-xs">
                   {#if providerRegistration?.status === 'ready' && providerUsesLinkedReferences}Linked
@@ -1637,12 +1658,12 @@
                   />{:else}<CloudUpload size={16} />{/if}
                 {publishing
                   ? providerUsesLinkedReferences
-                    ? 'Linking…'
-                    : 'Uploading…'
+                    ? translate('Linking…')
+                    : translate('Uploading…')
                   : providerRegistration?.status === 'ready'
                     ? providerUsesLinkedReferences
-                      ? 'Refresh link'
-                      : 'Update provider voice'
+                      ? translate('Refresh link')
+                      : translate('Update provider voice')
                     : providerUsesLinkedReferences
                       ? `Link to ${providerTarget.name}`
                       : `Upload to ${providerTarget.name}`}</button
@@ -1651,7 +1672,9 @@
           {/if}
           {#if providerRegistrations.length}
             <section class="mb-5 rounded-2xl border border-[var(--line)] p-4">
-              <h3 class="font-semibold">Provider links and copies</h3>
+              <h3 class="font-semibold">
+                {translate('Provider links and copies')}
+              </h3>
               <p class="muted mt-1 text-xs">
                 Links keep using your newest local sample; copies live in the
                 provider. Removing either does not delete the local voice or
@@ -1695,19 +1718,21 @@
                             size={14}
                           />{:else}<Trash2 size={14} />{/if}
                         {removingProviders[item.serviceId]
-                          ? 'Removing…'
+                          ? translate('Removing…')
                           : isLinkedRegistration(
                                 item.registration,
                                 item.service
                               )
-                            ? 'Unlink'
-                            : 'Remove from provider'}
+                            ? translate('Unlink')
+                            : translate('Remove from provider')}
                       </button>
                     {:else}
                       <span class="muted max-w-52 text-right text-xs">
                         {item.registration.managed_by !== 'pandrator'
                           ? 'Legacy copy—remove it in the provider.'
-                          : 'This provider cannot remove voices remotely.'}
+                          : translate(
+                              'This provider cannot remove voices remotely.'
+                            )}
                       </span>
                     {/if}
                   </div>
@@ -1717,7 +1742,7 @@
           {/if}
           <section class="mb-7 rounded-2xl border border-[var(--line)] p-4">
             <div class="mb-3">
-              <h3 class="font-semibold">Record a reference</h3>
+              <h3 class="font-semibold">{translate('Record a reference')}</h3>
               <p class="muted mt-1 text-xs">
                 Permission is requested only when you enable the microphone. The
                 recording remains local until you save it.
@@ -1732,18 +1757,18 @@
                   class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2 text-sm font-semibold disabled:opacity-40"
                   ><Mic size={16} />
                   {checkingMicrophone
-                    ? 'Checking…'
-                    : 'Enable microphone'}</button
+                    ? translate('Checking…')
+                    : translate('Enable microphone')}</button
                 >{/if}
               <select
                 bind:value={deviceId}
-                aria-label="Microphone"
+                aria-label={translate('Microphone')}
                 disabled={!microphoneReady ||
                   !devices.length ||
                   recording ||
                   stopping}
                 class="min-w-48 rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm"
-                ><option value="">Default microphone</option
+                ><option value="">{translate('Default microphone')}</option
                 >{#each devices as device}<option value={device.deviceId}
                     >{device.label ||
                       `Microphone ${devices.indexOf(device) + 1}`}</option
@@ -1756,28 +1781,30 @@
                     !devices.length ||
                     !canRecord}
                   class="flex items-center gap-2 rounded-xl bg-red-500 px-4 py-2 font-semibold text-white disabled:opacity-40"
-                  ><Mic size={16} /> Record</button
+                  ><Mic size={16} /> {translate('Record')}</button
                 >{:else}<button
                   onclick={stopRecording}
                   disabled={stopping}
                   class="flex items-center gap-2 rounded-xl bg-red-500 px-4 py-2 font-semibold text-white disabled:opacity-60"
                   ><Square size={15} />
-                  {stopping ? 'Finishing…' : `Stop · ${seconds}s`}</button
+                  {stopping
+                    ? translate('Finishing…')
+                    : `Stop · ${seconds}s`}</button
                 >{/if}
               {#if recordingUrl}
                 <button
                   aria-label={playingKey === 'recording'
-                    ? 'Stop recording playback'
-                    : 'Play recording'}
+                    ? translate('Stop recording playback')
+                    : translate('Play recording')}
                   onclick={() => togglePlayback('recording', recordingUrl)}
                   class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold"
-                  >{#if playingKey === 'recording'}<Square size={15} /> Stop{:else}<Play
-                      size={16}
-                    /> Preview{/if}</button
+                  >{#if playingKey === 'recording'}<Square size={15} />
+                    {translate('Stop')}{:else}<Play size={16} />
+                    {translate('Preview')}{/if}</button
                 >
                 <button
                   onclick={discard}
-                  aria-label="Discard recording"
+                  aria-label={translate('Discard recording')}
                   class="rounded-xl border border-[var(--line)] p-2"
                   ><Trash2 size={16} /></button
                 >
@@ -1788,15 +1815,17 @@
                   ><Save size={16} />
                   {savingRecording
                     ? cleanupNoise
-                      ? 'Cleaning…'
-                      : 'Normalizing…'
-                    : 'Save sample'}</button
+                      ? translate('Cleaning…')
+                      : translate('Normalizing…')
+                    : translate('Save sample')}</button
                 >
                 {#if savingRecording}<button
                     onclick={cancelSavingRecording}
                     disabled={cancelingRecording}
                     class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold disabled:opacity-50"
-                    >{cancelingRecording ? 'Canceling…' : 'Cancel save'}</button
+                    >{cancelingRecording
+                      ? translate('Canceling…')
+                      : translate('Cancel save')}</button
                   >{/if}
               {/if}
             </div>
@@ -1809,8 +1838,9 @@
                     disabled={savingRecording}
                     class="mt-0.5 accent-[var(--accent)]"
                   /><span
-                    >Clean background noise with DeepFilterNet2<span
-                      class="muted mt-0.5 block font-normal"
+                    >{translate(
+                      'Clean background noise with DeepFilterNet2'
+                    )}<span class="muted mt-0.5 block font-normal"
                       >Optional and off by default. The model downloads once on
                       first use and stays on this machine. Cleanup runs as a
                       server job, not live in the browser: preview the raw
@@ -1823,7 +1853,7 @@
             {#if !capabilities?.ffmpeg?.available}<p
                 class="mt-2 text-xs text-[var(--warning)]"
               >
-                Recording is disabled until FFmpeg is available.
+                {translate('Recording is disabled until FFmpeg is available.')}
               </p>{/if}
           </section>
 
@@ -1831,25 +1861,28 @@
             {#each samples as sample, sampleIndex (sample.id)}
               <article class="rounded-2xl border border-[var(--line)] p-4">
                 <div class="mb-3 flex flex-wrap items-center gap-2">
-                  <h4 class="font-semibold">Sample {sampleIndex + 1}</h4>
+                  <h4 class="font-semibold">
+                    {translate('Sample')}
+                    {sampleIndex + 1}
+                  </h4>
                   <span
                     class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide"
                     >{sample.available === false
-                      ? 'Missing audio'
-                      : 'Ready'}</span
+                      ? translate('Missing audio')
+                      : translate('Ready')}</span
                   >
                   {#if selected.preferred_sample_id === sample.id}<span
                       class="muted text-xs"
-                      >Used for the next provider upload</span
+                      >{translate('Used for the next provider upload')}</span
                     >{/if}
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
                   <button
                     aria-label={playingKey === sample.id
-                      ? 'Stop sample playback'
+                      ? translate('Stop sample playback')
                       : sample.available === false
-                        ? 'Sample file missing'
-                        : 'Play sample'}
+                        ? translate('Sample file missing')
+                        : translate('Play sample')}
                     disabled={sample.available === false}
                     onclick={() =>
                       togglePlayback(
@@ -1857,9 +1890,9 @@
                         `/api/v1/artifacts/${sample.artifact_id}/content`
                       )}
                     class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3 py-2 text-sm font-semibold disabled:opacity-40"
-                    >{#if playingKey === sample.id}<Square size={15} /> Stop{:else}<Volume2
-                        size={16}
-                      /> Play sample{/if}</button
+                    >{#if playingKey === sample.id}<Square size={15} />
+                      {translate('Stop')}{:else}<Volume2 size={16} />
+                      {translate('Play sample')}{/if}</button
                   >
                   <button
                     onclick={() => transcribe(sample)}
@@ -1874,17 +1907,19 @@
                         size={15}
                       />{:else}<WandSparkles size={15} />{/if}
                     {transcribing[sample.id]
-                      ? 'Transcribing…'
-                      : 'Transcribe'}</button
+                      ? translate('Transcribing…')
+                      : translate('Transcribe')}</button
                   >
                   <span class="muted text-xs" aria-live="polite"
                     >{sample.available === false
-                      ? 'Audio file missing · replace or remove this entry'
+                      ? translate(
+                          'Audio file missing · replace or remove this entry'
+                        )
                       : transcribing[sample.id]
-                        ? 'Speech recognition is running'
+                        ? translate('Speech recognition is running')
                         : sample.transcript_reviewed
-                          ? 'Transcript reviewed'
-                          : 'Transcript not reviewed'}</span
+                          ? translate('Transcript reviewed')
+                          : translate('Transcript not reviewed')}</span
                   >
                   {#if !selected.bundled}<span
                       class="ml-auto flex items-center gap-2"
@@ -1894,8 +1929,8 @@
                         )}
                         class="cursor-pointer rounded-xl border border-[var(--line)] px-3 py-2 text-xs font-semibold"
                         >{replacingSamples[sample.id]
-                          ? 'Replacing…'
-                          : 'Replace audio'}<input
+                          ? translate('Replacing…')
+                          : translate('Replace audio')}<input
                           type="file"
                           accept="audio/*"
                           onchange={(event) => replaceReference(sample, event)}
@@ -1904,12 +1939,12 @@
                       ><button
                         onclick={() => deleteSample(sample)}
                         disabled={Boolean(deletingSamples[sample.id])}
-                        aria-label="Delete voice sample"
+                        aria-label={translate('Delete voice sample')}
                         class="flex items-center gap-1.5 rounded-xl border border-[var(--line)] px-3 py-2 text-xs font-semibold text-red-600 disabled:opacity-40"
                         ><Trash2 size={15} />
                         {deletingSamples[sample.id]
-                          ? 'Removing…'
-                          : 'Remove'}</button
+                          ? translate('Removing…')
+                          : translate('Remove')}</button
                       ></span
                     >{/if}
                 </div>
@@ -1925,7 +1960,9 @@
                     bind:value={transcripts[sample.id]}
                     disabled={selected.bundled}
                     rows="3"
-                    placeholder="Transcript will remain unsaved until you review it."
+                    placeholder={translate(
+                      'Transcript will remain unsaved until you review it.'
+                    )}
                     class="mt-3 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3 text-sm"
                   ></textarea>
                   <div class="mt-2 flex justify-end">
@@ -1934,7 +1971,8 @@
                       disabled={selected.bundled ||
                         !transcripts[sample.id]?.trim()}
                       class="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"
-                      ><Save size={14} /> Save reviewed transcript</button
+                      ><Save size={14} />
+                      {translate('Save reviewed transcript')}</button
                     >
                   </div>
                 </details>
@@ -1943,8 +1981,10 @@
               <div
                 class="muted rounded-2xl border border-dashed border-[var(--line)] p-10 text-center"
               >
-                <Play class="mx-auto mb-2" size={22} /> Add the first clean voice
-                sample by recording, designing, or uploading one.
+                <Play class="mx-auto mb-2" size={22} />
+                {translate(
+                  'Add the first clean voice sample by recording, designing, or uploading one.'
+                )}
                 {#if !selected.bundled}<div
                     class="mx-auto mt-4 flex w-fit flex-wrap justify-center gap-2"
                   >
@@ -1952,14 +1992,17 @@
                       type="button"
                       onclick={() => openVoiceDesigner(selected?.id)}
                       class="btn btn-secondary"
-                      ><WandSparkles size={16} /> Design sample</button
+                      ><WandSparkles size={16} />
+                      {translate('Design sample')}</button
                     ><button
                       type="button"
                       onclick={() => sampleUploadInput?.click()}
                       disabled={uploadingSample}
                       class="btn btn-primary disabled:opacity-40"
                       ><CloudUpload size={16} />
-                      {uploadingSample ? 'Uploading…' : 'Upload sample'}</button
+                      {uploadingSample
+                        ? translate('Uploading…')
+                        : translate('Upload sample')}</button
                     >
                   </div>{/if}
               </div>
@@ -1969,9 +2012,11 @@
           <div class="grid h-full min-h-96 place-items-center text-center">
             <div>
               <Library class="mx-auto text-[var(--accent)]" size={30} />
-              <h2 class="mt-3 text-xl font-semibold">Select a voice</h2>
+              <h2 class="mt-3 text-xl font-semibold">
+                {translate('Select a voice')}
+              </h2>
               <p class="muted mt-1">
-                Create a voice or select one from the list.
+                {translate('Create a voice or select one from the list.')}
               </p>
             </div>
           </div>
@@ -2020,7 +2065,7 @@
       aria-labelledby="delete-voice-title"
     >
       <h2 id="delete-voice-title" class="text-xl font-semibold">
-        Delete “{selected.name}”?
+        {translate('Delete “')}{selected.name}”?
       </h2>
       <p class="muted mt-2 text-sm leading-relaxed">
         The local voice and {samples.length} sample{samples.length === 1
@@ -2030,7 +2075,9 @@
       {#if providerRegistrations.length}
         <fieldset class="mt-5 space-y-2">
           <legend class="mb-2 text-sm font-semibold">
-            Also remove provider links and managed copies (optional)
+            {translate(
+              'Also remove provider links and managed copies (optional)'
+            )}
           </legend>
           {#each providerRegistrations as item}
             {@const removable =
@@ -2075,7 +2122,7 @@
           onclick={() => (deleteDialogOpen = false)}
           disabled={deletingVoice}
           class="rounded-xl border border-[var(--line)] px-4 py-2 text-sm font-semibold disabled:opacity-40"
-          >Cancel</button
+          >{translate('Cancel')}</button
         >
         <button
           type="button"
@@ -2086,7 +2133,9 @@
               size={16}
               class="animate-spin"
             />{/if}
-          {deletingVoice ? 'Deleting…' : 'Delete local voice'}</button
+          {deletingVoice
+            ? translate('Deleting…')
+            : translate('Delete local voice')}</button
         >
       </div>
     </div>
@@ -2094,7 +2143,7 @@
 <GuidedTour tourId="voices" steps={tourSteps} bind:open={tourOpen} />
 {#if sttSettingsOpen}<SettingsModal
     section="stt"
-    title="Speech recognition and VAD defaults"
+    title={translate('Speech recognition and VAD defaults')}
     description="These defaults are reused for voice-reference transcription and new project transcription runs. Per-operation controls can still override them."
     onclose={() => (sttSettingsOpen = false)}
   />{/if}

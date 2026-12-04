@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     CheckCircle2,
     CloudUpload,
@@ -141,7 +142,8 @@
         >{#each ttsSelection.unavailableTtsServices as service}<option
             value={service.id}
             disabled
-            class="text-[var(--muted)]">{service.name} · unavailable</option
+            class="text-[var(--muted)]"
+            >{service.name} {translate('· unavailable')}</option
           >{/each}</optgroup
       >{/if}</select
   >{#if speechCatalogues.checkingServices.includes(ttsSelection.selectedTtsService?.id ?? '')}<span
@@ -199,7 +201,7 @@
   <label class="text-sm font-semibold"
     >{ttsSelection.selectedTtsServiceId === 'kobold_qwen'
       ? 'Voice type'
-      : 'Model'}<select
+      : translate('Model')}<select
       value={draft.ttsModel}
       onchange={(event) => actions.chooseTtsModel(event.currentTarget.value)}
       class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
@@ -280,15 +282,15 @@
                 type="button"
                 onclick={() => actions.chooseTtsModel(model.id)}
                 class="rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-semibold"
-                >Select</button
+                >{translate('Select')}</button
               >{#if model.removable && activity.xttsModelsLifecycleSupported}<button
                   type="button"
                   onclick={() => actions.removeXttsModel(model)}
                   disabled={Boolean(activity.deletingXttsModelId)}
                   class="rounded-lg border border-red-300 px-3 py-2 text-xs font-semibold text-red-700 disabled:opacity-50"
                   >{activity.deletingXttsModelId === model.id
-                    ? 'Removing…'
-                    : 'Remove'}</button
+                    ? translate('Removing…')
+                    : translate('Remove')}</button
                 >{:else if !model.is_default}<span class="muted text-xs"
                   >Removal unavailable</span
                 >{/if}
@@ -297,7 +299,7 @@
       </div>{/if}
     <div class="mt-3 grid gap-3 sm:grid-cols-2">
       <label class="text-xs font-semibold"
-        >Model ID<input
+        >{translate('Model ID')}<input
           bind:value={activity.xttsModelId}
           placeholder="custom/my-narrator-v1"
           disabled={activity.uploadingXttsModel}
@@ -367,7 +369,7 @@
   </section>
 {/if}
 <LanguageSelect
-  label="Speech language"
+  label={translate('Speech language')}
   bind:value={draft.targetLanguage}
   options={ttsSelection.ttsLanguages.length
     ? ttsSelection.ttsLanguages
@@ -404,7 +406,7 @@
 {#if ttsSelection.supportsPrebuiltVoices || ttsSelection.showClonedVoices}
   {#if !ttsSelection.audioCppLinkedReferences || !ttsSelection.showClonedVoices}
     <label class="text-sm font-semibold"
-      >Voice<select
+      >{translate('Voice')}<select
         bind:value={draft.voiceName}
         class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
         >{#if !ttsSelection.showClonedVoices || ttsSelection.selectedModelAllowsReferenceFree}<option
@@ -413,7 +415,7 @@
               ttsSelection.defaultVoiceLanguageMismatch}
             >{ttsSelection.selectedModelAllowsReferenceFree
               ? 'Design from instructions · no reference'
-              : 'Service default'}</option
+              : translate('Service default')}</option
           >{/if}{#if ttsSelection.supportsPrebuiltVoices}<optgroup
             label={`${LANGUAGE_OPTIONS.find((item) => item.value === draft.targetLanguage)?.label ?? draft.targetLanguage} · pre-built voices`}
             >{#each ttsSelection.filteredPrebuiltVoices as voice}<option
@@ -456,7 +458,7 @@
               ttsSelection.selectedTtsServiceId
             )}
           class="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]"
-          ><Library size={14} /> Manage Voice Library</button
+          ><Library size={14} /> {translate('Manage Voice Library')}</button
         >{:else}<button
           type="button"
           onclick={() => actions.openVoiceLibrary('prebuilt')}
@@ -474,7 +476,7 @@
     >
       <summary class="cursor-pointer text-sm font-semibold"
         >{ttsSelection.audioCppLinkedReferences
-          ? 'Voice'
+          ? translate('Voice')
           : 'Available from your Voice Library'}
         <span class="muted font-normal"
           >· {#if ttsSelection.audioCppLinkedReferences}{ttsSelection.localVoiceChoices.find(
@@ -483,7 +485,9 @@
               draft.voiceName ||
               (ttsSelection.selectedModelAllowsReferenceFree
                 ? 'Speech direction · no reference'
-                : 'Choose a voice')}{:else if speechCatalogues.voicesLoading}Loading…{:else if speechCatalogues.voiceError}Unavailable{:else}{ttsSelection
+                : 'Choose a voice')}{:else if speechCatalogues.voicesLoading}{translate(
+              'Loading…'
+            )}{:else if speechCatalogues.voiceError}Unavailable{:else}{ttsSelection
               .localVoiceChoices.length}
             {ttsSelection.localVoiceChoices.length === 1
               ? 'voice'
@@ -506,7 +510,7 @@
               ttsSelection.selectedTtsServiceId
             )}
           class="text-xs font-semibold text-[var(--accent)]"
-          >Manage Voice Library</button
+          >{translate('Manage Voice Library')}</button
         >
       </div>
       {#if ttsSelection.audioCppLinkedReferences && ttsSelection.selectedModelAllowsReferenceFree}
@@ -586,12 +590,12 @@
                   />{:else}<CloudUpload size={15} />{/if}
                 {preparing
                   ? ttsSelection.audioCppLinkedReferences
-                    ? 'Linking…'
-                    : 'Uploading…'
+                    ? translate('Linking…')
+                    : translate('Uploading…')
                   : ready
                     ? draft.voiceName === choice.registration?.voice_id
-                      ? 'Selected'
-                      : 'Use'
+                      ? translate('Selected')
+                      : translate('Use')
                     : !choice.hasSample
                       ? 'Add sample'
                       : choice.needsTranscript
@@ -668,9 +672,10 @@
         bind:value={draft.ttsContextMode}
         class="mt-2 w-full rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-2 font-normal"
       >
-        <option value="off">Off</option>
-        <option value="before">Preceding text</option>
-        <option value="both">Preceding and following text</option>
+        <option value="off">{translate('Off')}</option>
+        <option value="before">{translate('Preceding text')}</option>
+        <option value="both">{translate('Preceding and following text')}</option
+        >
       </select>
     </label>
     <p class="muted mt-2 text-xs">

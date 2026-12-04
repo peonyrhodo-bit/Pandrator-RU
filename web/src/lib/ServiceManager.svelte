@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     CheckCircle2,
@@ -639,7 +640,7 @@
                           class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[.62rem] font-bold uppercase text-[var(--accent)]"
                           >{isManaged(service)
                             ? 'Managed local'
-                            : 'External'}</span
+                            : translate('External')}</span
                         >
                       {/if}
                     </div>
@@ -688,7 +689,9 @@
                     class="btn btn-sm btn-secondary"
                     onclick={() => setDefault(service)}
                     disabled={isDefault(service)}
-                    >{isDefault(service) ? 'Default' : 'Make default'}</button
+                    >{isDefault(service)
+                      ? translate('Default')
+                      : translate('Make default')}</button
                   >
                   {#if !service.direct_http || service.supports_dynamic_catalog}<button
                       class="btn btn-sm btn-secondary"
@@ -704,7 +707,7 @@
                         class="btn btn-sm btn-primary"
                         data-sveltekit-reload
                         href={`/providers?tab=speech&speech=local#component-${service.manager_component_id}`}
-                        >Install locally</a
+                        >{translate('Install locally')}</a
                       >
                     {:else if service.manager_component_state === 'degraded' && service.manager_supported_actions?.includes('repair')}
                       <a
@@ -749,7 +752,8 @@
                   {/if}
                   {#if configuredRecord(service)}<button
                       class="btn btn-sm btn-secondary text-red-500"
-                      onclick={() => removeService(service)}>Remove</button
+                      onclick={() => removeService(service)}
+                      >{translate('Remove')}</button
                     >{/if}
                 </div>
               </article>
@@ -780,13 +784,14 @@
           <div class="mt-3 flex gap-2">
             <button
               onclick={() => useProfile(profile)}
-              class="btn btn-sm btn-secondary">Use profile</button
+              class="btn btn-sm btn-secondary"
+              >{translate('Use profile')}</button
             >{#if profile.source_url}<a
                 href={profile.source_url}
                 target="_blank"
                 rel="noreferrer"
                 class="btn btn-sm btn-quiet"
-                >Project <ExternalLink size={12} /></a
+                >{translate('Project')} <ExternalLink size={12} /></a
               >{/if}
           </div>
         </div>{/each}
@@ -842,7 +847,7 @@
                 ></select
               ></label
             >{/if}<label class="mt-4 block text-sm font-semibold"
-            >Base URL<input
+            >{translate('Base URL')}<input
               bind:value={editing.api_base}
               disabled={editing.connection_mode === 'managed_local'}
               class="field"
@@ -943,7 +948,7 @@
                   value={selectedModel}
                   oninput={(event) =>
                     setDefaultModel(event.currentTarget.value)}
-                  placeholder="Model ID"
+                  placeholder={translate('Model ID')}
                   class="field"
                 />{/if}</label
             >{/if}{#if settingKeys.length}<details
@@ -979,8 +984,8 @@
                             )}
                         >
                           <option value="">Backend default</option>
-                          <option value="false">Off</option>
-                          <option value="true">On</option>
+                          <option value="false">{translate('Off')}</option>
+                          <option value="true">{translate('On')}</option>
                         </select>
                       {:else}
                         <input
@@ -1037,10 +1042,10 @@
         class="flex shrink-0 justify-end gap-2 border-t border-[var(--line)] px-5 py-4 sm:px-7"
       >
         <button onclick={() => (editing = null)} class="btn btn-secondary"
-          >Cancel</button
+          >{translate('Cancel')}</button
         ><button onclick={persistEditing} class="btn btn-primary"
           >{editingCredentialBackend !== editingExistingCredentialBackend
-            ? 'Verify move and save'
+            ? translate('Verify move and save')
             : 'Save service settings'}</button
         >
       </footer>
@@ -1065,7 +1070,10 @@
           >
         </div>
         <label class="mt-6 block text-sm font-semibold"
-          >Base URL<input bind:value={baseUrl} class="field" /></label
+          >{translate('Base URL')}<input
+            bind:value={baseUrl}
+            class="field"
+          /></label
         ><label class="mt-4 block text-sm font-semibold"
           >API key<input
             bind:value={discoveryApiKey}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     ArrowLeft,
@@ -487,7 +488,7 @@
       data-modal-initial
       onclick={onclose}
       class="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold"
-      ><ArrowLeft size={17} /> Workspace</button
+      ><ArrowLeft size={17} /> {translate('Workspace')}</button
     >
     <div class="mx-1 h-7 w-px bg-[var(--line)]"></div>
     <div class="min-w-0 flex-1">
@@ -504,15 +505,17 @@
       <button
         class:active={mode === 'all'}
         onclick={() => (mode = 'all')}
-        class="tool"><Layers3 size={16} /> All</button
+        class="tool"><Layers3 size={16} /> {translate('All')}</button
       ><button
         class:active={mode === 'left'}
         onclick={() => (mode = 'left')}
-        class="tool"><SplitSquareHorizontal size={16} /> Left</button
+        class="tool"
+        ><SplitSquareHorizontal size={16} /> {translate('Left')}</button
       ><button
         class:active={mode === 'right'}
         onclick={() => (mode = 'right')}
-        class="tool"><SplitSquareHorizontal size={16} /> Right</button
+        class="tool"
+        ><SplitSquareHorizontal size={16} /> {translate('Right')}</button
       ><button
         class:active={mode === 'single'}
         onclick={() => (mode = 'single')}

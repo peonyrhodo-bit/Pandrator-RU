@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     BookOpenText,
@@ -306,7 +307,7 @@
             ? role === 'transcript'
               ? 'Caption file'
               : 'Video file'
-            : 'Source file'}<input
+            : translate('Source file')}<input
             type="file"
             accept={allowTranscriptRole
               ? role === 'transcript'
@@ -327,11 +328,11 @@
           /></label
         >
         <label class="mt-4 block text-sm font-semibold"
-          >Text<textarea
+          >{translate('Text')}<textarea
             bind:this={pastedTextArea}
             bind:value={pastedText}
             rows="8"
-            placeholder="Paste text here…"
+            placeholder={translate('Paste text here…')}
             class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 font-normal"
           ></textarea></label
         >
@@ -347,7 +348,7 @@
         </div>
       {:else if mode === 'url'}
         <label class="text-sm font-semibold"
-          >Public media URL<input
+          >{translate('Public media URL')}<input
             bind:value={sourceUrl}
             type="url"
             placeholder="https://www.youtube.com/watch?v=…"
@@ -397,7 +398,7 @@
         onclick={onclose}
         disabled={busy}
         class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-        >Cancel</button
+        >{translate('Cancel')}</button
       ><button
         onclick={add}
         disabled={busy || !valid()}

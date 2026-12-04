@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onDestroy, onMount, tick } from 'svelte';
   import { beforeNavigate, goto } from '$app/navigation';
   import { page as route } from '$app/state';
@@ -576,7 +577,9 @@
   {#if !detail && !samplesOpen}
     <header class="mb-4 flex flex-wrap items-end justify-between gap-4 sm:mb-6">
       {#if !embedded}<div>
-          <h1 class="mt-2 text-3xl font-semibold sm:text-4xl">Voice library</h1>
+          <h1 class="mt-2 text-3xl font-semibold sm:text-4xl">
+            {translate('Voice library')}
+          </h1>
           <p class="muted mt-2 max-w-2xl text-sm">
             Find a familiar voice, audition a new one, or design the speaker you
             have in mind.
@@ -584,7 +587,7 @@
         </div>{/if}
       <div class="flex flex-wrap gap-2">
         <button class="btn btn-primary" onclick={() => openDesigner()}
-          ><WandSparkles size={16} />Design voice</button
+          ><WandSparkles size={16} />{translate('Design voice')}</button
         ><button
           class="btn btn-secondary"
           onclick={() => {
@@ -649,7 +652,8 @@
           ><button
             class="btn"
             class:btn-primary={samplesOpen}
-            onclick={() => (samplesOpen = true)}>Samples &amp; setup</button
+            onclick={() => (samplesOpen = true)}
+            >{translate('Samples & setup')}</button
           >
         </div>{/if}
       {#if !samplesOpen && detail.preview_artifact_id}<div class="mt-5">
@@ -668,14 +672,14 @@
         >
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="text-sm font-semibold"
-              >Name<input
+              >{translate('Name')}<input
                 class="input mt-1 w-full"
                 required
                 maxlength="255"
                 bind:value={editName}
               /></label
             ><label class="text-sm font-semibold"
-              >Voice presentation<select
+              >{translate('Voice presentation')}<select
                 class="input mt-1 w-full"
                 bind:value={editCategory}
                 onchange={() =>
@@ -690,7 +694,7 @@
             >
           </div>
           <label class="block text-sm font-semibold"
-            >Description<textarea
+            >{translate('Description')}<textarea
               class="input mt-1 w-full"
               rows="2"
               maxlength="4000"
@@ -707,11 +711,11 @@
               class="btn btn-secondary"
               disabled={saving}
               onclick={() => requestClose(() => (editing = false))}
-              >Cancel</button
+              >{translate('Cancel')}</button
             ><button
               class="btn btn-primary"
               disabled={saving || !editName.trim()}
-              >{saving ? 'Saving…' : 'Save profile'}</button
+              >{saving ? translate('Saving…') : 'Save profile'}</button
             >
           </div>
         </form>
@@ -1023,7 +1027,7 @@
         ><button
           class="btn btn-secondary"
           type="button"
-          onclick={() => (collectionForm = false)}>Cancel</button
+          onclick={() => (collectionForm = false)}>{translate('Cancel')}</button
         >
       </form>{/if}
     <div class="catalog-layout">
@@ -1053,7 +1057,9 @@
             ></label
           >
           <label class="filter-label"
-            >Language<select class="input mt-1 w-full" bind:value={language}
+            >{translate('Language')}<select
+              class="input mt-1 w-full"
+              bind:value={language}
               ><option value="">Any language</option
               >{#each languages as lang}<option value={lang}
                   >{voiceLanguageName(lang)} ({lang})</option
@@ -1064,7 +1070,7 @@
             ></label
           >
           <label class="filter-label"
-            >Accent<input
+            >{translate('Accent')}<input
               class="input mt-1 w-full"
               placeholder="e.g. Scottish"
               bind:value={accent}
@@ -1081,7 +1087,9 @@
                   >{/each}</select
               ></label
             ><label class="filter-label"
-              >Pitch<select class="input mt-1 w-full" bind:value={pitch}
+              >{translate('Pitch')}<select
+                class="input mt-1 w-full"
+                bind:value={pitch}
                 ><option value="">Any</option
                 >{#each page?.taxonomy.pitch ?? [] as value}<option {value}
                     >{voiceFacetLabel(value)}</option
@@ -1106,7 +1114,7 @@
             ></label
           >
           <label class="filter-label"
-            >Perceived age<select
+            >{translate('Perceived age')}<select
               class="input mt-1 w-full"
               bind:value={perceivedAge}
               ><option value="">Any age</option
@@ -1116,7 +1124,7 @@
             ></label
           >
           <label class="filter-label"
-            >Delivery<select
+            >{translate('Delivery')}<select
               class="input mt-1 w-full"
               bind:value={deliveryPreset}
               ><option value="">Any delivery</option
@@ -1147,7 +1155,7 @@
                 onclick={checkAvailability}>Check availability</button
               >
               <label class="filter-label"
-                >Service<select
+                >{translate('Service')}<select
                   class="input mt-1 w-full"
                   bind:value={service}
                   onchange={() => (model = '')}
@@ -1157,7 +1165,7 @@
                     >{/each}</select
                 ></label
               ><label class="filter-label"
-                >Model<select
+                >{translate('Model')}<select
                   class="input mt-1 w-full"
                   bind:value={model}
                   disabled={!service}
@@ -1181,7 +1189,7 @@
           ><button
             class="btn btn-primary w-full catalog-mobile-only"
             onclick={() => (filtersOpen = false)}
-            >Show {page?.total ?? 0} voices</button
+            >{translate('Show')} {page?.total ?? 0} voices</button
           >
         </div>
       </div>
@@ -1210,11 +1218,11 @@
             }}>{bulkMode ? 'Done organizing' : 'Organize voices'}</button
           >
           <label class="flex items-center gap-2 text-xs"
-            >Sort<select class="input text-sm" bind:value={sort}
+            >{translate('Sort')}<select class="input text-sm" bind:value={sort}
               ><option value="relevance">Best match</option><option value="name"
-                >Name</option
+                >{translate('Name')}</option
               ><option value="recently_added">Recently added</option><option
-                value="recently_updated">Recently updated</option
+                value="recently_updated">{translate('Recently updated')}</option
               ></select
             ></label
           >
@@ -1244,7 +1252,9 @@
                     </p>{/if}
                 </div>
                 <span class="muted shrink-0 text-xs"
-                  >{voice.kind === 'managed' ? 'Saved' : 'Provider'}</span
+                  >{voice.kind === 'managed'
+                    ? translate('Saved')
+                    : translate('Provider')}</span
                 >
               </div>
               <p class="muted mt-2 break-words text-xs">
@@ -1295,7 +1305,7 @@
                         (bulkVoices.length >= 200 &&
                           !bulkVoices.some((item) => item.key === voice.key))}
                       onchange={() => toggleBulk(voice)}
-                    />Select</label
+                    />{translate('Select')}</label
                   >{:else}
                   <label class="muted flex min-h-10 items-center gap-2 text-xs"
                     ><input
@@ -1475,7 +1485,7 @@
       </p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <button class="btn btn-secondary" onclick={() => (pendingClose = null)}
-          >Keep editing</button
+          >{translate('Keep editing')}</button
         ><button
           class="btn btn-secondary"
           onclick={() => {
@@ -1483,7 +1493,7 @@
             pendingClose = null;
             editing = false;
             close?.();
-          }}>Discard</button
+          }}>{translate('Discard')}</button
         ><button
           class="btn btn-primary"
           disabled={saving}
@@ -1493,7 +1503,7 @@
               pendingClose = null;
               close?.();
             }
-          }}>Save and continue</button
+          }}>{translate('Save and continue')}</button
         >
       </div>
     </div>

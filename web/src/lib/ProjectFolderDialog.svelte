@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import { FolderPlus, LoaderCircle, Trash2, X } from '@lucide/svelte';
   import { modalFocus } from './modal-focus';
@@ -101,8 +102,8 @@
           <FolderPlus size={20} />{deleting
             ? 'Delete folder'
             : folder
-              ? 'Edit folder'
-              : 'New folder'}
+              ? translate('Edit folder')
+              : translate('New folder')}
         </h2>
         <button
           type="button"
@@ -114,8 +115,8 @@
       </div>
       {#if deleting}
         <p class="mt-5 text-sm">
-          Delete “{folder?.name}”? Its projects remain available in All
-          projects. Nested folders move to its parent.
+          {translate('Delete “')}{folder?.name}”? Its projects remain available
+          in All projects. Nested folders move to its parent.
         </p>
       {:else}
         <label
@@ -132,14 +133,16 @@
         />
         <label
           for="project-folder-parent"
-          class="mt-4 block text-sm font-semibold">Parent folder</label
+          class="mt-4 block text-sm font-semibold"
+          >{translate('Parent folder')}</label
         ><select
           id="project-folder-parent"
           bind:value={parent}
           disabled={busy}
           class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 text-sm"
-          ><option value="">Top level</option>{#each choices as item}<option
-              value={item.id}>{folderPath(item, store.value.items)}</option
+          ><option value="">{translate('Top level')}</option
+          >{#each choices as item}<option value={item.id}
+              >{folderPath(item, store.value.items)}</option
             >{/each}</select
         >
         <p class="muted mt-3 text-xs">
@@ -161,7 +164,8 @@
           type="button"
           class="btn btn-secondary"
           disabled={busy}
-          onclick={deleting ? () => (deleting = false) : close}>Cancel</button
+          onclick={deleting ? () => (deleting = false) : close}
+          >{translate('Cancel')}</button
         >
         <button
           type="submit"

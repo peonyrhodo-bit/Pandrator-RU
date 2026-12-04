@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     loadRepairBatch,
@@ -211,7 +212,7 @@
               type="button"
               disabled={disabled || undoing || loading}
               aria-label={`Preview repair checkpoint ${item.revision_number}`}
-              onclick={() => onpreview(item.id)}>Preview</button
+              onclick={() => onpreview(item.id)}>{translate('Preview')}</button
             >
           </li>
         {/each}

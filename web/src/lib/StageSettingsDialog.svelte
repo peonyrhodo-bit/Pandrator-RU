@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { modalFocus } from './modal-focus';
   import { LoaderCircle, RotateCcw, Save, X } from '@lucide/svelte';
   import ParameterLabel from './ParameterLabel.svelte';
@@ -2116,10 +2117,11 @@
         >
           {#if settingsStage.key === 'correct' || (settingsStage.key === 'translate' && draft.backend === 'llm') || ['optimize_tts', 'optimize_document', 'clean_source'].includes(settingsStage.key)}<label
               class="text-sm font-semibold"
-              >LLM model<select
+              >{translate('LLM model')}<select
                 bind:value={draft.model}
                 class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-                ><option value="default">Application default</option
+                ><option value="default"
+                  >{translate('Application default')}</option
                 >{#each llmModels as item}<option value={item.value}
                     >{item.label}{item.isDefault ? ' · default' : ''}</option
                   >{/each}</select
@@ -2133,11 +2135,12 @@
                 >Reasoning level<select
                   bind:value={draft.reasoningEffort}
                   class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-                  ><option value="">Use model default</option><option
-                    value="minimal">Minimal · fastest</option
-                  ><option value="low">Low · economical</option><option
-                    value="medium">Medium · balanced</option
-                  ><option value="high">High · strongest</option></select
+                  ><option value="">{translate('Use model default')}</option
+                  ><option value="minimal">Minimal · fastest</option><option
+                    value="low">Low · economical</option
+                  ><option value="medium">Medium · balanced</option><option
+                    value="high">High · strongest</option
+                  ></select
                 ></label
               >
               <p class="muted mt-2 text-xs leading-relaxed">
@@ -2428,7 +2431,7 @@
                 ></select
               ></label
             ><label class="text-sm font-semibold"
-              >Target language<select
+              >{translate('Target language')}<select
                 bind:value={draft.targetLanguage}
                 class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
                 >{#each LANGUAGE_OPTIONS.filter((item) => item.value !== 'auto') as item}<option
@@ -2745,15 +2748,15 @@
               ><ParameterLabel
                 section="output"
                 name="export_mode"
-                label="Export target"
+                label={translate('Export target')}
               /><select
                 bind:value={draft.exportMode}
                 class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
                 >{#if session.workflow_kind !== 'subtitles'}<option
                     value="media">Rendered video / media</option
-                  >{/if}<option value="subtitles">Subtitle file</option><option
-                  value="text">Concatenated plain text</option
-                ></select
+                  >{/if}<option value="subtitles"
+                  >{translate('Subtitle file')}</option
+                ><option value="text">Concatenated plain text</option></select
               ></label
             >
             {#if draft.exportMode === 'media'}
@@ -2761,20 +2764,21 @@
                 ><ParameterLabel
                   section="output"
                   name="audio_mode"
-                  label="Audio"
+                  label={translate('Audio')}
                 /><select
                   bind:value={draft.audioMode}
                   class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
                   ><option value="mixed"
                     >Mix source and dubbing (recommended)</option
-                  ><option value="preserve">Preserve source audio</option
+                  ><option value="preserve"
+                    >{translate('Preserve source audio')}</option
                   ><option value="dubbing_only">Dubbing only</option></select
                 ></label
               ><label class="text-sm font-semibold"
                 ><ParameterLabel
                   section="output"
                   name="subtitle_mode"
-                  label="Subtitles"
+                  label={translate('Subtitles')}
                 /><select
                   bind:value={draft.subtitleMode}
                   class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
@@ -2788,7 +2792,7 @@
                 ><ParameterLabel
                   section="output"
                   name="subtitle_format"
-                  label="Subtitle format"
+                  label={translate('Subtitle format')}
                 /><select
                   bind:value={draft.subtitleFormat}
                   class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
@@ -2808,13 +2812,17 @@
                 ><ParameterLabel
                   section="output"
                   name="subtitle_selection"
-                  label="Subtitle tracks"
+                  label={translate('Subtitle tracks')}
                 /><select
                   bind:value={draft.subtitleSelection}
                   class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-                  ><option value="source">Source / corrected</option><option
-                    value="translation">Translation</option
-                  ><option value="dual">Source and translation</option></select
+                  ><option value="source"
+                    >{translate('Source / corrected')}</option
+                  ><option value="translation"
+                    >{translate('Translation')}</option
+                  ><option value="dual"
+                    >{translate('Source and translation')}</option
+                  ></select
                 ></label
               >{/if}
             <div class="rounded-xl border border-[var(--line)] p-4">
@@ -2828,7 +2836,7 @@
                   type="checkbox"
                   bind:checked={draft.subtitleLanguageDefaults}
                 />
-                Automatic language limits
+                {translate('Automatic language limits')}
               </label>
               <SubtitleLimitsSummary
                 automatic={draft.subtitleLanguageDefaults}
@@ -2856,7 +2864,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="max_lines"
-                    label="Lines"
+                    label={translate('Lines')}
                     compact
                   /><input
                     type="number"
@@ -2869,7 +2877,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="min_duration_ms"
-                    label="Minimum duration (ms)"
+                    label={translate('Minimum duration (ms)')}
                     compact
                   /><input
                     type="number"
@@ -2881,7 +2889,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="max_duration_ms"
-                    label="Maximum duration (ms)"
+                    label={translate('Maximum duration (ms)')}
                     compact
                   /><input
                     type="number"
@@ -2894,7 +2902,7 @@
                     ><ParameterLabel
                       section="subtitles"
                       name="max_cps"
-                      label="Reading-speed target (units/second)"
+                      label={translate('Reading-speed target (units/second)')}
                       compact
                     /><input
                       type="number"
@@ -2908,7 +2916,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="min_gap_ms"
-                    label="Minimum cue gap (ms)"
+                    label={translate('Minimum cue gap (ms)')}
                     compact
                   /><input
                     type="number"
@@ -2921,7 +2929,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="phrase_gap_ms"
-                    label="Subtitle grouping gap (ms)"
+                    label={translate('Subtitle grouping gap (ms)')}
                     compact
                   /><input
                     type="number"
@@ -2934,7 +2942,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="hard_gap_ms"
-                    label="Hard silence boundary (ms)"
+                    label={translate('Hard silence boundary (ms)')}
                     compact
                   /><input
                     type="number"
@@ -2947,7 +2955,7 @@
                   ><ParameterLabel
                     section="subtitles"
                     name="sentence_boundary_threshold"
-                    label="Sentence boundary threshold"
+                    label={translate('Sentence boundary threshold')}
                     compact
                   /><input
                     type="number"
@@ -2979,12 +2987,13 @@
             onclick={openFullSettingsFromStage}
             disabled={settingsLoading || settingsSaving}
             class="mr-auto rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-            >All {sectionDisplay(stageSection(settingsStage.key))} settings</button
+            >{translate('All')}
+            {sectionDisplay(stageSection(settingsStage.key))} settings</button
           ><button
             onclick={revertStageToDefaults}
             disabled={settingsLoading || settingsSaving}
             class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-            ><RotateCcw size={15} /> Revert to defaults</button
+            ><RotateCcw size={15} /> {translate('Revert to defaults')}</button
           ><button
             onclick={() => saveSettings('defaults')}
             disabled={settingsLoading ||
@@ -3005,11 +3014,11 @@
                     (!ttsSelection.ttsSwitchReviewed ||
                       !ttsSelection.ttsModels.includes(draft.ttsModel)))))}
             class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold disabled:opacity-40"
-            ><Save size={15} /> Save as defaults</button
+            ><Save size={15} /> {translate('Save as defaults')}</button
           ><button
             onclick={() => closeStageSettings()}
             class="rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold"
-            >Cancel</button
+            >{translate('Cancel')}</button
           ><button
             onclick={() =>
               saveSettings(
@@ -3044,7 +3053,7 @@
               ? hasAttachedCaptions
                 ? 'Save & align captions'
                 : 'Save & transcribe'
-              : 'Save settings'}</button
+              : translate('Save settings')}</button
           >
         </div>
       </div>

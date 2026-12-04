@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { locale, setLocale, translate } from '$lib/i18n.svelte';
   import { errorMessage } from '$lib/errors';
   import '../app.css';
   import { page } from '$app/state';
@@ -35,6 +36,15 @@
   import { modalFocus } from '$lib/modal-focus';
 
   let { children }: { children: Snippet } = $props();
+  function toggleLanguage() {
+    setLocale(locale.current === 'ru' ? 'en' : 'ru');
+    localStorage.setItem('pandrator-interface-language', locale.current);
+  }
+
+  $effect(() => {
+    document.documentElement.lang = locale.current;
+  });
+
   let password = $state('');
   let loginError = $state('');
   let theme = $state<'light' | 'dark'>('light');
@@ -105,7 +115,7 @@
       focus = open
         ? modalFocus(node, {
             onclose: () => (mobileOpen = false),
-            initialFocus: '[aria-label="Close menu"]'
+            initialFocus: '[data-close-menu]'
           })
         : undefined;
     };
@@ -129,6 +139,8 @@
     document.documentElement.dataset.theme = theme;
     appState.sidebarCollapsed =
       localStorage.getItem('pandrator-sidebar') === 'collapsed';
+    if (localStorage.getItem('pandrator-interface-language') === 'en')
+      setLocale('en');
     appState.initialize();
     const tabletQuery = matchMedia(
       '(min-width: 768px) and (max-width: 1023px)'
@@ -149,13 +161,16 @@
 </script>
 
 <svelte:head
-  ><title>Pandrator — voice, subtitle, and audiobook workspace</title
+  ><title
+    >{translate('Pandrator — voice, subtitle, and audiobook workspace')}</title
   ></svelte:head
 >
 
 {#if appState.loading}
   <main class="grid min-h-screen place-items-center">
-    <div class="section-label animate-pulse">Preparing Pandrator…</div>
+    <div class="section-label animate-pulse">
+      {translate('Preparing Pandrator…')}
+    </div>
   </main>
 {:else if !appState.authenticated}
   <main class="grid min-h-screen place-items-center p-6">
@@ -175,7 +190,9 @@
           class="size-12 rounded-2xl border border-[var(--line)] object-cover"
         />
         <div>
-          <h1 class="mt-1 text-2xl font-semibold">Open your workspace</h1>
+          <h1 class="mt-1 text-2xl font-semibold">
+            {translate('Open your workspace')}
+          </h1>
         </div>
       </div>
       {#if appState.securityWarning}<div
@@ -187,7 +204,7 @@
           >
         </div>{/if}
       <label class="text-sm font-semibold"
-        >Owner password<input
+        >{translate('Owner password')}<input
           bind:value={password}
           type="password"
           autocomplete="current-password"
@@ -195,13 +212,20 @@
         /></label
       >
       {#if loginError || appState.error}<p class="mt-3 text-sm text-red-500">
-          {loginError || appState.error}
+          {translate(loginError || appState.error || '')}
         </p>{/if}
       <button
         class="mt-6 w-full rounded-xl bg-[var(--accent)] px-4 py-3 font-semibold text-white"
-        >Sign in</button
+        >{translate('Sign in')}</button
       >
     </form>
+    <button
+      type="button"
+      class="btn btn-secondary fixed bottom-3 right-3"
+      onclick={toggleLanguage}
+    >
+      {locale.current === 'ru' ? 'English' : 'Русский'}
+    </button>
   </main>
 {:else}
   <div
@@ -214,7 +238,7 @@
       <button
         onclick={() => (mobileOpen = true)}
         class="grid size-11 shrink-0 place-items-center rounded-xl hover:bg-[var(--accent-soft)]"
-        aria-label="Open navigation"
+        aria-label={translate('Open navigation')}
         aria-expanded={mobileOpen}
         aria-controls="app-navigation"><Menu size={22} /></button
       >
@@ -222,7 +246,7 @@
         <div class="min-w-0 flex-1">
           <div class="muted truncate text-xs">{mobileSession.title}</div>
           <select
-            aria-label="Project section"
+            aria-label={translate('Project section')}
             class="block w-full min-w-0 bg-transparent py-1 text-base font-semibold"
             value={page.url.pathname}
             onchange={(event) => {
@@ -232,7 +256,7 @@
             }}
           >
             {#each mobileSession.items as item}<option value={item.href}
-                >{item.label}</option
+                >{translate(item.label)}</option
               >{/each}
           </select>
         </div>
@@ -251,14 +275,14 @@
     {#if mobileOpen}<button
         class="fixed inset-0 z-40 bg-black/35 md:hidden"
         onclick={() => (mobileOpen = false)}
-        aria-label="Close navigation"
+        aria-label={translate('Close navigation')}
       ></button>{/if}
     <aside
       id="app-navigation"
       use:sidebarFocus={mobileOpen}
       role={mobileOpen ? 'dialog' : undefined}
       aria-modal={mobileOpen ? 'true' : undefined}
-      aria-label={mobileOpen ? 'Main navigation' : undefined}
+      aria-label={mobileOpen ? translate('Main navigation') : undefined}
       class:collapsed={appState.sidebarCollapsed}
       class:tablet-rail={tabletRail}
       class:mobile-open={mobileOpen}
@@ -278,13 +302,14 @@
               target="_blank"
               rel="noreferrer"
               class="muted mt-0.5 inline-flex items-center gap-1 text-xs hover:text-[var(--accent)]"
-              >View on GitHub <ExternalLink size={11} /></a
+              >{translate('View on GitHub')} <ExternalLink size={11} /></a
             >
           </div>
           <button
             onclick={() => (mobileOpen = false)}
             class="grid size-11 shrink-0 place-items-center md:hidden"
-            aria-label="Close menu"><X size={19} /></button
+            data-close-menu
+            aria-label={translate('Close menu')}><X size={19} /></button
           >{/if}
       </div>
       <nav class="sidebar-nav min-h-0 flex-1 space-y-1 overflow-y-auto">
@@ -292,48 +317,67 @@
             href={item.href}
             onclick={() => (mobileOpen = false)}
             class:active={active(item.href)}
-            title={compactSidebar ? item.label : undefined}
+            title={compactSidebar ? translate(item.label) : undefined}
             class="nav-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold"
             ><Icon class="shrink-0" size={19} />{#if renderSidebarLabels}<span
-                class="sidebar-label">{item.label}</span
+                class="sidebar-label">{translate(item.label)}</span
               >{/if}</a
           >{/each}
       </nav>
       <div class="space-y-1 border-t border-[var(--line)] pt-3">
         <button
+          type="button"
+          onclick={toggleLanguage}
+          title={locale.current === 'ru' ? 'English' : 'Русский'}
+          aria-label={locale.current === 'ru' ? 'English' : 'Русский'}
+          class="nav-item flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold"
+        >
+          <Languages class="shrink-0" size={19} />
+          {#if renderSidebarLabels}<span
+              >{locale.current === 'ru' ? 'English' : 'Русский'}</span
+            >{/if}
+        </button>
+        <button
           onclick={toggleTheme}
-          aria-label={theme === 'light' ? 'Dark mode' : 'Light mode'}
-          title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+          aria-label={theme === 'light'
+            ? translate('Dark mode')
+            : translate('Light mode')}
+          title={theme === 'light'
+            ? translate('Dark mode')
+            : translate('Light mode')}
           class="nav-item flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold"
           >{#if theme === 'light'}<Moon size={19} />{:else}<Sun
               size={19}
             />{/if}{#if renderSidebarLabels}<span class="sidebar-label"
-              >{theme === 'light' ? 'Dark mode' : 'Light mode'}</span
+              >{theme === 'light'
+                ? translate('Dark mode')
+                : translate('Light mode')}</span
             >{/if}</button
         >
         <button
           onclick={() => appState.logout()}
-          aria-label="Sign out"
-          title="Sign out"
+          aria-label={translate('Sign out')}
+          title={translate('Sign out')}
           class="nav-item flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold"
           ><LogOut class="shrink-0" size={19} />{#if renderSidebarLabels}<span
-              class="sidebar-label">Sign out</span
+              class="sidebar-label">{translate('Sign out')}</span
             >{/if}</button
         >
         <button
           onclick={() =>
             (appState.sidebarCollapsed = !appState.sidebarCollapsed)}
           aria-label={appState.sidebarCollapsed
-            ? 'Expand sidebar'
-            : 'Collapse sidebar'}
+            ? translate('Expand sidebar')
+            : translate('Collapse sidebar')}
           title={appState.sidebarCollapsed
-            ? 'Expand sidebar'
-            : 'Collapse sidebar'}
+            ? translate('Expand sidebar')
+            : translate('Collapse sidebar')}
           aria-expanded={!appState.sidebarCollapsed}
           class="sidebar-preference nav-item hidden w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold md:flex"
           >{#if appState.sidebarCollapsed}<ChevronRight
               size={19}
-            />{:else}<ChevronLeft size={19} /><span>Collapse sidebar</span
+            />{:else}<ChevronLeft size={19} /><span
+              >{translate('Collapse sidebar')}</span
             >{/if}</button
         >
       </div>
@@ -357,14 +401,14 @@
         class="app-footer mx-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] py-5 text-xs sm:mx-6 lg:mx-8 xl:mx-10"
       >
         <span class="muted"
-          >Pandrator{applicationVersion ? ` v${applicationVersion}` : ''} · created
-          by Łukasz Liniewicz</span
+          >Pandrator{applicationVersion ? ` v${applicationVersion}` : ''}
+          {translate('· created by Łukasz Liniewicz')}</span
         ><a
           href="https://github.com/lukaszliniewicz/Pandrator"
           target="_blank"
           rel="noreferrer"
           class="inline-flex items-center gap-1.5 font-semibold text-[var(--accent)]"
-          ><Github size={14} /> Source on GitHub</a
+          ><Github size={14} /> {translate('Source on GitHub')}</a
         >
       </footer>
     </div>
@@ -379,15 +423,16 @@
           size={18}
         />
         <div class="min-w-0 flex-1">
-          <div class="font-semibold">Return to setup</div>
+          <div class="font-semibold">{translate('Return to setup')}</div>
           <p class="muted mt-1 text-sm leading-relaxed">
             {appState.setupGuidance}
           </p>
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="/?setup=1" class="btn btn-primary">Continue setup</a
+            <a href="/?setup=1" class="btn btn-primary"
+              >{translate('Continue setup')}</a
             ><button
               onclick={() => (appState.setupReturnVisible = false)}
-              class="btn btn-secondary">Dismiss</button
+              class="btn btn-secondary">{translate('Dismiss')}</button
             >
           </div>
         </div>

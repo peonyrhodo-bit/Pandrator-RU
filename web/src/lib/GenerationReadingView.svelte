@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount, tick } from 'svelte';
   import { SvelteMap } from 'svelte/reactivity';
   import {
@@ -305,7 +306,7 @@
         >
         <button
           onclick={() => ontextmode('speech')}
-          class:active={textMode === 'speech'}>Speech</button
+          class:active={textMode === 'speech'}>{translate('Speech')}</button
         >
       </div>
       <span class="muted text-xs">Loaded {loaded} of {total}</span>
@@ -394,7 +395,7 @@
                       onplay(item);
                     }}
                     disabled={!onhasaudio(item) || item.removed}
-                    title="Play segment"
+                    title={translate('Play segment')}
                     aria-label={`Play segment ${item.ordinal + 1}`}
                     ><Play size={13} /></button
                   >
@@ -424,7 +425,9 @@
                       event.stopPropagation();
                       onpatch(item, { removed: !item.removed });
                     }}
-                    title={item.removed ? 'Restore segment' : 'Remove segment'}
+                    title={item.removed
+                      ? translate('Restore segment')
+                      : translate('Remove segment')}
                     aria-label={item.removed
                       ? `Restore segment ${item.ordinal + 1}`
                       : `Remove segment ${item.ordinal + 1}`}

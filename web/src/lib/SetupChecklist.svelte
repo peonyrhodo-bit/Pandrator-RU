@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     AudioWaveform,
     CheckCircle2,
@@ -66,7 +67,7 @@
           )}
         class="item"
         ><KeyRound /><span
-          ><strong>LLM providers</strong><small
+          ><strong>{translate('LLM providers')}</strong><small
             >Correction, translation, TTS optimization, and document-cleaning
             agents.</small
           ></span
@@ -80,7 +81,7 @@
           )}
         class="item"
         ><Volume2 /><span
-          ><strong>Speech services</strong><small
+          ><strong>{translate('Speech services')}</strong><small
             >{speechComponents} local components currently detected.</small
           ></span
         ></a
@@ -93,7 +94,7 @@
           )}
         class="item"
         ><Mic2 /><span
-          ><strong>Voice library</strong><small
+          ><strong>{translate('Voice library')}</strong><small
             >Add, record, preview, transcribe, and organize reusable voice
             references.</small
           ></span
@@ -121,7 +122,7 @@
           )}
         class="item"
         ><Cpu /><span
-          ><strong>XTTS fine-tuning</strong><small
+          ><strong>{translate('XTTS fine-tuning')}</strong><small
             >Prepare datasets and train reusable XTTS voices through recoverable
             jobs.</small
           ></span

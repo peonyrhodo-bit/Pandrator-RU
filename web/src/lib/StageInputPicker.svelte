@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Eye, LoaderCircle } from '@lucide/svelte';
   import type { WorkflowStage } from './api-models';
   import { artifactOptionLabel, type StageArtifact } from './stage-artifacts';
@@ -79,8 +80,10 @@
       class="mt-2 flex items-center gap-1 text-xs font-semibold text-[var(--accent)]"
       disabled={loadingMore}
       onclick={onloadmore}
-      >{#if loadingMore}<LoaderCircle size={13} class="animate-spin" />{/if}Load
-      earlier versions</button
+      >{#if loadingMore}<LoaderCircle
+          size={13}
+          class="animate-spin"
+        />{/if}{translate('Load earlier versions')}</button
     >{/if}
 </div>
 

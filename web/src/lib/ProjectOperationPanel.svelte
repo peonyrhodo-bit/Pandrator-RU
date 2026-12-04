@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { onMount } from 'svelte';
   import type {
     ProjectOperation,
@@ -296,7 +297,7 @@
 </script>
 
 <section class="surface rounded-2xl p-5">
-  <h3 class="text-lg font-semibold">Selected languages</h3>
+  <h3 class="text-lg font-semibold">{translate('Selected languages')}</h3>
   <p class="muted mt-2 text-sm">
     {selected.length} selected. Preview each action before submitting it. Translation
     remains available for review; generation requires a reviewed, current speech plan.
@@ -315,7 +316,8 @@
       onclick={() => preview('generate')}>Generate selected</button
     >
     <label class="text-sm"
-      >Export <select
+      >{translate('Export')}
+      <select
         class="rounded-lg border border-[var(--line)] bg-[var(--paper)] p-2"
         bind:value={exportKind}
         disabled={busy}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     AudioLines,
     Bell,
@@ -159,7 +160,7 @@
       tabindex={active === (multiVoice ? 2 : 1) ? 0 : -1}
       onfocus={() => (active = multiVoice ? 2 : 1)}
       onclick={() => onopen(selection, 'emotion')}
-      ><Smile size={15} /> Emotion</button
+      ><Smile size={15} /> {translate('Emotion')}</button
     >
   {/if}
   <button
@@ -201,7 +202,7 @@
       tabindex={active === (cursor ? 2 : multiVoice ? 5 : 4) ? 0 : -1}
       onfocus={() => (active = cursor ? 2 : multiVoice ? 5 : 4)}
       onclick={() => onsound?.(selection)}
-      ><Bell size={15} />Sound effect</button
+      ><Bell size={15} />{translate('Sound effect')}</button
     >{/if}
   <button aria-label="Dismiss speech selection" onclick={onclose}
     ><X size={15} /></button

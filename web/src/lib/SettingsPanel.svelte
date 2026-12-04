@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import ProviderModelLifecycleNotice from './ProviderModelLifecycleNotice.svelte';
   import { errorMessage } from './errors';
   import {
@@ -869,11 +870,12 @@
 {#snippet panelActions()}
   {#if section === 'tts'}<a
       href="/providers?tab=speech&speech=external"
-      class="tool"><ExternalLink size={14} /> Speech services</a
+      class="tool"><ExternalLink size={14} /> {translate('Speech services')}</a
     >{/if}<button
     onclick={reset}
     disabled={!payload || saving || !Object.keys(override).length}
-    class="tool"><RotateCcw size={14} /> Revert to defaults</button
+    class="tool"
+    ><RotateCcw size={14} /> {translate('Revert to defaults')}</button
   ><button
     onclick={saveAsDefaults}
     disabled={!payload ||
@@ -884,7 +886,7 @@
     title={deepLResearchConflict
       ? 'Resolve the translation backend and web research conflict first.'
       : ''}
-    class="tool"><Save size={14} /> Save as defaults</button
+    class="tool"><Save size={14} /> {translate('Save as defaults')}</button
   ><button
     onclick={save}
     disabled={!payload ||
@@ -895,7 +897,8 @@
       ? 'Resolve the translation backend and web research conflict first.'
       : ''}
     class="tool bg-[var(--accent)] text-white"
-    ><Save size={14} /> {saving ? 'Saving…' : 'Save'}</button
+    ><Save size={14} />
+    {saving ? translate('Saving…') : translate('Save')}</button
   >
 {/snippet}
 
@@ -979,7 +982,7 @@
                     class="mt-1 block text-[.65rem] text-[var(--accent)]"
                     >Project override</span
                   >{:else}<span class="muted mt-1 block text-[.65rem]"
-                    >Inherited</span
+                    >{translate('Inherited')}</span
                   >{/if}{#if key === 'apply_reviewed_pronunciations'}<span
                     class="muted mt-2 block text-[.68rem] leading-relaxed"
                     >Applies reviewed entries from the Pronunciation Library
@@ -1024,7 +1027,7 @@
                   )}
                   >{Object.prototype.hasOwnProperty.call(override, key)
                     ? 'Project override'
-                    : 'Inherited'}</span
+                    : translate('Inherited')}</span
                 >
               </div>{/each}
           </div>
@@ -1039,7 +1042,7 @@
         class="muted mt-5 flex items-center gap-1 text-xs font-semibold"
         ><ChevronDown class={advanced ? 'rotate-180' : ''} size={14} />{advanced
           ? 'Hide'
-          : 'Show'} advanced deterministic settings</button
+          : translate('Show')} advanced deterministic settings</button
       >
     {:else if stageResearchSection}
       <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -1056,7 +1059,7 @@
                 class="mt-1 block text-[.65rem] text-[var(--accent)]"
                 >Project override</span
               >{:else}<span class="muted mt-1 block text-[.65rem]"
-                >Inherited</span
+                >{translate('Inherited')}</span
               >{/if}
           </div>
         {/each}
@@ -1097,7 +1100,7 @@
               'web_research_enabled'
             )
               ? 'Project override'
-              : 'Inherited'}</span
+              : translate('Inherited')}</span
           >
         </div>
         {#if deepLResearchConflict}<div
@@ -1127,7 +1130,7 @@
                   )}
                   >{Object.prototype.hasOwnProperty.call(override, key)
                     ? 'Project override'
-                    : 'Inherited'}</span
+                    : translate('Inherited')}</span
                 >
               </div>
             {/each}
@@ -1177,7 +1180,8 @@
           ><ChevronDown
             class={advanced ? 'rotate-180' : ''}
             size={14}
-          />{advanced ? 'Hide' : 'Show'} advanced settings and research budgets</button
+          />{advanced ? 'Hide' : translate('Show')} advanced settings and research
+          budgets</button
         >{/if}
     {:else}
       <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -1206,7 +1210,7 @@
               />{:else if section === 'tts' && key === 'model' && showGroupedModels}
               <LocalModelPicker
                 id="tts-model-picker"
-                label="Model"
+                label={translate('Model')}
                 value={selectedModel}
                 catalog={selectedTts?.model_catalog ?? []}
                 listedIds={selectedTts?.models ?? []}
@@ -1215,11 +1219,11 @@
                 onchange={changeModel}
               />{:else if section === 'tts' && key === 'model' && modelChoices.length}
               <label class="block text-xs font-semibold"
-                >Model<select
+                >{translate('Model')}<select
                   class="tts-field"
                   value={selectedModel}
                   onchange={(event) => changeModel(event.currentTarget.value)}
-                  ><option value="">Choose a model</option
+                  ><option value="">{translate('Choose a model')}</option
                   >{#each modelChoices as model}<option value={model}
                       >{selectedTts?.model_catalog?.find(
                         (item) => item.id === model
@@ -1229,7 +1233,7 @@
               >
             {:else if section === 'tts' && key === 'voice' && selectedTts}
               <label class="block text-xs font-semibold"
-                >Voice<select
+                >{translate('Voice')}<select
                   class="tts-field"
                   value={String(effectiveTts.voice ?? '')}
                   onchange={(event) => changeVoice(event.currentTarget.value)}
@@ -1247,11 +1251,11 @@
               >
               <a
                 class="mt-2 inline-block text-xs font-semibold text-[var(--accent)]"
-                href="/voices">Manage Voice Library</a
+                href="/voices">{translate('Manage Voice Library')}</a
               >
             {:else if section === 'tts' && key === 'language'}
               <label class="block text-xs font-semibold"
-                >Language<select
+                >{translate('Language')}<select
                   class="tts-field"
                   value={String(effectiveTts.language ?? '')}
                   onchange={(event) =>
@@ -1275,7 +1279,7 @@
                 class="mt-1 block text-[.65rem] text-[var(--accent)]"
                 >Project override</span
               >{:else}<span class="muted mt-1 block text-[.65rem]"
-                >Inherited</span
+                >{translate('Inherited')}</span
               >{/if}
           </div>
         {/each}
@@ -1323,7 +1327,7 @@
           ><ChevronDown
             class={advanced ? 'rotate-180' : ''}
             size={14}
-          />{advanced ? 'Hide' : 'Show'} advanced settings</button
+          />{advanced ? 'Hide' : translate('Show')} advanced settings</button
         >{/if}
     {/if}
   {/if}

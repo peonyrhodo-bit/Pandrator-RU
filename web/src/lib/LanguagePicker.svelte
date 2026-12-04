@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { Search, X } from '@lucide/svelte';
   import {
     REGISTRY_LANGUAGE_OPTIONS,
@@ -84,7 +85,10 @@
     />
   </label>
   {#if value.length}
-    <ul class="mt-3 flex flex-wrap gap-2" aria-label="Selected languages">
+    <ul
+      class="mt-3 flex flex-wrap gap-2"
+      aria-label={translate('Selected languages')}
+    >
       {#each value as code (code)}
         <li>
           <button
@@ -124,7 +128,7 @@
       type="button"
       onclick={() => (showAll = true)}
       class="mt-2 text-xs font-semibold text-[var(--accent)]"
-      >Show all {options.length} languages</button
+      >{translate('Show all')} {options.length} languages</button
     >
   {/if}
   {#if canAddCustom}
@@ -144,7 +148,8 @@
     {value.length} of {limit} languages selected.
   </p>
   {#if invalid.length}<p role="alert" class="mt-2 text-xs text-red-500">
-      Remove {invalid.map(translationLanguageName).join(', ')}: a target cannot
-      repeat the source or an existing language.
+      {translate('Remove')}
+      {invalid.map(translationLanguageName).join(', ')}: a target cannot repeat
+      the source or an existing language.
     </p>{/if}
 </fieldset>

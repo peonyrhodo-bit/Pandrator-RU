@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   let {
     label,
     value,
@@ -154,7 +155,7 @@
         </li>
       {/each}
       {#if loading}<li class="choice-message" role="presentation">
-          Searching…
+          {translate('Searching…')}
         </li>
       {:else if !matches.length}<li class="choice-message" role="presentation">
           No matching choices

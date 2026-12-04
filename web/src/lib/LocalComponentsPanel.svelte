@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     CheckCircle2,
@@ -952,7 +953,8 @@
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <button class="btn btn-secondary" onclick={load} disabled={loading}>
-        <RefreshCw size={16} class={loading ? 'animate-spin' : ''} /> Refresh
+        <RefreshCw size={16} class={loading ? 'animate-spin' : ''} />
+        {translate('Refresh')}
       </button>
       <button
         class="btn btn-secondary"
@@ -1029,7 +1031,7 @@
             </div>
           </div>
           <button class="btn btn-sm btn-secondary" onclick={cancelOperation}
-            >Cancel safely</button
+            >{translate('Cancel safely')}</button
           >
         </div>
         <div class="mt-3 h-2 overflow-hidden rounded-full bg-black/10">
@@ -1140,7 +1142,7 @@
 
                     {#if component.definition.compute_variants.length > 1}
                       <label class="mt-4 block text-xs font-semibold">
-                        Compute backend
+                        {translate('Compute backend')}
                         <select
                           class="field"
                           value={selectedCompute(component)}
@@ -1149,7 +1151,7 @@
                             (compute[component.definition.id] = event
                               .currentTarget.value as ComputeVariant)}
                         >
-                          <option value="auto">Automatic</option>
+                          <option value="auto">{translate('Automatic')}</option>
                           {#each component.definition.compute_variants as variant}
                             <option value={variant}
                               >{variant.toUpperCase()}</option
@@ -1282,7 +1284,7 @@
                             />
                           </label>
                           <label
-                            >Capability
+                            >{translate('Capability')}
                             <select
                               class="ml-2 rounded border border-[var(--line)] bg-[var(--paper)] p-2"
                               bind:value={audioCapability}
@@ -1484,7 +1486,8 @@
                           disabled={busy || !modelSelectionValid(component)}
                           onclick={() => createPlan(component, 'install')}
                         >
-                          <Download size={13} /> Install locally
+                          <Download size={13} />
+                          {translate('Install locally')}
                         </button>
                       {/if}
                       {#if degraded && component.definition.supported_actions.includes('repair')}
@@ -1518,7 +1521,8 @@
                           disabled={busy}
                           onclick={() => runtime(component, 'start')}
                         >
-                          <Play size={13} /> Start
+                          <Play size={13} />
+                          {translate('Start')}
                         </button>
                       {/if}
                       {#if runtimeState.action === 'stop'}
@@ -1527,7 +1531,8 @@
                           disabled={busy}
                           onclick={() => runtime(component, 'stop')}
                         >
-                          <Square size={13} /> Stop
+                          <Square size={13} />
+                          {translate('Stop')}
                         </button>
                       {/if}
                       {#if (installed || degraded) && component.definition.supported_actions.includes('remove')}

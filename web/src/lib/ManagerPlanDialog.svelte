@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { CheckCircle2, CircleAlert, X } from '@lucide/svelte';
   import { modalFocus } from './modal-focus';
 
@@ -249,7 +250,9 @@
     <footer
       class="flex justify-end gap-2 border-t border-[var(--line)] px-5 py-4 sm:px-7"
     >
-      <button class="btn btn-secondary" onclick={onclose}>Cancel</button>
+      <button class="btn btn-secondary" onclick={onclose}
+        >{translate('Cancel')}</button
+      >
       <button class="btn btn-primary" onclick={onconfirm}
         >Confirm exact plan</button
       >

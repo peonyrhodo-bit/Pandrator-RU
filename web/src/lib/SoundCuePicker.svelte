@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { X, Search } from '@lucide/svelte';
   import { onMount, onDestroy, untrack } from 'svelte';
   import { modalFocus } from './modal-focus';
@@ -227,7 +228,7 @@
       >
     </form>
     {#if loading}<p class="muted my-3 text-sm" role="status">
-        Loading sounds…
+        {translate('Loading sounds…')}
       </p>{/if}
     {#if detail}<div class="my-3 space-y-2">
         <strong class="text-sm">{detail.name}</strong>
@@ -257,7 +258,7 @@
             disabled={loading}
             onclick={() =>
               void choose(detail!.id, detail!.variants.next_cursor!)}
-            >Next variants</button
+            >{translate('Next variants')}</button
           >{/if}
       </div>{:else}<div
         class="my-3 max-h-44 overflow-auto rounded-lg border border-[var(--line)]"
@@ -338,7 +339,8 @@
       <span class="muted text-xs">{soundPlacementLabel(position)}</span><button
         class="btn btn-primary"
         disabled={busy || loading || planLoading || !selected}
-        onclick={() => void save()}>{busy ? 'Saving…' : 'Save cue'}</button
+        onclick={() => void save()}
+        >{busy ? translate('Saving…') : 'Save cue'}</button
       >
     </footer>
   </div>

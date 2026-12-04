@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { getContext, onMount, untrack } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -259,7 +260,7 @@
           class="btn btn-sm btn-secondary"
           onclick={openAdd}
           disabled={busy || store.loading || correctionRefreshRequired}
-          ><Plus size={15} />Add language</button
+          ><Plus size={15} />{translate('Add language')}</button
         >
         {#if source && project}<a
             class="btn btn-sm btn-secondary"
@@ -281,7 +282,7 @@
           Newer source available. Existing languages keep the source version
           used for their translation. <a
             class="font-semibold underline"
-            href={reviewSourceHref()}>Review source</a
+            href={reviewSourceHref()}>{translate('Review source')}</a
           >
         </p>
         {#if project.source_status.current_checkpoint?.artifact_id && (!correctionRequired || project.source_status.current_checkpoint.role === 'correction')}
@@ -330,10 +331,11 @@
             !checkpointId ||
             correctionRefreshRequired}
           onclick={addLanguages}
-          >{#if busy}<LoaderCircle size={16} class="animate-spin" />{/if}Add {targets.length ===
-          1
-            ? 'language'
-            : 'languages'}</button
+          >{#if busy}<LoaderCircle
+              size={16}
+              class="animate-spin"
+            />{/if}{translate('Add')}
+          {targets.length === 1 ? 'language' : 'languages'}</button
         >
       </div>
     {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import {
     Check,
     ChevronDown,
@@ -313,17 +314,19 @@
       >
       <h2 class="min-w-0 flex-1 font-semibold">{stage.title}</h2>
       <span class="muted text-xs capitalize"
-        >{stage.toggle && !stage.enabled ? 'Disabled' : stage.status}</span
+        >{stage.toggle && !stage.enabled
+          ? translate('Disabled')
+          : stage.status}</span
       >
       {#if stage.artifact}<button
           type="button"
           class="btn btn-sm"
-          onclick={onpreview}><Eye size={14} /> Preview</button
+          onclick={onpreview}><Eye size={14} /> {translate('Preview')}</button
         >{/if}
       {#if stage.status === 'running'}<button
           type="button"
           class="btn btn-sm"
-          onclick={oncancel}>Cancel</button
+          onclick={oncancel}>{translate('Cancel')}</button
         >
       {:else if stage.executable && (!stage.toggle || (stage.enabled && !stage.toggle_only)) && (workspaceMode === 'review' || stage.key === 'export' || stage.status === 'failed')}
         <button
@@ -338,8 +341,8 @@
         >
           {stage.status === 'failed'
             ? stage.resumable
-              ? 'Resume'
-              : 'Retry'
+              ? translate('Resume')
+              : translate('Retry')
             : stage.key === 'export'
               ? 'Open output'
               : runLabel || (stage.artifact ? 'Run again' : 'Continue')}
@@ -438,7 +441,7 @@
                   class="font-semibold text-[var(--accent)]"
                   data-testid="stage-disclosure-preview"
                 >
-                  Preview selected
+                  {translate('Preview selected')}
                 </button>
               {/if}
               <button
@@ -448,7 +451,9 @@
                 data-testid="stage-disclosure-toggle"
                 class="shrink-0 rounded-lg border border-[var(--line)] px-2.5 py-1.5 font-semibold"
               >
-                {disclosureExpanded ? 'Hide details' : 'Show details'}
+                {disclosureExpanded
+                  ? translate('Hide details')
+                  : 'Show details'}
               </button>
             </div>
           {/if}
@@ -601,7 +606,7 @@
                 {/if}
                 {#if stage.usage || (costAware && stage.run_metrics)}
                   <span class="muted"
-                    >{stage.usage?.estimated ? 'Est. cost' : 'Cost'}
+                    >{stage.usage?.estimated ? 'Est. cost' : translate('Cost')}
                     <strong class="text-[var(--ink)]"
                       >{formatCost(stage.usage?.cost_usd ?? null)}</strong
                     >{stage.usage?.has_unpriced_usage
@@ -638,7 +643,7 @@
                         </dd>
                       </div>{/if}
                     {#if stage.usage.model_id}<div class="min-w-0 max-w-full">
-                        <dt>Model</dt>
+                        <dt>{translate('Model')}</dt>
                         <dd
                           class="break-words font-semibold text-[var(--ink)]"
                           title={stage.usage.model_id}
@@ -704,14 +709,14 @@
               onchange={(event) => ontoggle(event.currentTarget.checked)}
               class="size-4 accent-[var(--accent)]"
             />
-            {stage.enabled ? 'Enabled' : 'Disabled'}
+            {stage.enabled ? translate('Enabled') : translate('Disabled')}
           </label>
           {#if !stage.toggle_only && stage.enabled}
             {#if stage.status === 'running'}
               <button
                 onclick={oncancel}
                 class="rounded-xl border border-red-400/50 px-4 py-2.5 text-sm font-semibold text-red-500"
-                >Cancel</button
+                >{translate('Cancel')}</button
               >
             {:else}
               <button
@@ -727,7 +732,7 @@
                 {stage.status === 'failed' &&
                 stage.agent_run_id &&
                 stage.resumable
-                  ? 'Resume'
+                  ? translate('Resume')
                   : stage.status === 'failed'
                     ? 'Retry optimization'
                     : 'Run optimization'}
@@ -739,7 +744,8 @@
             onclick={onsettings}
             class="flex items-center gap-2 rounded-xl border border-[var(--line)] px-3.5 py-2.5 text-sm font-semibold"
           >
-            <Settings2 size={16} /> Settings
+            <Settings2 size={16} />
+            {translate('Settings')}
           </button>
           {#if stage.key === 'export' && stage.artifact}
             <button
@@ -754,7 +760,7 @@
               <button
                 onclick={oncancel}
                 class="rounded-xl border border-red-400/50 px-4 py-2.5 text-sm font-semibold text-red-500"
-                >Cancel</button
+                >{translate('Cancel')}</button
               >
             {:else}
               <button
@@ -772,9 +778,9 @@
                   : stage.status === 'failed' &&
                       stage.agent_run_id &&
                       stage.resumable
-                    ? 'Resume'
+                    ? translate('Resume')
                     : stage.status === 'failed'
-                      ? 'Retry'
+                      ? translate('Retry')
                       : runLabel
                         ? runLabel
                         : optional && stage.key === 'transcribe'

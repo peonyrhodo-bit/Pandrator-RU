@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import type { SubtitleLanguageProfile } from './api-models';
   import { translationLanguageName } from './translation-project-display';
 
@@ -30,7 +31,7 @@
     {#each tracks as [track, profile]}
       {#if profile}
         <p>
-          {track === 'target' ? 'Translation' : 'Source'} ·
+          {track === 'target' ? translate('Translation') : translate('Source')} ·
           {['', 'auto', 'und', 'unknown'].includes(profile.language)
             ? 'Language not yet detected'
             : translationLanguageName(profile.language)}:

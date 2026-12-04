@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from '$lib/errors';
   import {
     ArchiveRestore,
@@ -170,7 +171,7 @@
 <div class="mx-auto max-w-7xl">
   <header class="flex flex-wrap items-end justify-between gap-5">
     <div>
-      <h1 class="mt-2 text-4xl font-semibold">Source library</h1>
+      <h1 class="mt-2 text-4xl font-semibold">{translate('Source library')}</h1>
       <p class="muted mt-3">
         Reuse recordings and documents across projects. Open references to see
         where a source is used.
@@ -181,7 +182,7 @@
         class="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white"
         ><Plus size={17} />{uploading
           ? `Uploading ${Math.round(progress * 100)}%`
-          : 'Add source'}<input
+          : translate('Add source')}<input
           type="file"
           class="sr-only"
           onchange={upload}
@@ -194,8 +195,8 @@
         class:active={showTrash}
         class="trash-toggle"
         title={showTrash ? 'Hide trashed sources' : 'Show trashed sources'}
-        ><Trash2 size={14} /><span>Trash</span><span class="toggle-track"
-          ><span></span></span
+        ><Trash2 size={14} /><span>{translate('Trash')}</span><span
+          class="toggle-track"><span></span></span
         ></button
       >
     </div>
@@ -238,11 +239,11 @@
       ></label
     >
     <label class="text-xs font-semibold"
-      >Sort<select
+      >{translate('Sort')}<select
         bind:value={sort}
         class="mt-1 block rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm font-normal"
-        ><option value="updated">Recently updated</option><option value="name"
-          >Name</option
+        ><option value="updated">{translate('Recently updated')}</option><option
+          value="name">{translate('Name')}</option
         ><option value="size">Largest first</option><option value="references"
           >Most references</option
         ></select
@@ -317,8 +318,8 @@
             </dd>
           </div>
           <div>
-            <dt>Record</dt>
-            <dd>Revision {item.revision}</dd>
+            <dt>{translate('Record')}</dt>
+            <dd>{translate('Revision')} {item.revision}</dd>
           </div>
           <div>
             <dt>References</dt>
@@ -346,7 +347,8 @@
               >
                 {referencesError}<button
                   class="ml-2 underline"
-                  onclick={() => showReferences(item, true)}>Retry</button
+                  onclick={() => showReferences(item, true)}
+                  >{translate('Retry')}</button
                 >
               </p>{/if}
             <ul class="mt-2 space-y-3">
@@ -398,10 +400,11 @@
                   relative_path: item.display_name
                 };
               }}
-              class="action flex-1">Preview</button
+              class="action flex-1">{translate('Preview')}</button
             >{/if}{#if item.state === 'trashed'}<button
               onclick={() => restore(item)}
-              class="action"><ArchiveRestore size={15} /> Restore</button
+              class="action"
+              ><ArchiveRestore size={15} /> {translate('Restore')}</button
             >{:else}<button
               onclick={() => trash(item)}
               disabled={item.reference_count > 0}

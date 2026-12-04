@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { page } from '$app/state';
   import {
     Bot,
@@ -914,7 +915,9 @@
 <div class="min-w-0 max-w-full space-y-5 overflow-x-hidden">
   <header class="flex flex-wrap items-end justify-between gap-4">
     <div class="min-w-0">
-      <h2 class="mt-1 text-2xl font-semibold">Edit the recording</h2>
+      <h2 class="mt-1 text-2xl font-semibold">
+        {translate('Edit the recording')}
+      </h2>
       <p class="muted mt-2 max-w-3xl text-sm">
         Red ranges are removed. Pandrator stores every plan revision and only
         creates new media when you explicitly render the reviewed timeline.
@@ -925,21 +928,23 @@
           onclick={() => prepare(true)}
           disabled={Boolean(busy)}
           title="Re-read the current recording, captions, and optional ASR timing into a new editable plan."
-          class="secondary"><RefreshCw size={15} /> Rebuild</button
+          class="secondary"
+          ><RefreshCw size={15} /> {translate('Rebuild')}</button
         ><button
           onclick={() => save()}
           disabled={Boolean(busy)}
           title="Save the current cut ranges as a new reversible plan revision without rendering media."
-          class="secondary"><Save size={15} /> Save</button
+          class="secondary"><Save size={15} /> {translate('Save')}</button
         ><a
           href={`/sessions/${sessionId}?settings=transcribe`}
           title="Choose cue-local CTC alignment, its VAD and timing controls, or an optional ASR fallback."
-          class="secondary"><Settings2 size={15} /> Alignment</a
+          class="secondary"><Settings2 size={15} /> {translate('Alignment')}</a
         ><button
           onclick={openProposal}
           disabled={Boolean(busy)}
           title="Create a provider-free task for a connected MCP agent, or run the proposal with a configured LLM. Nothing is rendered automatically."
-          class="secondary"><Sparkles size={15} /> Process</button
+          class="secondary"
+          ><Sparkles size={15} /> {translate('Process')}</button
         ><button
           onclick={openRender}
           disabled={Boolean(busy)}
@@ -948,7 +953,8 @@
           >{#if busy === 'render'}<LoaderCircle
               class="animate-spin"
               size={16}
-            />{:else}<Scissors size={16} />{/if} Render</button
+            />{:else}<Scissors size={16} />{/if}
+          {translate('Render')}</button
         >
       </div>{/if}
   </header>
@@ -1003,9 +1009,9 @@
           <div class="flex flex-wrap items-center gap-2">
             <strong class="text-sm"
               >{passiveRun.status === 'ready'
-                ? 'Waiting for an MCP agent'
+                ? translate('Waiting for an MCP agent')
                 : passiveRun.status === 'running'
-                  ? 'Agent is reviewing the recording'
+                  ? translate('Agent is reviewing the recording')
                   : passiveRun.status === 'finalizing'
                     ? 'Applying the passive proposal'
                     : passiveRun.status === 'completed'
@@ -1044,7 +1050,7 @@
       >
         <div class="min-w-0">
           <h3 class="mt-1 text-xl font-semibold">
-            Prepare the editable timeline
+            {translate('Prepare the editable timeline')}
           </h3>
           <p class="muted mt-3 text-sm leading-relaxed">
             Pandrator needs a recording plus either attached captions or a
@@ -1060,12 +1066,13 @@
             >{#if busy === 'prepare'}<LoaderCircle
                 class="animate-spin"
                 size={16}
-              />{:else}<ChevronRight size={16} />{/if} Prepare timeline</button
+              />{:else}<ChevronRight size={16} />{/if}
+            {translate('Prepare timeline')}</button
           >
           {#if workspaceState.readiness.source_media_artifact && !workspaceState.readiness.external_transcript_artifact && !workspaceState.readiness.transcription_artifact}<a
               href={`/sessions/${sessionId}`}
               class="secondary mt-3 inline-flex"
-              >Open Overview to run ASR first</a
+              >{translate('Open Overview to run ASR first')}</a
             >{/if}
         </div>
         <div class="min-w-0 space-y-2">
@@ -1115,7 +1122,7 @@
               kind="captions"
               src={captionTrackUrl}
               srclang="und"
-              label="Project transcript"
+              label={translate('Project transcript')}
               default
             />
           </video>
@@ -1127,11 +1134,9 @@
                 >{formatTime(currentMs)}</span
               >
               <span class="muted"
-                >Keep {formatTime(keptDurationMs)} of {formatTime(
-                  plan.duration_ms
-                )} · remove {cuts.length} range{cuts.length === 1
-                  ? ''
-                  : 's'}</span
+                >{translate('Keep')}
+                {formatTime(keptDurationMs)} of {formatTime(plan.duration_ms)} · remove
+                {cuts.length} range{cuts.length === 1 ? '' : 's'}</span
               >
             </div>
             <MediaTimeline
@@ -1155,14 +1160,14 @@
             >
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick={() => (cutStartMs = currentMs)} class="marker">
-                  Set cut start<br /><small
+                  {translate('Set cut start')}<br /><small
                     >{cutStartMs == null
                       ? 'at playhead'
                       : formatTime(cutStartMs)}</small
                   >
                 </button>
                 <button onclick={() => (cutEndMs = currentMs)} class="marker">
-                  Set cut end<br /><small
+                  {translate('Set cut end')}<br /><small
                     >{cutEndMs == null
                       ? 'at playhead'
                       : formatTime(cutEndMs)}</small
@@ -1172,7 +1177,7 @@
                   onclick={addCut}
                   disabled={cutStartMs == null || cutEndMs == null}
                   class="primary self-center disabled:opacity-40"
-                  ><Plus size={15} /> Add cut</button
+                  ><Plus size={15} /> {translate('Add cut')}</button
                 >
               </div>
               <div
@@ -1185,14 +1190,14 @@
                   disabled={!editPoints.length}
                   title="Go to the previous removal edge; wraps at the beginning."
                   class="boundary-nav disabled:opacity-40"
-                  ><SkipBack size={14} /> Previous edge</button
+                  ><SkipBack size={14} /> {translate('Previous edge')}</button
                 >
                 <button
                   onclick={() => jumpToEditPoint(1)}
                   disabled={!editPoints.length}
                   title="Go to the next removal edge; wraps at the end."
                   class="boundary-nav disabled:opacity-40"
-                  >Next edge <SkipForward size={14} /></button
+                  >{translate('Next edge')} <SkipForward size={14} /></button
                 >
               </div>
             </div>
@@ -1202,7 +1207,9 @@
         <section class="surface rounded-2xl p-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 class="mt-1 text-lg font-semibold">Exact cut boundaries</h3>
+              <h3 class="mt-1 text-lg font-semibold">
+                {translate('Exact cut boundaries')}
+              </h3>
             </div>
             <span class="badge">revision {plan.revision}</span>
           </div>
@@ -1210,7 +1217,7 @@
             {#each cuts as cut, index (cut.id)}<article class="cut-card">
                 <div class="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
                   <label
-                    >Start
+                    >{translate('Start')}
                     <input
                       type="number"
                       min="0"
@@ -1227,7 +1234,7 @@
                     />
                     <small>{formatTime(cut.start_ms)}</small></label
                   ><label
-                    >End
+                    >{translate('End')}
                     <input
                       type="number"
                       min="0"
@@ -1251,7 +1258,7 @@
                   />
                   <div class="sm:col-span-2 grid gap-2">
                     <div class="boundary-control-row">
-                      <span>Start</span>
+                      <span>{translate('Start')}</span>
                       <button
                         onclick={() => nudge(cut, 'start_ms', -100)}
                         title="Move the start edge 100 milliseconds earlier."
@@ -1265,16 +1272,16 @@
                       <button
                         onclick={() => seek(cut.start_ms)}
                         title="Move the playhead to this start edge without playing."
-                        ><LocateFixed size={12} /> Go to</button
+                        ><LocateFixed size={12} /> {translate('Go to')}</button
                       >
                       <button
                         onclick={() => audition(cut.start_ms)}
                         title="Play 1.3 seconds before and after this start edge."
-                        ><Play size={12} /> Preview</button
+                        ><Play size={12} /> {translate('Preview')}</button
                       >
                     </div>
                     <div class="boundary-control-row">
-                      <span>End</span>
+                      <span>{translate('End')}</span>
                       <button
                         onclick={() => nudge(cut, 'end_ms', -100)}
                         title="Move the end edge 100 milliseconds earlier, retaining more silence before speech resumes."
@@ -1288,12 +1295,12 @@
                       <button
                         onclick={() => seek(cut.end_ms)}
                         title="Move the playhead to this end edge without playing."
-                        ><LocateFixed size={12} /> Go to</button
+                        ><LocateFixed size={12} /> {translate('Go to')}</button
                       >
                       <button
                         onclick={() => audition(cut.end_ms)}
                         title="Play 1.3 seconds before and after this end edge."
-                        ><Play size={12} /> Preview</button
+                        ><Play size={12} /> {translate('Preview')}</button
                       >
                     </div>
                   </div>
@@ -1330,8 +1337,8 @@
               <span class="min-w-0 flex-1">
                 <strong class="block">
                   {alignmentSummary.reliable
-                    ? 'Caption timing applied'
-                    : 'Caption timing needs attention'}
+                    ? translate('Caption timing applied')
+                    : translate('Caption timing needs attention')}
                 </strong>
                 <span class="muted mt-0.5 block text-xs font-normal">
                   {alignmentSummary.methodLabel} · {Math.round(
@@ -1413,10 +1420,10 @@
           <label
             class="mt-4 flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3"
             ><Search class="muted" size={15} /><span class="sr-only"
-              >Search transcript</span
+              >{translate('Search transcript')}</span
             ><input
               bind:value={search}
-              placeholder="Search words or speakers"
+              placeholder={translate('Search words or speakers')}
               class="w-full bg-transparent py-2.5 text-sm outline-none"
             /></label
           >
@@ -1446,16 +1453,16 @@
         {#if activeJob?.status === 'succeeded' && activeJob.result_json?.media_artifact_id}<section
             class="surface rounded-2xl p-5"
           >
-            <h3 class="font-semibold">Latest rendered edit</h3>
+            <h3 class="font-semibold">{translate('Latest rendered edit')}</h3>
             <div class="mt-3 flex flex-wrap gap-2">
               <a
                 class="secondary"
                 href={`/api/v1/artifacts/${activeJob.result_json.media_artifact_id}/content`}
-                download><Download size={15} /> Media</a
+                download><Download size={15} /> {translate('Media')}</a
               ><a
                 class="secondary"
                 href={`/api/v1/artifacts/${activeJob.result_json.subtitle_artifact_id}/content`}
-                download><Download size={15} /> Subtitles</a
+                download><Download size={15} /> {translate('Subtitles')}</a
               >
             </div>
           </section>{/if}
@@ -1483,7 +1490,7 @@
       <div class="flex items-start justify-between gap-5">
         <div class="min-w-0">
           <h2 id="proposal-title" class="mt-1 text-2xl font-semibold">
-            Process the transcript
+            {translate('Process the transcript')}
           </h2>
           <p class="muted mt-2 text-sm leading-relaxed">
             Choose where the editorial reasoning runs. Pandrator refines every
@@ -1493,17 +1500,19 @@
         </div>
         <button
           onclick={() => (proposalOpen = false)}
-          aria-label="Close transcript processing settings"
+          aria-label={translate('Close transcript processing settings')}
           class="rounded-lg p-2"><X size={19} /></button
         >
       </div>
       <div class="mt-6 grid gap-5">
         <div>
-          <div class="text-sm font-semibold">Processing mode</div>
+          <div class="text-sm font-semibold">
+            {translate('Processing mode')}
+          </div>
           <div
             class="mt-2 grid gap-2 sm:grid-cols-2"
             role="group"
-            aria-label="Transcript processing mode"
+            aria-label={translate('Transcript processing mode')}
           >
             <button
               type="button"
@@ -1513,8 +1522,9 @@
               onclick={() => (proposalMode = 'passive')}
             >
               <span class="proposal-mode-heading"
-                ><Bot size={17} /> Passive agent
-                <span class="badge">recommended</span></span
+                ><Bot size={17} />
+                {translate('Passive agent')}
+                <span class="badge">{translate('recommended')}</span></span
               >
               <span class="muted"
                 >Create a durable MCP task. No configured provider or billing is
@@ -1529,7 +1539,7 @@
               onclick={() => (proposalMode = 'configured')}
             >
               <span class="proposal-mode-heading"
-                ><Sparkles size={17} /> Configured LLM</span
+                ><Sparkles size={17} /> {translate('Configured LLM')}</span
               >
               <span class="muted"
                 >Run inside Pandrator with one of your enabled provider models.</span
@@ -1538,7 +1548,7 @@
           </div>
         </div>
         <label class="text-sm font-semibold" for="media-edit-instructions"
-          >Editing instructions<textarea
+          >{translate('Editing instructions')}<textarea
             id="media-edit-instructions"
             bind:value={instructions}
             rows="8"
@@ -1551,7 +1561,7 @@
             <strong
               >{passiveActive
                 ? 'A passive task is already active'
-                : 'What happens next'}</strong
+                : translate('What happens next')}</strong
             >
             <p class="muted mt-1 text-xs leading-relaxed">
               {passiveActive
@@ -1560,14 +1570,14 @@
             </p>
           </div>{:else}<div class="grid gap-3">
             <label class="text-sm font-semibold"
-              >LLM model<select
+              >{translate('LLM model')}<select
                 bind:value={proposalModel}
                 disabled={proposalModelsLoading || !proposalModels.length}
                 class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal disabled:opacity-50"
                 >{#if proposalModelsLoading}<option value="default"
-                    >Loading configured models…</option
+                    >{translate('Loading configured models…')}</option
                   >{:else if !proposalModels.length}<option value="default"
-                    >No active models configured</option
+                    >{translate('No active models configured')}</option
                   >{:else}{#each proposalModels as item}<option
                       value={item.value}
                       >{item.label}{item.isDefault ? ' · default' : ''}</option
@@ -1588,13 +1598,13 @@
             <a
               href="/providers"
               class="w-fit text-xs font-semibold text-[var(--accent)]"
-              >Manage LLM models and connections</a
+              >{translate('Manage LLM models and connections')}</a
             >
           </div>{/if}
       </div>
       <div class="mt-7 flex flex-wrap justify-end gap-3">
         <button onclick={() => (proposalOpen = false)} class="secondary"
-          >Cancel</button
+          >{translate('Cancel')}</button
         ><button
           onclick={() =>
             proposalMode === 'passive' ? createPassiveProposal() : propose()}
@@ -1613,8 +1623,8 @@
           {proposalMode === 'passive'
             ? passiveActive
               ? 'Agent task already active'
-              : 'Create agent task'
-            : 'Generate proposal'}</button
+              : translate('Create agent task')
+            : translate('Generate proposal')}</button
         >
       </div>
     </div>
@@ -1641,7 +1651,7 @@
       <div class="flex items-start justify-between gap-5">
         <div class="min-w-0">
           <h2 id="render-title" class="mt-1 text-2xl font-semibold">
-            Render the recording
+            {translate('Render the recording')}
           </h2>
           <p class="muted mt-2 text-sm leading-relaxed">
             Retimed subtitles become available to correction and translation
@@ -1650,7 +1660,7 @@
         </div>
         <button
           onclick={() => (renderOpen = false)}
-          aria-label="Close render settings"
+          aria-label={translate('Close render settings')}
           class="rounded-lg p-2"><X size={19} /></button
         >
       </div>
@@ -1659,7 +1669,7 @@
           class="mt-6 flex items-center gap-3 rounded-xl border border-[var(--line)] p-4 text-sm"
         >
           <LoaderCircle class="animate-spin text-[var(--accent)]" size={17} />
-          Checking FFmpeg and available encoders…
+          {translate('Checking FFmpeg and available encoders…')}
         </div>{:else if renderSettingsError}<div
           role="alert"
           class="alert error mt-6"
@@ -1667,7 +1677,7 @@
           <CircleAlert size={18} /> <span>{renderSettingsError}</span>
         </div>{:else}<div class="mt-6 grid gap-5 sm:grid-cols-2">
           <label class="text-sm font-semibold" for="media-edit-render-encoder"
-            >Video encoder<select
+            >{translate('Video encoder')}<select
               id="media-edit-render-encoder"
               value={String(renderSetting('burn_video_encoder', 'libx264'))}
               onchange={(event) =>
@@ -1677,23 +1687,25 @@
                 )}
               class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
               >{#each renderEncoderOptions as item}<option value={item.id}
-                  >{item.label}{item.hardware ? ' · verified' : ''}</option
+                  >{item.label}{item.hardware
+                    ? translate('· verified')
+                    : ''}</option
                 >{/each}</select
             ></label
           >
           <label class="text-sm font-semibold"
-            >Encoding speed<select
+            >{translate('Encoding speed')}<select
               value={String(renderSetting('burn_video_speed', 'balanced'))}
               onchange={(event) =>
                 setRenderSetting('burn_video_speed', event.currentTarget.value)}
               class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-              ><option value="fast">Fast</option><option value="balanced"
-                >Balanced</option
-              ><option value="quality">Quality</option></select
+              ><option value="fast">{translate('Fast')}</option><option
+                value="balanced">{translate('Balanced')}</option
+              ><option value="quality">{translate('Quality')}</option></select
             ></label
           >
           <label class="text-sm font-semibold"
-            >Resolution<select
+            >{translate('Resolution')}<select
               value={String(renderSetting('burn_video_resolution', 'source'))}
               onchange={(event) =>
                 setRenderSetting(
@@ -1701,17 +1713,19 @@
                   event.currentTarget.value
                 )}
               class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-              ><option value="source">Source resolution</option><option
-                value="2160p">2160p</option
-              ><option value="1440p">1440p</option><option value="1080p"
-                >1080p</option
-              ><option value="720p">720p</option><option value="480p"
-                >480p</option
-              ></select
+              ><option value="source">{translate('Source resolution')}</option
+              ><option value="2160p">2160p</option><option value="1440p"
+                >1440p</option
+              ><option value="1080p">1080p</option><option value="720p"
+                >720p</option
+              ><option value="480p">480p</option></select
             ></label
           >
           <label class="text-sm font-semibold"
-            >Quality <span class="muted font-normal">(lower is better)</span>
+            >{translate('Quality')}
+            <span class="muted font-normal"
+              >{translate('(lower is better)')}</span
+            >
             <div class="mt-2 flex items-center gap-3">
               <input
                 type="range"
@@ -1740,7 +1754,7 @@
 
       <div class="mt-7 flex flex-wrap justify-end gap-3">
         <button onclick={() => (renderOpen = false)} class="secondary"
-          >Cancel</button
+          >{translate('Cancel')}</button
         ><button
           onclick={render}
           disabled={Boolean(busy) ||
@@ -1752,7 +1766,7 @@
               class="animate-spin"
               size={16}
             />{:else}<Scissors size={16} />{/if}
-          Start render</button
+          {translate('Start render')}</button
         >
       </div>
     </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import VocalIsolationControl from './VocalIsolationControl.svelte';
   import ParameterLabel from './ParameterLabel.svelte';
   import LanguageSelect from './LanguageSelect.svelte';
@@ -214,12 +215,12 @@
           ><ParameterLabel
             section="stt"
             name="stt_compute_backend"
-            label="Compute backend"
+            label={translate('Compute backend')}
             compact
           /><select
             bind:value={draft.sttComputeBackend}
             class="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 py-2 font-normal"
-            ><option value="auto">Automatic</option><option
+            ><option value="auto">{translate('Automatic')}</option><option
               value="cpu"
               disabled={!supportsSttCompute('cpu')}>CPU</option
             ><option value="cuda" disabled={!supportsSttCompute('cuda')}
@@ -392,7 +393,7 @@
         <LanguageSelect
           bind:value={draft.originalLanguage}
           options={sttLanguageOptions(capabilities, draft.sttEngine)}
-          label="Source language"
+          label={translate('Source language')}
           allowAuto
           allowCustom
         />
@@ -401,12 +402,14 @@
         ><ParameterLabel
           section="stt"
           name="stt_transcribe_style"
-          label="Transcript style"
+          label={translate('Transcript style')}
         /><select
           bind:value={draft.sttTranscribeStyle}
           class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-          ><option value="readability">Readable transcript</option><option
-            value="verbatim">Verbatim · preserve fillers</option
+          ><option value="readability"
+            >{translate('Readable transcript')}</option
+          ><option value="verbatim"
+            >{translate('Verbatim · preserve fillers')}</option
           ></select
         ></label
       >
@@ -489,11 +492,11 @@
         ><ParameterLabel
           section="stt"
           name="stt_compute_backend"
-          label="Compute backend"
+          label={translate('Compute backend')}
         /><select
           bind:value={draft.sttComputeBackend}
           class="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3 font-normal"
-          ><option value="auto">Automatic</option><option
+          ><option value="auto">{translate('Automatic')}</option><option
             value="cpu"
             disabled={!supportsSttCompute('cpu')}>CPU</option
           ><option value="cuda" disabled={!supportsSttCompute('cuda')}
@@ -585,7 +588,7 @@
           <LanguageSelect
             bind:value={draft.originalLanguage}
             options={sttLanguageOptions(capabilities, draft.sttEngine)}
-            label="Source language"
+            label={translate('Source language')}
             allowAuto
             allowCustom
           />
@@ -605,7 +608,7 @@
               ><option value="whisper">Whisper tiny</option><option
                 value="ecapa">ECAPA (recommended)</option
               ><option value="silero">Silero</option><option value="off"
-                >Off</option
+                >{translate('Off')}</option
               ></select
             ></label
           >{/if}
@@ -662,7 +665,7 @@
           ><ParameterLabel
             section="stt"
             name="crispasr_vad_threshold"
-            label="VAD threshold"
+            label={translate('VAD threshold')}
             compact
           /><span
             class="mt-1 grid min-h-10 grid-cols-[1fr_2.5rem] items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3"
@@ -866,7 +869,7 @@
   </p>
   <label class="mt-3 flex items-center gap-2 text-xs font-semibold">
     <input type="checkbox" bind:checked={draft.subtitleLanguageDefaults} />
-    Automatic language limits
+    {translate('Automatic language limits')}
   </label>
   <SubtitleLimitsSummary
     automatic={draft.subtitleLanguageDefaults}
@@ -893,7 +896,7 @@
       ><ParameterLabel
         section="subtitles"
         name="max_lines"
-        label="Lines"
+        label={translate('Lines')}
         compact
       /><input
         type="number"
@@ -906,7 +909,7 @@
       ><ParameterLabel
         section="subtitles"
         name="min_duration_ms"
-        label="Minimum duration (ms)"
+        label={translate('Minimum duration (ms)')}
         compact
       /><input
         type="number"
@@ -918,7 +921,7 @@
       ><ParameterLabel
         section="subtitles"
         name="max_duration_ms"
-        label="Maximum duration (ms)"
+        label={translate('Maximum duration (ms)')}
         compact
       /><input
         type="number"
@@ -930,7 +933,7 @@
         ><ParameterLabel
           section="subtitles"
           name="max_cps"
-          label="Reading-speed target (units/second)"
+          label={translate('Reading-speed target (units/second)')}
           compact
         /><input
           type="number"
@@ -944,7 +947,7 @@
       ><ParameterLabel
         section="subtitles"
         name="min_gap_ms"
-        label="Minimum cue gap (ms)"
+        label={translate('Minimum cue gap (ms)')}
         compact
       /><input
         type="number"
@@ -957,7 +960,7 @@
       ><ParameterLabel
         section="subtitles"
         name="phrase_gap_ms"
-        label="Subtitle grouping gap (ms)"
+        label={translate('Subtitle grouping gap (ms)')}
         compact
       /><input
         type="number"
@@ -970,7 +973,7 @@
       ><ParameterLabel
         section="subtitles"
         name="hard_gap_ms"
-        label="Hard silence boundary (ms)"
+        label={translate('Hard silence boundary (ms)')}
         compact
       /><input
         type="number"
@@ -983,7 +986,7 @@
       ><ParameterLabel
         section="subtitles"
         name="sentence_boundary_threshold"
-        label="Sentence boundary threshold"
+        label={translate('Sentence boundary threshold')}
         compact
       /><input
         type="number"

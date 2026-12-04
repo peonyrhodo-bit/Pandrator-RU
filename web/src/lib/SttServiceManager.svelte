@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { translate } from '$lib/i18n.svelte';
   import { errorMessage } from './errors';
   import {
     CheckCircle2,
@@ -277,7 +278,7 @@
                 (item) => serviceId(item.id) === serviceId(profile.id)
               )
                 ? 'Reset profile'
-                : 'Use profile'}</button
+                : translate('Use profile')}</button
             >
           </div>
           <div class="muted mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
@@ -316,13 +317,19 @@
         </div>
 
         <label class="mt-6 block text-sm font-semibold"
-          >Base URL<input bind:value={editing.api_base} class="field" /></label
+          >{translate('Base URL')}<input
+            bind:value={editing.api_base}
+            class="field"
+          /></label
         ><label class="mt-4 block text-sm font-semibold"
-          >Model<input bind:value={editing.model} class="field" /></label
+          >{translate('Model')}<input
+            bind:value={editing.model}
+            class="field"
+          /></label
         >
         {#if serviceId(editing.id) === 'azure_mai_transcribe_1_5'}
           <label class="mt-4 block text-sm font-semibold"
-            >Transcript style<select
+            >{translate('Transcript style')}<select
               value={String(
                 editing.settings?.stt_transcribe_style ?? 'readability'
               )}
@@ -332,8 +339,10 @@
                   event.currentTarget.value
                 )}
               class="field"
-              ><option value="readability">Readable transcript</option><option
-                value="verbatim">Verbatim · preserve fillers</option
+              ><option value="readability"
+                >{translate('Readable transcript')}</option
+              ><option value="verbatim"
+                >{translate('Verbatim · preserve fillers')}</option
               ></select
             ></label
           >
@@ -427,7 +436,7 @@
         class="flex shrink-0 justify-end gap-2 border-t border-[var(--line)] px-5 py-4 sm:px-7"
       >
         <button class="btn btn-secondary" onclick={() => (editing = null)}
-          >Cancel</button
+          >{translate('Cancel')}</button
         ><button
           class="btn btn-primary"
           disabled={busy === editing.id}
